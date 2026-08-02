@@ -23,7 +23,7 @@ export interface VoiceFeedback {
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
 
 const extensionFor = (mimeType: string) => {
-  const base = mimeType.split(";")[0];
+  const base = mimeType.split(";")[0] ?? "";
   const map: Record<string, string> = {
     "audio/webm": "webm",
     "audio/mp4": "mp4",
