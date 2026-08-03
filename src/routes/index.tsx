@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
-import { ArrowDown, Code2, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowDown, Code2 } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
 import { Roulette } from "@/components/Roulette";
 import { QuestionDetail } from "@/components/QuestionDetail";
@@ -13,17 +14,17 @@ import type { VoiceFeedback } from "@/lib/interview.functions";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rouletteal — AI Coding Interview Practice" },
+      { title: "Rouletteal — Editorial AI Interview Practice" },
       {
         name: "description",
         content:
-          "Spin a random DSA, HR or behavioral interview question, code it in Monaco, and get AI scoring on your spoken explanation.",
+          "Draw a random DSA, HR or behavioral interview question, explain it aloud for AI scoring, then code it in a calm, editorial workspace.",
       },
-      { property: "og:title", content: "Rouletteal — AI Coding Interview Practice" },
+      { property: "og:title", content: "Rouletteal — Editorial AI Interview Practice" },
       {
         property: "og:description",
         content:
-          "Random interview question roulette, Monaco workspace, and AI voice explanation feedback in one premium practice loop.",
+          "A calm, premium practice loop: question roulette, AI voice explanation scoring, Monaco workspace and progress analytics.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,6 +32,13 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
+};
 
 function Index() {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
@@ -55,24 +63,18 @@ function Index() {
     list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
-      {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-0 grid-backdrop opacity-40" />
-        <div className="absolute -left-40 top-[-10%] size-[520px] rounded-full bg-primary/20 blur-[140px] animate-float-orb" />
-        <div className="absolute right-[-10%] top-[30%] size-[460px] rounded-full bg-accent/15 blur-[150px] animate-float-orb [animation-delay:-6s]" />
-        <div className="absolute bottom-[-10%] left-1/3 size-[420px] rounded-full bg-primary-glow/15 blur-[150px] animate-float-orb [animation-delay:-3s]" />
-      </div>
-
-      <header className="fixed inset-x-0 top-0 z-40">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <div className="glass flex items-center gap-2 rounded-full px-4 py-2">
-            <div className="size-2 rounded-full bg-aurora" />
-            <span className="text-sm font-semibold tracking-tight">Rouletteal</span>
+    <div className="min-h-screen overflow-x-hidden bg-background">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-display text-xl tracking-tight">Rouletteal</span>
+            <span className="hidden text-[11px] uppercase tracking-[0.22em] text-muted-foreground sm:inline">
+              Interview studio
+            </span>
           </div>
           <a
             href="#progress"
-            className="glass rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="rounded-full border border-border px-5 py-2 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
           >
             Progress
           </a>
@@ -80,21 +82,24 @@ function Index() {
       </header>
 
       {/* HERO */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center gap-10 px-5 pb-20 pt-28">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
-            <Sparkles className="size-3.5" /> AI interview practice
-          </span>
-          <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+      <section className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pb-28 pt-24 sm:pt-32">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="flex max-w-3xl flex-col items-center gap-7 text-center"
+        >
+          <p className="eyebrow">Issue 01 · Practice, unhurried</p>
+          <h1 className="text-balance font-display text-5xl leading-[1.05] sm:text-7xl">
             Stop choosing questions.
             <br />
-            <span className="text-gradient">Let the roulette pick.</span>
+            <em className="not-italic text-primary">Let the draw decide.</em>
           </h1>
-          <p className="max-w-xl text-pretty text-muted-foreground">
-            Filter by sheet, topic, company or round — then roll. Explain your approach out loud, code
-            it, and get scored the way a real interviewer would.
+          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+            Set your sheet, topic, company and round. Draw one question, explain your approach out
+            loud, and let the AI score you the way a real interviewer would.
           </p>
-        </div>
+        </motion.div>
 
         <FilterBar filters={filters} onChange={setFilters} matchCount={pool.length} />
 
@@ -103,99 +108,108 @@ function Index() {
         {question && (
           <button
             onClick={() => sessionRef.current?.scrollIntoView({ behavior: "smooth" })}
-            className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowDown className="size-4 animate-bounce" /> Start the session
+            <ArrowDown className="size-4 animate-bounce" /> Begin the session
           </button>
         )}
       </section>
 
       {/* SESSION */}
-      <div ref={sessionRef} className="mx-auto max-w-6xl space-y-8 px-5 pb-24">
+      <div ref={sessionRef} className="mx-auto max-w-6xl space-y-24 px-6 pb-32">
         {question ? (
           <>
-            <SectionTitle
-              index="01"
-              title="The question"
-              subtitle="Read the brief, note the constraints."
-            />
-            <QuestionDetail
-              question={question}
-              bookmarked={bookmarkedIds.includes(question.id)}
-              onToggleBookmark={() => setBookmarkedIds((b) => toggle(b, question.id))}
-            />
+            <Section index="01" title="The question" subtitle="Read the brief, note the constraints.">
+              <QuestionDetail
+                question={question}
+                bookmarked={bookmarkedIds.includes(question.id)}
+                onToggleBookmark={() => setBookmarkedIds((b) => toggle(b, question.id))}
+              />
+            </Section>
 
-            <SectionTitle
+            <Section
               index="02"
               title="Explain it out loud"
               subtitle="Record first — the AI scores your reasoning before you code."
-            />
-            <VoiceCoach
-              question={question}
-              feedback={feedbackByQuestion[question.id] ?? null}
-              onFeedback={(feedback) =>
-                setFeedbackByQuestion((prev) => ({ ...prev, [question.id]: feedback }))
-              }
-            />
+            >
+              <VoiceCoach
+                question={question}
+                feedback={feedbackByQuestion[question.id] ?? null}
+                onFeedback={(feedback) =>
+                  setFeedbackByQuestion((prev) => ({ ...prev, [question.id]: feedback }))
+                }
+              />
+            </Section>
 
-            <SectionTitle index="03" title="Code it" subtitle="Monaco workspace, timer and notes." />
-            <CodeWorkspace
-              question={question}
-              solved={solvedIds.includes(question.id)}
-              onSubmit={() =>
-                setSolvedIds((s) => (s.includes(question.id) ? s : [...s, question.id]))
-              }
-            />
+            <Section index="03" title="Write the solution" subtitle="A quiet editor, a timer and a scratchpad.">
+              <CodeWorkspace
+                question={question}
+                solved={solvedIds.includes(question.id)}
+                onSubmit={() =>
+                  setSolvedIds((s) => (s.includes(question.id) ? s : [...s, question.id]))
+                }
+              />
+            </Section>
           </>
         ) : (
-          <div className="glass flex flex-col items-center gap-3 rounded-3xl px-6 py-20 text-center">
-            <Code2 className="size-8 text-primary" />
-            <p className="text-lg font-medium">Your workspace unlocks after the first roll</p>
-            <p className="max-w-md text-sm text-muted-foreground">
-              Set your filters above and spin the roulette — the question brief, voice coach and code
-              editor appear right here.
+          <motion.div
+            {...fadeUp}
+            className="flex flex-col items-center gap-4 rounded-[2rem] border border-border bg-card px-8 py-24 text-center soft-shadow"
+          >
+            <Code2 className="size-6 text-accent" />
+            <h2 className="font-display text-3xl">Your studio opens after the first draw</h2>
+            <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
+              Set your filters above and draw a question — the brief, the voice coach and the editor
+              appear right here.
             </p>
-          </div>
+          </motion.div>
         )}
 
-        <div id="progress" className="scroll-mt-24 pt-8">
-          <SectionTitle
-            index="04"
-            title="Your progress"
-            subtitle="Consistency, topic coverage and interview readiness."
-          />
+        <div id="progress" className="scroll-mt-28">
+          <Section index="04" title="Your progress" subtitle="Consistency, coverage and interview readiness.">
+            <ProgressDashboard
+              solvedIds={solvedIds}
+              bookmarkedIds={bookmarkedIds}
+              feedbackHistory={feedbackHistory}
+              dailyGoal={3}
+            />
+          </Section>
         </div>
-        <ProgressDashboard
-          solvedIds={solvedIds}
-          bookmarkedIds={bookmarkedIds}
-          feedbackHistory={feedbackHistory}
-          dailyGoal={3}
-        />
       </div>
 
-      <footer className="border-t border-border py-10 text-center font-mono text-xs text-muted-foreground">
-        Rouletteal · practice like it is the real loop
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-12">
+          <span className="font-display text-lg">Rouletteal</span>
+          <span className="text-sm text-muted-foreground">
+            Practice like it is the real loop — calmly.
+          </span>
+        </div>
       </footer>
     </div>
   );
 }
 
-function SectionTitle({
+function Section({
   index,
   title,
   subtitle,
+  children,
 }: {
   index: string;
   title: string;
   subtitle: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-baseline gap-4 pt-6">
-      <span className="font-mono text-xs text-primary">{index}</span>
-      <div>
-        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
-        <p className="text-sm text-muted-foreground">{subtitle}</p>
+    <motion.section {...fadeUp} className="space-y-10">
+      <div className="flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <p className="eyebrow">Chapter {index}</p>
+          <h2 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h2>
+        </div>
+        <p className="max-w-sm text-muted-foreground sm:text-right">{subtitle}</p>
       </div>
-    </div>
+      {children}
+    </motion.section>
   );
 }

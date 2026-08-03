@@ -78,18 +78,18 @@ export function CodeWorkspace({ question, solved, onSubmit }: Props) {
   };
 
   return (
-    <div className="glass overflow-hidden rounded-3xl">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-        <div className="flex items-center gap-2">
+    <div className="overflow-hidden rounded-[2rem] border border-border bg-card soft-shadow">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+        <div className="flex flex-wrap items-center gap-1.5">
           {LANGUAGES.map((lang) => (
             <button
               key={lang}
               onClick={() => setLanguage(lang)}
               className={cn(
-                "rounded-full px-3 py-1 font-mono text-xs transition-colors",
+                "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
                 language === lang
-                  ? "bg-primary/15 text-primary"
-                  : "text-muted-foreground hover:text-foreground",
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
             >
               {lang}
@@ -100,23 +100,23 @@ export function CodeWorkspace({ question, solved, onSubmit }: Props) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setRunning((r) => !r)}
-            className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-xs tabular-nums text-foreground"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
           >
-            <TimerIcon className={cn("size-3.5", running ? "text-primary" : "text-muted-foreground")} />
+            <TimerIcon className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")} />
             {clock}
           </button>
           <button
             onClick={() => setShowNotes((s) => !s)}
             className={cn(
-              "glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors",
-              showNotes ? "text-accent" : "text-muted-foreground hover:text-foreground",
+              "inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs transition-colors",
+              showNotes ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             <StickyNote className="size-3.5" /> Notes
           </button>
           <button
             onClick={() => setCode(question.starter)}
-            className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
             <RotateCcw className="size-3.5" /> Reset
           </button>
@@ -133,54 +133,51 @@ export function CodeWorkspace({ question, solved, onSubmit }: Props) {
             }
           >
             <MonacoEditor
-              height="420px"
-              theme="vs-dark"
+              height="440px"
+              theme="vs"
               language={language}
               value={code}
               onChange={(value) => setCode(value ?? "")}
               options={{
                 fontSize: 13,
-                fontFamily: "JetBrains Mono, monospace",
+                fontFamily: "IBM Plex Mono, monospace",
                 minimap: { enabled: false },
                 scrollBeyondLastLine: false,
-                padding: { top: 18, bottom: 18 },
+                padding: { top: 22, bottom: 22 },
                 smoothScrolling: true,
                 roundedSelection: true,
                 automaticLayout: true,
+                renderLineHighlight: "none",
               }}
             />
           </Suspense>
         </div>
 
         {showNotes && (
-          <div className="p-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Scratchpad
-            </p>
+          <div className="p-5">
+            <p className="eyebrow">Scratchpad</p>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Edge cases, complexity, follow-up questions…"
-              className="mt-3 h-[360px] w-full resize-none rounded-2xl border border-border bg-white/[0.03] p-4 font-mono text-xs leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/50"
+              className="mt-4 h-[380px] w-full resize-none rounded-3xl border border-border bg-secondary/40 p-5 font-mono text-xs leading-relaxed outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground/25"
             />
           </div>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
-        <div className="font-mono text-xs text-muted-foreground">
-          {solved ? "Marked as solved" : "Unsolved"}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4">
+        <div className="eyebrow">{solved ? "Marked as solved" : "Unsolved"}</div>
         <div className="flex gap-2">
           <button
             onClick={run}
-            className="glass inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
           >
             <Play className="size-4" /> Run
           </button>
           <button
             onClick={submit}
-            className="inline-flex items-center gap-2 rounded-full bg-aurora px-5 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03] active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-all hover:-translate-y-0.5 hover:bg-primary"
           >
             <CheckCircle2 className="size-4" /> Submit
           </button>
@@ -188,13 +185,11 @@ export function CodeWorkspace({ question, solved, onSubmit }: Props) {
       </div>
 
       {output && (
-        <div className="border-t border-border bg-black/30 p-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            Console
-          </p>
+        <div className="border-t border-border bg-secondary/50 px-5 py-5">
+          <p className="eyebrow">Console</p>
           <div
             className={cn(
-              "mt-2 space-y-1 font-mono text-xs leading-relaxed",
+              "mt-3 space-y-1.5 font-mono text-xs leading-relaxed",
               output.tone === "ok" && "text-success",
               output.tone === "warn" && "text-warning",
               output.tone === "err" && "text-destructive",
