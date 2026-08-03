@@ -10,36 +10,38 @@ interface Props {
 
 const tone: Record<string, string> = {
   Easy: "border-success/40 text-success",
-  Medium: "border-warning/40 text-warning",
+  Medium: "border-warning/50 text-warning",
   Hard: "border-destructive/40 text-destructive",
 };
 
 export function QuestionDetail({ question, bookmarked, onToggleBookmark }: Props) {
   return (
-    <div className="glass rounded-3xl p-6 sm:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-3">
+    <article className="rounded-[2rem] border border-border bg-card p-8 soft-shadow sm:p-12">
+      <div className="flex flex-wrap items-start justify-between gap-6">
+        <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={cn(
-                "rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-widest",
+                "rounded-full border px-3.5 py-1 text-[11px] uppercase tracking-[0.18em]",
                 tone[question.difficulty],
               )}
             >
               {question.difficulty}
             </span>
-            <span className="rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+            <span className="rounded-full border border-border px-3.5 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               {question.category}
             </span>
           </div>
-          <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{question.title}</h3>
+          <h3 className="max-w-2xl text-balance font-display text-3xl leading-tight sm:text-4xl">
+            {question.title}
+          </h3>
         </div>
 
         <button
           onClick={onToggleBookmark}
           className={cn(
-            "glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors",
-            bookmarked ? "text-accent" : "text-muted-foreground hover:text-foreground",
+            "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm transition-all hover:-translate-y-0.5",
+            bookmarked ? "bg-accent text-accent-foreground border-transparent" : "text-muted-foreground hover:text-foreground",
           )}
         >
           {bookmarked ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
@@ -47,52 +49,52 @@ export function QuestionDetail({ question, bookmarked, onToggleBookmark }: Props
         </button>
       </div>
 
-      <p className="mt-6 max-w-3xl text-pretty leading-relaxed text-muted-foreground">
+      <p className="mt-8 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">
         {question.prompt}
       </p>
 
       {question.examples && question.examples.length > 0 && (
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {question.examples.map((example, i) => (
-            <div key={i} className="rounded-2xl border border-border bg-white/[0.03] p-4 font-mono text-xs">
-              <p className="text-muted-foreground">Input</p>
-              <p className="mt-1 break-words text-foreground">{example.input}</p>
-              <p className="mt-3 text-muted-foreground">Output</p>
-              <p className="mt-1 text-primary">{example.output}</p>
-              {example.note && <p className="mt-3 text-muted-foreground/80">{example.note}</p>}
+            <div key={i} className="rounded-3xl border border-border bg-secondary/50 p-6 font-mono text-xs">
+              <p className="eyebrow">Input</p>
+              <p className="mt-2 break-words text-foreground">{example.input}</p>
+              <p className="mt-4 eyebrow">Output</p>
+              <p className="mt-2 text-primary">{example.output}</p>
+              {example.note && <p className="mt-4 text-muted-foreground">{example.note}</p>}
             </div>
           ))}
         </div>
       )}
 
       {question.constraints && (
-        <ul className="mt-6 space-y-1.5 font-mono text-xs text-muted-foreground">
+        <ul className="mt-8 space-y-2 font-mono text-xs text-muted-foreground">
           {question.constraints.map((c) => (
-            <li key={c} className="flex gap-2">
-              <span className="text-primary">▸</span>
+            <li key={c} className="flex gap-3">
+              <span className="text-accent">—</span>
               {c}
             </li>
           ))}
         </ul>
       )}
 
-      <div className="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-3">
+      <div className="mt-12 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
         <Meta icon={<Layers className="size-3.5" />} label="Sheets" values={question.sheets} />
         <Meta icon={<Tag className="size-3.5" />} label="Topics" values={question.topics} />
         <Meta icon={<Building2 className="size-3.5" />} label="Companies" values={question.companies} />
       </div>
-    </div>
+    </article>
   );
 }
 
 function Meta({ icon, label, values }: { icon: React.ReactNode; label: string; values: string[] }) {
   return (
     <div>
-      <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="flex items-center gap-2 eyebrow">
         {icon}
         {label}
       </p>
-      <p className="mt-2 text-sm text-foreground/80">{values.join(" · ")}</p>
+      <p className="mt-3 text-sm leading-relaxed text-foreground/80">{values.join(" · ")}</p>
     </div>
   );
 }
