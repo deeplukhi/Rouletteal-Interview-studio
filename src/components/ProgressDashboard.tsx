@@ -43,7 +43,6 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
   }, [solvedIds]);
 
   const heatmap = useMemo(() => {
-    // Deterministic pseudo-activity for past weeks, live count for today.
     const cells: number[] = [];
     for (let i = 0; i < HEATMAP_WEEKS * 7; i++) {
       const seed = (i * 9301 + 49297) % 233280;
@@ -54,9 +53,18 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
     return cells;
   }, [solvedToday]);
 
+  const cellTone = (level: number) =>
+    cn(
+      level === 0 && "bg-secondary",
+      level === 1 && "bg-primary/20",
+      level === 2 && "bg-primary/40",
+      level === 3 && "bg-primary/65",
+      level >= 4 && "bg-primary",
+    );
+
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-8">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
           icon={<Target className="size-4" />}
           label="Daily goal"
@@ -88,67 +96,43 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <div className="glass rounded-3xl p-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            Activity heatmap
-          </p>
-          <div className="mt-5 grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto">
+        <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow">
+          <p className="eyebrow">Activity</p>
+          <div className="mt-6 grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto">
             {heatmap.map((level, i) => (
-              <div
-                key={i}
-                className={cn(
-                  "size-3 rounded-[3px]",
-                  level === 0 && "bg-white/[0.06]",
-                  level === 1 && "bg-primary/25",
-                  level === 2 && "bg-primary/45",
-                  level === 3 && "bg-primary/70",
-                  level >= 4 && "bg-primary",
-                )}
-              />
+              <div key={i} className={cn("size-3 rounded-[4px]", cellTone(level))} />
             ))}
           </div>
-          <div className="mt-4 flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
+          <div className="mt-6 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             Less
             {[0, 1, 2, 3, 4].map((l) => (
-              <span
-                key={l}
-                className={cn(
-                  "size-2.5 rounded-[2px]",
-                  l === 0 && "bg-white/[0.06]",
-                  l === 1 && "bg-primary/25",
-                  l === 2 && "bg-primary/45",
-                  l === 3 && "bg-primary/70",
-                  l === 4 && "bg-primary",
-                )}
-              />
+              <span key={l} className={cn("size-2.5 rounded-[3px]", cellTone(l))} />
             ))}
             More
           </div>
         </div>
 
-        <div className="glass rounded-3xl p-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            Topic progress
-          </p>
-          <div className="mt-5 space-y-3">
+        <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow">
+          <p className="eyebrow">Topic progress</p>
+          <div className="mt-6 space-y-4">
             {topicRows.map((row) => (
               <div key={row.topic}>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-foreground/80">{row.topic}</span>
-                  <span className="font-mono tabular-nums text-muted-foreground">
+                <div className="flex items-center justify-between text-sm">
+                  <span>{row.topic}</span>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
                     {row.done}/{row.total}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1 rounded-full bg-white/[0.08]">
+                <div className="mt-2 h-1 rounded-full bg-secondary">
                   <div
-                    className="h-full rounded-full bg-aurora transition-all duration-700"
+                    className="h-full rounded-full bg-accent transition-all duration-700"
                     style={{ width: `${(row.done / row.total) * 100}%` }}
                   />
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-5 border-t border-border pt-4 font-mono text-[10px] text-muted-foreground">
+          <p className="mt-8 border-t border-border pt-5 text-xs text-muted-foreground">
             {solvedIds.length} solved · {bookmarkedIds.length} bookmarked · {feedbackHistory.length}{" "}
             voice reviews
           </p>
@@ -172,16 +156,16 @@ function Stat({
   progress: number;
 }) {
   return (
-    <div className="glass rounded-3xl p-5">
-      <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+    <div className="rounded-[2rem] border border-border bg-card p-7 soft-shadow transition-transform duration-300 hover:-translate-y-1">
+      <p className="flex items-center gap-2 eyebrow">
         {icon}
         {label}
       </p>
-      <p className="mt-3 text-3xl font-semibold tabular-nums tracking-tight">{value}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
-      <div className="mt-4 h-1 rounded-full bg-white/[0.08]">
+      <p className="mt-5 font-display text-4xl tabular-nums">{value}</p>
+      <p className="mt-1.5 text-sm text-muted-foreground">{hint}</p>
+      <div className="mt-6 h-1 rounded-full bg-secondary">
         <div
-          className="h-full rounded-full bg-aurora transition-all duration-700"
+          className="h-full rounded-full bg-accent transition-all duration-700"
           style={{ width: `${Math.max(0, Math.min(100, progress))}%` }}
         />
       </div>
