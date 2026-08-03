@@ -41,8 +41,8 @@ export function FilterBar({ filters, onChange, matchCount }: Props) {
   const activeCount = GROUPS.reduce((sum, g) => sum + (filters[g.key] as string[]).length, 0);
 
   return (
-    <div className="flex w-full flex-col items-center gap-3">
-      <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex w-full flex-col items-center gap-5">
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         {GROUPS.map((group) => {
           const selected = filters[group.key] as string[];
           return (
@@ -54,23 +54,23 @@ export function FilterBar({ filters, onChange, matchCount }: Props) {
               <PopoverTrigger asChild>
                 <button
                   className={cn(
-                    "glass group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300",
-                    "hover:border-primary/50 hover:text-primary",
-                    selected.length > 0 && "border-primary/60 text-primary",
+                    "group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm transition-all duration-300",
+                    "hover:-translate-y-0.5 hover:border-foreground/25 soft-shadow",
+                    selected.length > 0 && "border-foreground/30 bg-foreground text-background",
                   )}
                 >
                   {group.label}
                   {selected.length > 0 && (
-                    <span className="rounded-full bg-primary/15 px-1.5 text-xs tabular-nums">
+                    <span className="rounded-full bg-background/20 px-1.5 text-xs tabular-nums">
                       {selected.length}
                     </span>
                   )}
-                  <ChevronDown className="size-3.5 opacity-60 transition-transform group-data-[state=open]:rotate-180" />
+                  <ChevronDown className="size-3.5 opacity-50 transition-transform group-data-[state=open]:rotate-180" />
                 </button>
               </PopoverTrigger>
               <PopoverContent
                 align="center"
-                className="glass-strong w-64 rounded-2xl p-2 panel-shadow"
+                className="w-64 rounded-3xl border-border bg-popover p-2 lift-shadow"
               >
                 <div className="max-h-64 space-y-0.5 overflow-y-auto pr-1">
                   {group.options.map((option) => {
@@ -80,17 +80,17 @@ export function FilterBar({ filters, onChange, matchCount }: Props) {
                         key={option}
                         onClick={() => toggle(group.key, option)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors",
+                          "flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-left text-sm transition-colors",
                           isOn
-                            ? "bg-primary/15 text-primary"
-                            : "text-muted-foreground hover:bg-white/5 hover:text-foreground",
+                            ? "bg-secondary text-foreground"
+                            : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
                         )}
                       >
                         {option}
                         <span
                           className={cn(
-                            "size-2 rounded-full",
-                            isOn ? "bg-primary" : "bg-white/15",
+                            "size-1.5 rounded-full",
+                            isOn ? "bg-accent" : "bg-border",
                           )}
                         />
                       </button>
@@ -104,15 +104,17 @@ export function FilterBar({ filters, onChange, matchCount }: Props) {
 
         {activeCount > 0 && (
           <button
-            onClick={() => onChange({ categories: [], sheets: [], topics: [], companies: [], difficulties: [] })}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-destructive"
+            onClick={() =>
+              onChange({ categories: [], sheets: [], topics: [], companies: [], difficulties: [] })
+            }
+            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-accent"
           >
             <X className="size-3.5" /> Clear
           </button>
         )}
       </div>
 
-      <p className="font-mono text-xs tracking-wide text-muted-foreground">
+      <p className="eyebrow">
         {matchCount} question{matchCount === 1 ? "" : "s"} in the pool
       </p>
     </div>
