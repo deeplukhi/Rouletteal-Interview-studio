@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { Loader2, Mic, Square, Sparkles, AlertCircle } from "lucide-react";
+import { Loader2, Mic, Square, AlertCircle } from "lucide-react";
+import { motion } from "motion/react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { Question } from "@/data/questions";
@@ -95,29 +96,29 @@ export function VoiceCoach({ question, feedback, onFeedback }: Props) {
   };
 
   return (
-    <div className="glass rounded-3xl p-6 sm:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-6">
-        <div className="max-w-md space-y-2">
-          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
-            <Sparkles className="size-3.5" /> AI voice explanation
-          </p>
-          <h3 className="text-2xl font-semibold tracking-tight">Explain it out loud first</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Record how you would approach <span className="text-foreground">{question.title}</span> before
-            you write code. We transcribe it, compare it against the expected solution and score your
-            correctness, technical depth and English communication.
+    <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow sm:p-12">
+      <div className="flex flex-wrap items-center justify-between gap-10">
+        <div className="max-w-lg space-y-4">
+          <p className="eyebrow">AI voice explanation</p>
+          <h3 className="font-display text-3xl leading-tight">Explain it out loud first</h3>
+          <p className="leading-relaxed text-muted-foreground">
+            Record how you would approach <span className="text-foreground">{question.title}</span>{" "}
+            before you write code. We transcribe it, compare it against the expected solution and
+            score your correctness, technical depth and English communication.
           </p>
         </div>
 
-        <div className="flex flex-col items-center gap-3">
-          <button
+        <div className="flex flex-col items-center gap-4">
+          <motion.button
             onClick={recording ? stop : start}
             disabled={analyzing}
+            whileHover={{ scale: analyzing ? 1 : 1.04 }}
+            whileTap={{ scale: 0.97 }}
             className={cn(
-              "flex size-20 items-center justify-center rounded-full transition-all duration-300 disabled:opacity-50",
+              "flex size-24 items-center justify-center rounded-full transition-colors disabled:opacity-50",
               recording
                 ? "animate-pulse-ring bg-destructive text-destructive-foreground"
-                : "bg-aurora text-primary-foreground glow hover:scale-105",
+                : "bg-foreground text-background lift-shadow hover:bg-primary",
             )}
           >
             {analyzing ? (
@@ -127,7 +128,7 @@ export function VoiceCoach({ question, feedback, onFeedback }: Props) {
             ) : (
               <Mic className="size-7" />
             )}
-          </button>
+          </motion.button>
           <span className="font-mono text-xs tabular-nums text-muted-foreground">
             {analyzing
               ? "Analysing…"
@@ -139,43 +140,46 @@ export function VoiceCoach({ question, feedback, onFeedback }: Props) {
       </div>
 
       {error && (
-        <div className="mt-6 flex items-start gap-2 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
+        <div className="mt-8 flex items-start gap-2 rounded-3xl border border-destructive/30 bg-destructive/5 p-5 text-sm text-destructive">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           {error}
         </div>
       )}
 
       {feedback && (
-        <div className="mt-8 space-y-6 animate-rise-in">
-          <div className="grid gap-3 sm:grid-cols-4">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 space-y-8"
+        >
+          <div className="grid gap-4 sm:grid-cols-4">
             <Score label="Overall" value={feedback.overall} highlight />
             <Score label="Correctness" value={feedback.correctness} />
             <Score label="Technical" value={feedback.technical} />
             <Score label="Communication" value={feedback.communication} />
           </div>
 
-          <p className="text-pretty text-sm leading-relaxed text-foreground/90">{feedback.verdict}</p>
+          <p className="max-w-3xl text-pretty text-lg leading-relaxed">{feedback.verdict}</p>
 
-          <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-white/[0.03] p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-success">Strengths</p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="rounded-3xl border border-border bg-secondary/40 p-6">
+              <p className="eyebrow text-success">Strengths</p>
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
                 {feedback.strengths.map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <span className="text-success">▸</span>
+                  <li key={s} className="flex gap-3">
+                    <span className="text-success">—</span>
                     {s}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-border bg-white/[0.03] p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                Improve next time
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <div className="rounded-3xl border border-border bg-secondary/40 p-6">
+              <p className="eyebrow text-accent">Improve next time</p>
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
                 {feedback.improvements.map((s) => (
-                  <li key={s} className="flex gap-2">
-                    <span className="text-accent">▸</span>
+                  <li key={s} className="flex gap-3">
+                    <span className="text-accent">—</span>
                     {s}
                   </li>
                 ))}
@@ -183,15 +187,13 @@ export function VoiceCoach({ question, feedback, onFeedback }: Props) {
             </div>
           </div>
 
-          <details className="group rounded-2xl border border-border bg-white/[0.03] p-5">
-            <summary className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Transcript
-            </summary>
-            <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+          <details className="group rounded-3xl border border-border p-6">
+            <summary className="cursor-pointer eyebrow">Transcript</summary>
+            <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
               {feedback.transcript}
             </p>
           </details>
-        </div>
+        </motion.div>
       )}
     </div>
   );
@@ -201,18 +203,20 @@ function Score({ label, value, highlight }: { label: string; value: number; high
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border p-4",
-        highlight ? "bg-primary/10" : "bg-white/[0.03]",
+        "rounded-3xl border border-border p-6",
+        highlight ? "bg-foreground text-background" : "bg-secondary/40",
       )}
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
-      <p className={cn("mt-2 text-3xl font-semibold tabular-nums", highlight && "text-gradient")}>
+      <p className={cn("eyebrow", highlight && "text-background/70")}>{label}</p>
+      <p className="mt-3 font-display text-4xl tabular-nums">
         {value.toFixed(1)}
-        <span className="text-sm text-muted-foreground">/10</span>
+        <span className={cn("text-sm", highlight ? "text-background/60" : "text-muted-foreground")}>
+          /10
+        </span>
       </p>
-      <div className="mt-3 h-1 rounded-full bg-white/10">
+      <div className={cn("mt-4 h-1 rounded-full", highlight ? "bg-background/25" : "bg-border")}>
         <div
-          className="h-full rounded-full bg-aurora transition-all duration-700"
+          className={cn("h-full rounded-full transition-all duration-700", highlight ? "bg-background" : "bg-accent")}
           style={{ width: `${value * 10}%` }}
         />
       </div>
