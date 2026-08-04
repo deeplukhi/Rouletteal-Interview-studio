@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { Flame, Target, TrendingUp, Trophy } from "lucide-react";
 import { QUESTIONS, TOPICS, type Question } from "@/data/questions";
 import type { VoiceFeedback } from "@/lib/interview.functions";
+import type { ActivityRow, Profile } from "@/lib/userData";
+import { effectiveStreak } from "@/lib/userData";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -9,12 +11,33 @@ interface Props {
   bookmarkedIds: string[];
   feedbackHistory: VoiceFeedback[];
   dailyGoal: number;
+  profile?: Profile | null;
+  activity?: ActivityRow[];
+  notesCount?: number;
+  recordingsCount?: number;
+  solvedDates?: string[];
 }
 
 const HEATMAP_WEEKS = 18;
+const DAY = 86_400_000;
 
-export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, dailyGoal }: Props) {
-  const solvedToday = solvedIds.length;
+export function ProgressDashboard({
+  solvedIds,
+  bookmarkedIds,
+  feedbackHistory,
+  dailyGoal,
+  profile = null,
+  activity = [],
+  notesCount = 0,
+  recordingsCount = 0,
+  solvedDates = [],
+}: Props) {
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const solvedToday = solvedDates.filter((d) => d === todayKey).length || (solvedIds.length ? 0 : 0);
+  const streak = effectiveStreak(profile);
+  const longest = profile?.longest_streak ?? 0;
+  const totalSolved = profile?.total_solved ?? solvedIds.length;
+
   const communication =
     feedbackHistory.length > 0
       ? feedbackHistory.reduce((sum, f) => sum + f.communication, 0) / feedbackHistory.length
@@ -26,7 +49,7 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
 
   const readiness = Math.min(
     100,
-    Math.round((solvedIds.length / QUESTIONS.length) * 60 + overall * 4),
+    Math.round((totalSolved / QUESTIONS.length) * 60 + overall * 4),
   );
 
   const topicRows = useMemo(() => {
@@ -42,16 +65,19 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
       .filter((row) => row.total > 0);
   }, [solvedIds]);
 
+  // Real activity heatmap: one cell per day, counting questions solved that day.
   const heatmap = useMemo(() => {
-    const cells: number[] = [];
-    for (let i = 0; i < HEATMAP_WEEKS * 7; i++) {
-      const seed = (i * 9301 + 49297) % 233280;
-      const value = seed / 233280;
-      cells.push(value > 0.62 ? Math.ceil(value * 4) : value > 0.4 ? 1 : 0);
+    const counts = new Map<string, number>();
+    solvedDates.forEach((d) => counts.set(d, (counts.get(d) ?? 0) + 1));
+    const cells: { key: string; level: number }[] = [];
+    const total = HEATMAP_WEEKS * 7;
+    const start = Date.now() - (total - 1) * DAY;
+    for (let i = 0; i < total; i++) {
+      const key = new Date(start + i * DAY).toISOString().slice(0, 10);
+      cells.push({ key, level: Math.min(4, counts.get(key) ?? 0) });
     }
-    cells[cells.length - 1] = Math.min(4, solvedToday);
     return cells;
-  }, [solvedToday]);
+  }, [solvedDates]);
 
   const cellTone = (level: number) =>
     cn(
@@ -74,10 +100,10 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
         />
         <Stat
           icon={<Flame className="size-4" />}
-          label="Streak"
-          value={`${solvedToday > 0 ? 12 : 11}`}
-          hint="days in a row"
-          progress={70}
+          label="Current streak"
+          value={`${streak}`}
+          hint={`longest ${longest} day${longest === 1 ? "" : "s"}`}
+          progress={longest > 0 ? (streak / Math.max(longest, 1)) * 100 : 0}
         />
         <Stat
           icon={<TrendingUp className="size-4" />}
@@ -99,8 +125,12 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
         <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow">
           <p className="eyebrow">Activity</p>
           <div className="mt-6 grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto">
-            {heatmap.map((level, i) => (
-              <div key={i} className={cn("size-3 rounded-[4px]", cellTone(level))} />
+            {heatmap.map((cell) => (
+              <div
+                key={cell.key}
+                title={`${cell.key} · ${cell.level} solved`}
+                className={cn("size-3 rounded-[4px]", cellTone(cell.level))}
+              />
             ))}
           </div>
           <div className="mt-6 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -109,6 +139,30 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
               <span key={l} className={cn("size-2.5 rounded-[3px]", cellTone(l))} />
             ))}
             More
+          </div>
+
+          <div className="mt-8 border-t border-border pt-6">
+            <p className="eyebrow">Recent activity</p>
+            <ul className="mt-4 space-y-3 text-sm">
+              {activity.length === 0 && (
+                <li className="text-muted-foreground">
+                  Nothing yet — solve a question or record an explanation.
+                </li>
+              )}
+              {activity.map((row) => (
+                <li key={row.id} className="flex items-baseline justify-between gap-4">
+                  <span className="truncate">
+                    <span className="text-muted-foreground">
+                      {row.kind === "recording" ? "Recorded" : "Solved"} ·{" "}
+                    </span>
+                    {row.label}
+                  </span>
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                    {new Date(row.created_at).toLocaleDateString()}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -132,12 +186,23 @@ export function ProgressDashboard({ solvedIds, bookmarkedIds, feedbackHistory, d
               </div>
             ))}
           </div>
-          <p className="mt-8 border-t border-border pt-5 text-xs text-muted-foreground">
-            {solvedIds.length} solved · {bookmarkedIds.length} bookmarked · {feedbackHistory.length}{" "}
-            voice reviews
-          </p>
+          <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 text-sm">
+            <Mini label="Questions solved" value={totalSolved} />
+            <Mini label="Notes saved" value={notesCount} />
+            <Mini label="Recordings" value={recordingsCount} />
+            <Mini label="Bookmarked" value={bookmarkedIds.length} />
+          </dl>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Mini({ label, value }: { label: string; value: number }) {
+  return (
+    <div>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="mt-1 font-display text-2xl tabular-nums">{value}</dd>
     </div>
   );
 }

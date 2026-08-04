@@ -11,15 +11,23 @@ interface Props {
   question: Question;
   solved: boolean;
   onSubmit: () => void;
+  initialNotes?: string;
+  onSaveNotes?: (content: string) => void;
 }
 
 const LANGUAGES = ["javascript", "typescript", "python", "java", "cpp"] as const;
 
-export function CodeWorkspace({ question, solved, onSubmit }: Props) {
+export function CodeWorkspace({
+  question,
+  solved,
+  onSubmit,
+  initialNotes = "",
+  onSaveNotes,
+}: Props) {
   const [code, setCode] = useState(question.starter);
   const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>("javascript");
   const [output, setOutput] = useState<{ tone: "ok" | "warn" | "err"; lines: string[] } | null>(null);
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(initialNotes);
   const [showNotes, setShowNotes] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
@@ -30,6 +38,18 @@ export function CodeWorkspace({ question, solved, onSubmit }: Props) {
     setSeconds(0);
     setRunning(true);
   }, [question.id, question.starter]);
+
+  useEffect(() => {
+    setNotes(initialNotes);
+  }, [question.id, initialNotes]);
+
+  // Debounced autosave of the scratchpad.
+  useEffect(() => {
+    if (!onSaveNotes || notes === initialNotes) return;
+    const id = setTimeout(() => onSaveNotes(notes), 900);
+    return () => clearTimeout(id);
+  }, [notes, initialNotes, onSaveNotes]);
+
 
   useEffect(() => {
     if (!running) return;

@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowDown, Code2 } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
@@ -8,8 +8,11 @@ import { QuestionDetail } from "@/components/QuestionDetail";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
 import { VoiceCoach } from "@/components/VoiceCoach";
 import { ProgressDashboard } from "@/components/ProgressDashboard";
+import { AccountMenu } from "@/components/AccountMenu";
+import { useUserData } from "@/hooks/useUserData";
 import { emptyFilters, filterQuestions, type Filters, type Question } from "@/data/questions";
 import type { VoiceFeedback } from "@/lib/interview.functions";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,13 +46,52 @@ const fadeUp = {
 function Index() {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [question, setQuestion] = useState<Question | null>(null);
-  const [solvedIds, setSolvedIds] = useState<string[]>([]);
+  const [localSolvedIds, setLocalSolvedIds] = useState<string[]>([]);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
   const [feedbackByQuestion, setFeedbackByQuestion] = useState<Record<string, VoiceFeedback>>({});
   const sessionRef = useRef<HTMLDivElement>(null);
 
+  const {
+    signedIn,
+    profile,
+    solved,
+    notes,
+    recordings,
+    activity,
+    saveSolve,
+    saveNote,
+    saveRecording,
+  } = useUserData();
+
   const pool = useMemo(() => filterQuestions(filters), [filters]);
-  const feedbackHistory = useMemo(() => Object.values(feedbackByQuestion), [feedbackByQuestion]);
+
+  const solvedIds = useMemo(
+    () => (signedIn ? solved.map((s) => s.question_id) : localSolvedIds),
+    [signedIn, solved, localSolvedIds],
+  );
+  const solvedDates = useMemo(
+    () => solved.map((s) => s.solved_at.slice(0, 10)),
+    [solved],
+  );
+
+  const feedbackHistory = useMemo(() => {
+    if (!signedIn) return Object.values(feedbackByQuestion);
+    return recordings.map((r) => ({
+      transcript: r.transcript ?? "",
+      verdict: r.verdict ?? "",
+      overall: Number(r.overall ?? 0),
+      correctness: Number(r.correctness ?? 0),
+      technical: Number(r.technical ?? 0),
+      communication: Number(r.communication ?? 0),
+      strengths: [],
+      improvements: [],
+    })) as VoiceFeedback[];
+  }, [signedIn, recordings, feedbackByQuestion]);
+
+  const currentNote = useMemo(
+    () => (question ? (notes.find((n) => n.question_id === question.id)?.content ?? "") : ""),
+    [notes, question],
+  );
 
   const handleSelect = (next: Question) => {
     setQuestion(next);
@@ -62,6 +104,24 @@ function Index() {
   const toggle = (list: string[], id: string) =>
     list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 
+  const handleSubmit = (q: Question) => {
+    setLocalSolvedIds((s) => (s.includes(q.id) ? s : [...s, q.id]));
+    if (signedIn) saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
+  };
+
+  const handleFeedback = (q: Question, feedback: VoiceFeedback) => {
+    setFeedbackByQuestion((prev) => ({ ...prev, [q.id]: feedback }));
+    if (signedIn) saveRecording({ questionId: q.id, title: q.title, feedback });
+  };
+
+  const handleNotes = useCallback(
+    (content: string) => {
+      if (!signedIn || !question) return;
+      saveNote({ questionId: question.id, title: question.title, content });
+    },
+    [signedIn, question, saveNote],
+  );
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-sm">
@@ -72,12 +132,15 @@ function Index() {
               Interview studio
             </span>
           </div>
-          <a
-            href="#progress"
-            className="rounded-full border border-border px-5 py-2 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
-          >
-            Progress
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href="#progress"
+              className="hidden rounded-full border border-border px-5 py-2 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 sm:inline-block"
+            >
+              Progress
+            </a>
+            <AccountMenu profile={profile} />
+          </div>
         </div>
       </header>
 
@@ -99,6 +162,15 @@ function Index() {
             Set your sheet, topic, company and round. Draw one question, explain your approach out
             loud, and let the AI score you the way a real interviewer would.
           </p>
+          {!signedIn && (
+            <Link
+              to="/auth"
+              search={{ mode: "signup" as const }}
+              className="rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
+            >
+              Create a free account to save your streak
+            </Link>
+          )}
         </motion.div>
 
         <FilterBar filters={filters} onChange={setFilters} matchCount={pool.length} />
@@ -114,6 +186,7 @@ function Index() {
           </button>
         )}
       </section>
+
 
       {/* SESSION */}
       <div ref={sessionRef} className="mx-auto max-w-6xl space-y-24 px-6 pb-32">
@@ -135,9 +208,7 @@ function Index() {
               <VoiceCoach
                 question={question}
                 feedback={feedbackByQuestion[question.id] ?? null}
-                onFeedback={(feedback) =>
-                  setFeedbackByQuestion((prev) => ({ ...prev, [question.id]: feedback }))
-                }
+                onFeedback={(feedback) => handleFeedback(question, feedback)}
               />
             </Section>
 
@@ -145,9 +216,9 @@ function Index() {
               <CodeWorkspace
                 question={question}
                 solved={solvedIds.includes(question.id)}
-                onSubmit={() =>
-                  setSolvedIds((s) => (s.includes(question.id) ? s : [...s, question.id]))
-                }
+                onSubmit={() => handleSubmit(question)}
+                initialNotes={currentNote}
+                onSaveNotes={handleNotes}
               />
             </Section>
           </>
@@ -172,9 +243,15 @@ function Index() {
               bookmarkedIds={bookmarkedIds}
               feedbackHistory={feedbackHistory}
               dailyGoal={3}
+              profile={profile}
+              activity={activity}
+              notesCount={notes.length}
+              recordingsCount={recordings.length}
+              solvedDates={solvedDates}
             />
           </Section>
         </div>
+
       </div>
 
       <footer className="border-t border-border">

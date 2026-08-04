@@ -1,0 +1,161 @@
+import { supabase } from "@/integrations/supabase/client";
+import type { VoiceFeedback } from "@/lib/interview.functions";
+
+export interface Profile {
+  id: string;
+  name: string | null;
+  email: string | null;
+  photo_url: string | null;
+  current_streak: number;
+  longest_streak: number;
+  last_solved_date: string | null;
+  total_solved: number;
+  last_login: string | null;
+  created_at: string;
+}
+
+export interface ActivityRow {
+  id: string;
+  kind: string;
+  label: string;
+  detail: string | null;
+  created_at: string;
+}
+
+export interface SolvedRow {
+  question_id: string;
+  title: string | null;
+  difficulty: string | null;
+  solved_at: string;
+}
+
+export interface RecordingRow {
+  id: string;
+  question_id: string;
+  question_title: string | null;
+  transcript: string | null;
+  verdict: string | null;
+  overall: number | null;
+  correctness: number | null;
+  technical: number | null;
+  communication: number | null;
+  created_at: string;
+}
+
+export interface NoteRow {
+  question_id: string;
+  title: string | null;
+  content: string;
+  updated_at: string;
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+const yesterday = () => new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+
+/** Streak resets to 0 the moment a full day is missed, even before the next solve. */
+export function effectiveStreak(profile: Profile | null | undefined) {
+  if (!profile?.last_solved_date) return 0;
+  if (profile.last_solved_date === today() || profile.last_solved_date === yesterday()) {
+    return profile.current_streak;
+  }
+  return 0;
+}
+
+export async function fetchProfile(userId: string) {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data as Profile | null;
+}
+
+export async function fetchSolved() {
+  const { data, error } = await supabase
+    .from("solved_questions")
+    .select("question_id, title, difficulty, solved_at")
+    .order("solved_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as SolvedRow[];
+}
+
+export async function fetchNotes() {
+  const { data, error } = await supabase
+    .from("notes")
+    .select("question_id, title, content, updated_at")
+    .order("updated_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as NoteRow[];
+}
+
+export async function fetchRecordings() {
+  const { data, error } = await supabase
+    .from("recordings")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(50);
+  if (error) throw error;
+  return (data ?? []) as RecordingRow[];
+}
+
+export async function fetchActivity() {
+  const { data, error } = await supabase
+    .from("activity")
+    .select("id, kind, label, detail, created_at")
+    .order("created_at", { ascending: false })
+    .limit(12);
+  if (error) throw error;
+  return (data ?? []) as ActivityRow[];
+}
+
+export async function recordSolved(input: {
+  questionId: string;
+  title: string;
+  difficulty: string;
+}) {
+  const { error } = await supabase.rpc("record_solved_question", {
+    _question_id: input.questionId,
+    _title: input.title,
+    _difficulty: input.difficulty,
+  });
+  if (error) throw error;
+}
+
+export async function saveNote(userId: string, questionId: string, title: string, content: string) {
+  const { error } = await supabase
+    .from("notes")
+    .upsert(
+      { user_id: userId, question_id: questionId, title, content },
+      { onConflict: "user_id,question_id" },
+    );
+  if (error) throw error;
+}
+
+export async function saveRecording(
+  userId: string,
+  questionId: string,
+  questionTitle: string,
+  feedback: VoiceFeedback,
+) {
+  const { error } = await supabase.from("recordings").insert({
+    user_id: userId,
+    question_id: questionId,
+    question_title: questionTitle,
+    transcript: feedback.transcript,
+    verdict: feedback.verdict,
+    overall: feedback.overall,
+    correctness: feedback.correctness,
+    technical: feedback.technical,
+    communication: feedback.communication,
+    strengths: feedback.strengths,
+    improvements: feedback.improvements,
+  });
+  if (error) throw error;
+  await supabase.from("activity").insert({
+    user_id: userId,
+    kind: "recording",
+    label: questionTitle,
+    detail: `Voice review scored ${feedback.overall.toFixed(1)}/10`,
+  });
+}
