@@ -14,13 +14,208 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activity: {
+        Row: {
+          created_at: string
+          detail: string | null
+          id: string
+          kind: string
+          label: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          detail?: string | null
+          id?: string
+          kind: string
+          label: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          detail?: string | null
+          id?: string
+          kind?: string
+          label?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notes: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          question_id: string
+          title: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          id?: string
+          question_id: string
+          title?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          question_id?: string
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          current_streak: number
+          email: string | null
+          id: string
+          last_login: string | null
+          last_solved_date: string | null
+          longest_streak: number
+          name: string | null
+          photo_url: string | null
+          total_solved: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          current_streak?: number
+          email?: string | null
+          id: string
+          last_login?: string | null
+          last_solved_date?: string | null
+          longest_streak?: number
+          name?: string | null
+          photo_url?: string | null
+          total_solved?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_streak?: number
+          email?: string | null
+          id?: string
+          last_login?: string | null
+          last_solved_date?: string | null
+          longest_streak?: number
+          name?: string | null
+          photo_url?: string | null
+          total_solved?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      recordings: {
+        Row: {
+          communication: number | null
+          correctness: number | null
+          created_at: string
+          id: string
+          improvements: string[]
+          overall: number | null
+          question_id: string
+          question_title: string | null
+          strengths: string[]
+          technical: number | null
+          transcript: string | null
+          user_id: string
+          verdict: string | null
+        }
+        Insert: {
+          communication?: number | null
+          correctness?: number | null
+          created_at?: string
+          id?: string
+          improvements?: string[]
+          overall?: number | null
+          question_id: string
+          question_title?: string | null
+          strengths?: string[]
+          technical?: number | null
+          transcript?: string | null
+          user_id: string
+          verdict?: string | null
+        }
+        Update: {
+          communication?: number | null
+          correctness?: number | null
+          created_at?: string
+          id?: string
+          improvements?: string[]
+          overall?: number | null
+          question_id?: string
+          question_title?: string | null
+          strengths?: string[]
+          technical?: number | null
+          transcript?: string | null
+          user_id?: string
+          verdict?: string | null
+        }
+        Relationships: []
+      }
+      solved_questions: {
+        Row: {
+          difficulty: string | null
+          id: string
+          question_id: string
+          solved_at: string
+          title: string | null
+          user_id: string
+        }
+        Insert: {
+          difficulty?: string | null
+          id?: string
+          question_id: string
+          solved_at?: string
+          title?: string | null
+          user_id: string
+        }
+        Update: {
+          difficulty?: string | null
+          id?: string
+          question_id?: string
+          solved_at?: string
+          title?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      current_streak_value: { Args: never; Returns: number }
+      record_solved_question: {
+        Args: { _difficulty?: string; _question_id: string; _title?: string }
+        Returns: {
+          created_at: string
+          current_streak: number
+          email: string | null
+          id: string
+          last_login: string | null
+          last_solved_date: string | null
+          longest_streak: number
+          name: string | null
+          photo_url: string | null
+          total_solved: number
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
