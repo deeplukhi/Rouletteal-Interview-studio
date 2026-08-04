@@ -1,0 +1,67 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/lib/auth";
+import {
+  fetchActivity,
+  fetchNotes,
+  fetchProfile,
+  fetchRecordings,
+  fetchSolved,
+  recordSolved,
+  saveNote,
+  saveRecording,
+} from "@/lib/userData";
+import type { VoiceFeedback } from "@/lib/interview.functions";
+
+export function useUserData() {
+  const { user } = useAuth();
+  const uid = user?.id ?? null;
+  const qc = useQueryClient();
+
+  const enabled = Boolean(uid);
+
+  const profile = useQuery({
+    queryKey: ["profile", uid],
+    queryFn: () => fetchProfile(uid!),
+    enabled,
+  });
+  const solved = useQuery({ queryKey: ["solved", uid], queryFn: fetchSolved, enabled });
+  const notes = useQuery({ queryKey: ["notes", uid], queryFn: fetchNotes, enabled });
+  const recordings = useQuery({ queryKey: ["recordings", uid], queryFn: fetchRecordings, enabled });
+  const activity = useQuery({ queryKey: ["activity", uid], queryFn: fetchActivity, enabled });
+
+  const invalidate = () => {
+    ["profile", "solved", "notes", "recordings", "activity"].forEach((key) =>
+      qc.invalidateQueries({ queryKey: [key, uid] }),
+    );
+  };
+
+  const solveMutation = useMutation({
+    mutationFn: (input: { questionId: string; title: string; difficulty: string }) =>
+      recordSolved(input),
+    onSuccess: invalidate,
+  });
+
+  const noteMutation = useMutation({
+    mutationFn: (input: { questionId: string; title: string; content: string }) =>
+      saveNote(uid!, input.questionId, input.title, input.content),
+    onSuccess: invalidate,
+  });
+
+  const recordingMutation = useMutation({
+    mutationFn: (input: { questionId: string; title: string; feedback: VoiceFeedback }) =>
+      saveRecording(uid!, input.questionId, input.title, input.feedback),
+    onSuccess: invalidate,
+  });
+
+  return {
+    signedIn: enabled,
+    profile: profile.data ?? null,
+    solved: solved.data ?? [],
+    notes: notes.data ?? [],
+    recordings: recordings.data ?? [],
+    activity: activity.data ?? [],
+    saveSolve: solveMutation.mutate,
+    saveNote: noteMutation.mutate,
+    saveRecording: recordingMutation.mutate,
+  };
+}
