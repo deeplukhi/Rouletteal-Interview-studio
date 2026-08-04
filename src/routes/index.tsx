@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowDown, Code2 } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
@@ -8,8 +8,11 @@ import { QuestionDetail } from "@/components/QuestionDetail";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
 import { VoiceCoach } from "@/components/VoiceCoach";
 import { ProgressDashboard } from "@/components/ProgressDashboard";
+import { AccountMenu } from "@/components/AccountMenu";
+import { useUserData } from "@/hooks/useUserData";
 import { emptyFilters, filterQuestions, type Filters, type Question } from "@/data/questions";
 import type { VoiceFeedback } from "@/lib/interview.functions";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
