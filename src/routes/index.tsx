@@ -208,9 +208,7 @@ function Index() {
               <VoiceCoach
                 question={question}
                 feedback={feedbackByQuestion[question.id] ?? null}
-                onFeedback={(feedback) =>
-                  setFeedbackByQuestion((prev) => ({ ...prev, [question.id]: feedback }))
-                }
+                onFeedback={(feedback) => handleFeedback(question, feedback)}
               />
             </Section>
 
@@ -218,9 +216,9 @@ function Index() {
               <CodeWorkspace
                 question={question}
                 solved={solvedIds.includes(question.id)}
-                onSubmit={() =>
-                  setSolvedIds((s) => (s.includes(question.id) ? s : [...s, question.id]))
-                }
+                onSubmit={() => handleSubmit(question)}
+                initialNotes={currentNote}
+                onSaveNotes={handleNotes}
               />
             </Section>
           </>
@@ -245,9 +243,15 @@ function Index() {
               bookmarkedIds={bookmarkedIds}
               feedbackHistory={feedbackHistory}
               dailyGoal={3}
+              profile={profile}
+              activity={activity}
+              notesCount={notes.length}
+              recordingsCount={recordings.length}
+              solvedDates={solvedDates}
             />
           </Section>
         </div>
+
       </div>
 
       <footer className="border-t border-border">
