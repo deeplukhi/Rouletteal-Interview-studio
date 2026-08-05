@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
 import {
+  deleteNote,
   fetchActivity,
   fetchNotes,
   fetchProfile,
@@ -9,6 +10,9 @@ import {
   recordSolved,
   saveNote,
   saveRecording,
+  updateProfile,
+  uploadAvatar,
+  type Profile,
 } from "@/lib/userData";
 import type { VoiceFeedback } from "@/lib/interview.functions";
 
