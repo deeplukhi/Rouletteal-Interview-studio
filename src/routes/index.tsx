@@ -47,21 +47,11 @@ function Index() {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [question, setQuestion] = useState<Question | null>(null);
   const [localSolvedIds, setLocalSolvedIds] = useState<string[]>([]);
-  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
   const [feedbackByQuestion, setFeedbackByQuestion] = useState<Record<string, VoiceFeedback>>({});
   const sessionRef = useRef<HTMLDivElement>(null);
 
-  const {
-    signedIn,
-    profile,
-    solved,
-    notes,
-    recordings,
-    activity,
-    saveSolve,
-    saveNote,
-    saveRecording,
-  } = useUserData();
+  const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording } = useUserData();
+  const { bookmarks, toggleBookmark } = useCollections();
 
   const pool = useMemo(() => filterQuestions(filters), [filters]);
 
@@ -69,24 +59,6 @@ function Index() {
     () => (signedIn ? solved.map((s) => s.question_id) : localSolvedIds),
     [signedIn, solved, localSolvedIds],
   );
-  const solvedDates = useMemo(
-    () => solved.map((s) => s.solved_at.slice(0, 10)),
-    [solved],
-  );
-
-  const feedbackHistory = useMemo(() => {
-    if (!signedIn) return Object.values(feedbackByQuestion);
-    return recordings.map((r) => ({
-      transcript: r.transcript ?? "",
-      verdict: r.verdict ?? "",
-      overall: Number(r.overall ?? 0),
-      correctness: Number(r.correctness ?? 0),
-      technical: Number(r.technical ?? 0),
-      communication: Number(r.communication ?? 0),
-      strengths: [],
-      improvements: [],
-    })) as VoiceFeedback[];
-  }, [signedIn, recordings, feedbackByQuestion]);
 
   const currentNote = useMemo(
     () => (question ? (notes.find((n) => n.question_id === question.id)?.content ?? "") : ""),
@@ -100,9 +72,6 @@ function Index() {
       900,
     );
   };
-
-  const toggle = (list: string[], id: string) =>
-    list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 
   const handleSubmit = (q: Question) => {
     setLocalSolvedIds((s) => (s.includes(q.id) ? s : [...s, q.id]));
@@ -124,25 +93,8 @@ function Index() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-display text-xl tracking-tight">Rouletteal</span>
-            <span className="hidden text-[11px] uppercase tracking-[0.22em] text-muted-foreground sm:inline">
-              Interview studio
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="#progress"
-              className="hidden rounded-full border border-border px-5 py-2 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 sm:inline-block"
-            >
-              Progress
-            </a>
-            <AccountMenu profile={profile} />
-          </div>
-        </div>
-      </header>
+      <SiteHeader profile={profile} />
+
 
       {/* HERO */}
       <section className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pb-28 pt-24 sm:pt-32">
