@@ -73,8 +73,10 @@ export type Database = {
       }
       profiles: {
         Row: {
+          bio: string | null
           created_at: string
           current_streak: number
+          daily_goal: number
           email: string | null
           id: string
           last_login: string | null
@@ -84,10 +86,13 @@ export type Database = {
           photo_url: string | null
           total_solved: number
           updated_at: string
+          username: string | null
         }
         Insert: {
+          bio?: string | null
           created_at?: string
           current_streak?: number
+          daily_goal?: number
           email?: string | null
           id: string
           last_login?: string | null
@@ -97,10 +102,13 @@ export type Database = {
           photo_url?: string | null
           total_solved?: number
           updated_at?: string
+          username?: string | null
         }
         Update: {
+          bio?: string | null
           created_at?: string
           current_streak?: number
+          daily_goal?: number
           email?: string | null
           id?: string
           last_login?: string | null
@@ -110,6 +118,7 @@ export type Database = {
           photo_url?: string | null
           total_solved?: number
           updated_at?: string
+          username?: string | null
         }
         Relationships: []
       }
@@ -197,8 +206,10 @@ export type Database = {
       record_solved_question: {
         Args: { _difficulty?: string; _question_id: string; _title?: string }
         Returns: {
+          bio: string | null
           created_at: string
           current_streak: number
+          daily_goal: number
           email: string | null
           id: string
           last_login: string | null
@@ -208,6 +219,7 @@ export type Database = {
           photo_url: string | null
           total_solved: number
           updated_at: string
+          username: string | null
         }
         SetofOptions: {
           from: "*"
