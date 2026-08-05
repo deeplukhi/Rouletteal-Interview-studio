@@ -6,6 +6,9 @@ export interface Profile {
   name: string | null;
   email: string | null;
   photo_url: string | null;
+  username: string | null;
+  bio: string | null;
+  daily_goal: number;
   current_streak: number;
   longest_streak: number;
   last_solved_date: string | null;
