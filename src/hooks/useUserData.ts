@@ -57,6 +57,24 @@ export function useUserData() {
     onSuccess: invalidate,
   });
 
+  const deleteNoteMutation = useMutation({
+    mutationFn: (questionId: string) => deleteNote(questionId),
+    onSuccess: invalidate,
+  });
+
+  const profileMutation = useMutation({
+    mutationFn: (patch: Partial<Profile>) => updateProfile(uid!, patch),
+    onSuccess: invalidate,
+  });
+
+  const avatarMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const url = await uploadAvatar(uid!, file);
+      await updateProfile(uid!, { photo_url: url });
+    },
+    onSuccess: invalidate,
+  });
+
   return {
     signedIn: enabled,
     profile: profile.data ?? null,
@@ -67,5 +85,10 @@ export function useUserData() {
     saveSolve: solveMutation.mutate,
     saveNote: noteMutation.mutate,
     saveRecording: recordingMutation.mutate,
+    deleteNote: deleteNoteMutation.mutate,
+    updateProfile: profileMutation.mutateAsync,
+    savingProfile: profileMutation.isPending,
+    uploadAvatar: avatarMutation.mutateAsync,
+    uploadingAvatar: avatarMutation.isPending,
   };
 }
