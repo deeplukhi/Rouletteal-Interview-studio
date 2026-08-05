@@ -156,7 +156,7 @@ function ProfilePage() {
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="input-pill"
+                    className="w-full rounded-full border border-border bg-background px-5 py-2.5 text-sm outline-none focus:border-foreground/30"
                     placeholder="Ada Lovelace"
                   />
                 </Field>
@@ -164,7 +164,7 @@ function ProfilePage() {
                   <input
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="input-pill"
+                    className="w-full rounded-full border border-border bg-background px-5 py-2.5 text-sm outline-none focus:border-foreground/30"
                     placeholder="ada"
                   />
                 </Field>
