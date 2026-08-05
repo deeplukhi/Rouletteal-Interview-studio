@@ -147,8 +147,8 @@ function Index() {
             <Section index="01" title="The question" subtitle="Read the brief, note the constraints.">
               <QuestionDetail
                 question={question}
-                bookmarked={bookmarkedIds.includes(question.id)}
-                onToggleBookmark={() => setBookmarkedIds((b) => toggle(b, question.id))}
+                bookmarked={bookmarks.includes(question.id)}
+                onToggleBookmark={() => toggleBookmark(question.id)}
               />
             </Section>
 
