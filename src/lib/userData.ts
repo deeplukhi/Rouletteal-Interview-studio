@@ -162,3 +162,31 @@ export async function saveRecording(
     detail: `Voice review scored ${feedback.overall.toFixed(1)}/10`,
   });
 }
+
+export async function updateProfile(
+  userId: string,
+  patch: Partial<Pick<Profile, "name" | "username" | "bio" | "daily_goal" | "photo_url">>,
+) {
+  const { error } = await supabase.from("profiles").update(patch).eq("id", userId);
+  if (error) throw error;
+}
+
+/** Uploads to the private avatars bucket and returns a long-lived signed URL. */
+export async function uploadAvatar(userId: string, file: File) {
+  const ext = file.name.split(".").pop()?.toLowerCase() || "png";
+  const path = `${userId}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage
+    .from("avatars")
+    .upload(path, file, { upsert: true, contentType: file.type });
+  if (error) throw error;
+  const { data, error: signError } = await supabase.storage
+    .from("avatars")
+    .createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
+  if (signError) throw signError;
+  return data.signedUrl;
+}
+
+export async function deleteNote(questionId: string) {
+  const { error } = await supabase.from("notes").delete().eq("question_id", questionId);
+  if (error) throw error;
+}
