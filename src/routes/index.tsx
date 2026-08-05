@@ -188,32 +188,27 @@ function Index() {
           </motion.div>
         )}
 
-        <div id="progress" className="scroll-mt-28">
-          <Section index="04" title="Your progress" subtitle="Consistency, coverage and interview readiness.">
-            <ProgressDashboard
-              solvedIds={solvedIds}
-              bookmarkedIds={bookmarkedIds}
-              feedbackHistory={feedbackHistory}
-              dailyGoal={3}
-              profile={profile}
-              activity={activity}
-              notesCount={notes.length}
-              recordingsCount={recordings.length}
-              solvedDates={solvedDates}
-            />
-          </Section>
-        </div>
-
+        <motion.div
+          {...fadeUp}
+          className="flex flex-col items-center gap-4 rounded-[2rem] border border-border bg-card px-8 py-16 text-center soft-shadow"
+        >
+          <p className="eyebrow">Chapter 04 · Analytics</p>
+          <h2 className="font-display text-3xl">Your streaks and readiness live on Progress</h2>
+          <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
+            Daily goal, heatmap, topic coverage and communication scoring — all in one calm
+            dashboard.
+          </p>
+          <Link
+            to="/progress"
+            className="mt-2 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
+          >
+            Open progress
+          </Link>
+        </motion.div>
       </div>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-12">
-          <span className="font-display text-lg">Rouletteal</span>
-          <span className="text-sm text-muted-foreground">
-            Practice like it is the real loop — calmly.
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
+
     </div>
   );
 }
