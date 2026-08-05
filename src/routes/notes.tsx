@@ -49,7 +49,7 @@ function renderMarkdown(src: string) {
         out.push('<ul class="my-3 list-disc space-y-1 pl-5">');
         list = true;
       }
-      out.push(`<li>${inline(bullet[1])}</li>`);
+      out.push(`<li>${inline(bullet[1] ?? "")}</li>`);
       continue;
     }
     if (list) {
@@ -59,8 +59,9 @@ function renderMarkdown(src: string) {
     const heading = /^(#{1,3})\s+(.*)$/.exec(line);
     if (heading) {
       const sizes = ["text-3xl", "text-2xl", "text-xl"];
+      const level = (heading[1] ?? "#").length;
       out.push(
-        `<h${heading[1].length} class="mt-6 font-display ${sizes[heading[1].length - 1]}">${inline(heading[2])}</h${heading[1].length}>`,
+        `<h${level} class="mt-6 font-display ${sizes[level - 1]}">${inline(heading[2] ?? "")}</h${level}>`,
       );
       continue;
     }
