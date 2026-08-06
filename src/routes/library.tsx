@@ -49,17 +49,19 @@ function LibraryPage() {
   const store = useCollections();
   const [tab, setTab] = useState<TabId>("favorites");
   const [newCollection, setNewCollection] = useState("");
+  const [query, setQuery] = useState("");
 
   const solvedIds = useMemo(() => solved.map((s) => s.question_id), [solved]);
   const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
   const pick = (ids: string[]) => ids.map((id) => byId.get(id)).filter(Boolean) as Question[];
+  const search = (items: Question[]) => items.filter((q) => matchesQuery(q, query));
 
   const lists: Record<Exclude<TabId, "collections">, Question[]> = {
-    favorites: pick(store.favorites),
-    bookmarks: pick(store.bookmarks),
-    revision: pick(store.revision),
-    solved: pick(solvedIds),
-    unsolved: QUESTIONS.filter((q) => !solvedIds.includes(q.id)),
+    favorites: search(pick(store.favorites)),
+    bookmarks: search(pick(store.bookmarks)),
+    revision: search(pick(store.revision)),
+    solved: search(pick(solvedIds)),
+    unsolved: search(QUESTIONS.filter((q) => !solvedIds.includes(q.id))),
   };
 
   const counts: Record<TabId, number> = {
@@ -70,6 +72,7 @@ function LibraryPage() {
     unsolved: lists.unsolved.length,
     collections: store.collections.length,
   };
+
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
