@@ -9,8 +9,10 @@ const NAV = [
   { to: "/library", label: "Library" },
   { to: "/notes", label: "Notes" },
   { to: "/progress", label: "Progress" },
+  { to: "/history", label: "History" },
   { to: "/profile", label: "Profile" },
 ] as const;
+
 
 export function SiteHeader({ profile }: { profile: Profile | null }) {
   const [open, setOpen] = useState(false);

@@ -1,6 +1,11 @@
 import { useMemo } from "react";
 import { Flame, Target, TrendingUp, Trophy } from "lucide-react";
 import { QUESTIONS, TOPICS, type Question } from "@/data/questions";
+import {
+  ContributionHeatmap,
+  type HeatSession,
+  type HeatSolved,
+} from "@/components/ContributionHeatmap";
 import type { VoiceFeedback } from "@/lib/interview.functions";
 import type { ActivityRow, Profile } from "@/lib/userData";
 import { effectiveStreak } from "@/lib/userData";
@@ -16,10 +21,9 @@ interface Props {
   notesCount?: number;
   recordingsCount?: number;
   solvedDates?: string[];
+  heatSolved?: HeatSolved[];
+  heatSessions?: HeatSession[];
 }
-
-const HEATMAP_WEEKS = 18;
-const DAY = 86_400_000;
 
 export function ProgressDashboard({
   solvedIds,
@@ -31,7 +35,10 @@ export function ProgressDashboard({
   notesCount = 0,
   recordingsCount = 0,
   solvedDates = [],
+  heatSolved = [],
+  heatSessions = [],
 }: Props) {
+
   const todayKey = new Date().toISOString().slice(0, 10);
   const solvedToday = solvedDates.filter((d) => d === todayKey).length || (solvedIds.length ? 0 : 0);
   const streak = effectiveStreak(profile);
@@ -65,28 +72,6 @@ export function ProgressDashboard({
       .filter((row) => row.total > 0);
   }, [solvedIds]);
 
-  // Real activity heatmap: one cell per day, counting questions solved that day.
-  const heatmap = useMemo(() => {
-    const counts = new Map<string, number>();
-    solvedDates.forEach((d) => counts.set(d, (counts.get(d) ?? 0) + 1));
-    const cells: { key: string; level: number }[] = [];
-    const total = HEATMAP_WEEKS * 7;
-    const start = Date.now() - (total - 1) * DAY;
-    for (let i = 0; i < total; i++) {
-      const key = new Date(start + i * DAY).toISOString().slice(0, 10);
-      cells.push({ key, level: Math.min(4, counts.get(key) ?? 0) });
-    }
-    return cells;
-  }, [solvedDates]);
-
-  const cellTone = (level: number) =>
-    cn(
-      level === 0 && "bg-secondary",
-      level === 1 && "bg-primary/20",
-      level === 2 && "bg-primary/40",
-      level === 3 && "bg-primary/65",
-      level >= 4 && "bg-primary",
-    );
 
   return (
     <div className="space-y-8">
@@ -123,23 +108,11 @@ export function ProgressDashboard({
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow">
-          <p className="eyebrow">Activity</p>
-          <div className="mt-6 grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto">
-            {heatmap.map((cell) => (
-              <div
-                key={cell.key}
-                title={`${cell.key} · ${cell.level} solved`}
-                className={cn("size-3 rounded-[4px]", cellTone(cell.level))}
-              />
-            ))}
+          <p className="eyebrow">Contribution activity</p>
+          <div className="mt-6">
+            <ContributionHeatmap solved={heatSolved} sessions={heatSessions} />
           </div>
-          <div className="mt-6 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Less
-            {[0, 1, 2, 3, 4].map((l) => (
-              <span key={l} className={cn("size-2.5 rounded-[3px]", cellTone(l))} />
-            ))}
-            More
-          </div>
+
 
           <div className="mt-8 border-t border-border pt-6">
             <p className="eyebrow">Recent activity</p>

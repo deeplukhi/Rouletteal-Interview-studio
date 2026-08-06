@@ -5,12 +5,12 @@ import { ArrowDown, Code2 } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
 import { Roulette } from "@/components/Roulette";
 import { QuestionDetail } from "@/components/QuestionDetail";
-import { CodeWorkspace } from "@/components/CodeWorkspace";
+import { CodeWorkspace, type SubmitPayload } from "@/components/CodeWorkspace";
 import { VoiceCoach } from "@/components/VoiceCoach";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { useUserData } from "@/hooks/useUserData";
-import { useCollections } from "@/lib/collections";
 import { emptyFilters, filterQuestions, type Filters, type Question } from "@/data/questions";
+
 import type { VoiceFeedback } from "@/lib/interview.functions";
 
 
@@ -50,8 +50,8 @@ function Index() {
   const [feedbackByQuestion, setFeedbackByQuestion] = useState<Record<string, VoiceFeedback>>({});
   const sessionRef = useRef<HTMLDivElement>(null);
 
-  const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording } = useUserData();
-  const { bookmarks, toggleBookmark } = useCollections();
+  const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording, saveSession } =
+    useUserData();
 
   const pool = useMemo(() => filterQuestions(filters), [filters]);
 
@@ -73,15 +73,28 @@ function Index() {
     );
   };
 
-  const handleSubmit = (q: Question) => {
+  const handleSubmit = (q: Question, payload: SubmitPayload) => {
     setLocalSolvedIds((s) => (s.includes(q.id) ? s : [...s, q.id]));
-    if (signedIn) saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
+    if (!signedIn) return;
+    saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
+    const feedback = feedbackByQuestion[q.id];
+    saveSession({
+      questionId: q.id,
+      questionTitle: q.title,
+      difficulty: q.difficulty,
+      language: payload.language,
+      timeSeconds: payload.timeSeconds,
+      aiScore: feedback ? feedback.overall : null,
+      hasRecording: Boolean(feedback),
+      result: payload.result,
+    });
   };
 
   const handleFeedback = (q: Question, feedback: VoiceFeedback) => {
     setFeedbackByQuestion((prev) => ({ ...prev, [q.id]: feedback }));
     if (signedIn) saveRecording({ questionId: q.id, title: q.title, feedback });
   };
+
 
   const handleNotes = useCallback(
     (content: string) => {
@@ -145,11 +158,7 @@ function Index() {
         {question ? (
           <>
             <Section index="01" title="The question" subtitle="Read the brief, note the constraints.">
-              <QuestionDetail
-                question={question}
-                bookmarked={bookmarks.includes(question.id)}
-                onToggleBookmark={() => toggleBookmark(question.id)}
-              />
+              <QuestionDetail question={question} />
             </Section>
 
             <Section
@@ -168,12 +177,13 @@ function Index() {
               <CodeWorkspace
                 question={question}
                 solved={solvedIds.includes(question.id)}
-                onSubmit={() => handleSubmit(question)}
+                onSubmit={(payload) => handleSubmit(question, payload)}
                 initialNotes={currentNote}
                 onSaveNotes={handleNotes}
               />
             </Section>
           </>
+
         ) : (
           <motion.div
             {...fadeUp}

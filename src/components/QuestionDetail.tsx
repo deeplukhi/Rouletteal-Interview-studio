@@ -1,11 +1,10 @@
-import { Bookmark, BookmarkCheck, Building2, Layers, Tag } from "lucide-react";
+import { Building2, Layers, Tag } from "lucide-react";
+import { QuestionActions } from "@/components/QuestionActions";
 import { cn } from "@/lib/utils";
 import type { Question } from "@/data/questions";
 
 interface Props {
   question: Question;
-  bookmarked: boolean;
-  onToggleBookmark: () => void;
 }
 
 const tone: Record<string, string> = {
@@ -14,7 +13,7 @@ const tone: Record<string, string> = {
   Hard: "border-destructive/40 text-destructive",
 };
 
-export function QuestionDetail({ question, bookmarked, onToggleBookmark }: Props) {
+export function QuestionDetail({ question }: Props) {
   return (
     <article className="rounded-[2rem] border border-border bg-card p-8 soft-shadow sm:p-12">
       <div className="flex flex-wrap items-start justify-between gap-6">
@@ -37,17 +36,9 @@ export function QuestionDetail({ question, bookmarked, onToggleBookmark }: Props
           </h3>
         </div>
 
-        <button
-          onClick={onToggleBookmark}
-          className={cn(
-            "inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm transition-all hover:-translate-y-0.5",
-            bookmarked ? "bg-accent text-accent-foreground border-transparent" : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {bookmarked ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
-          {bookmarked ? "Saved" : "Bookmark"}
-        </button>
+        <QuestionActions questionId={question.id} />
       </div>
+
 
       <p className="mt-8 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">
         {question.prompt}

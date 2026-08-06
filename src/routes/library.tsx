@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { Bookmark, Check, Circle, FolderPlus, Heart, RotateCcw, Trash2 } from "lucide-react";
+import { Check, Circle, FolderPlus, Search, Trash2 } from "lucide-react";
 import { SiteFooter, SiteHeader, PageIntro } from "@/components/SiteHeader";
+import { QuestionActions } from "@/components/QuestionActions";
 import { useUserData } from "@/hooks/useUserData";
 import { useCollections } from "@/lib/collections";
+import { matchesQuery } from "@/lib/search";
 import { QUESTIONS, type Question } from "@/data/questions";
 import { cn } from "@/lib/utils";
+
 
 export const Route = createFileRoute("/library")({
   head: () => ({
@@ -46,17 +49,19 @@ function LibraryPage() {
   const store = useCollections();
   const [tab, setTab] = useState<TabId>("favorites");
   const [newCollection, setNewCollection] = useState("");
+  const [query, setQuery] = useState("");
 
   const solvedIds = useMemo(() => solved.map((s) => s.question_id), [solved]);
   const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
   const pick = (ids: string[]) => ids.map((id) => byId.get(id)).filter(Boolean) as Question[];
+  const search = (items: Question[]) => items.filter((q) => matchesQuery(q, query));
 
   const lists: Record<Exclude<TabId, "collections">, Question[]> = {
-    favorites: pick(store.favorites),
-    bookmarks: pick(store.bookmarks),
-    revision: pick(store.revision),
-    solved: pick(solvedIds),
-    unsolved: QUESTIONS.filter((q) => !solvedIds.includes(q.id)),
+    favorites: search(pick(store.favorites)),
+    bookmarks: search(pick(store.bookmarks)),
+    revision: search(pick(store.revision)),
+    solved: search(pick(solvedIds)),
+    unsolved: search(QUESTIONS.filter((q) => !solvedIds.includes(q.id))),
   };
 
   const counts: Record<TabId, number> = {
@@ -68,6 +73,7 @@ function LibraryPage() {
     collections: store.collections.length,
   };
 
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <SiteHeader profile={profile} />
@@ -78,6 +84,16 @@ function LibraryPage() {
       />
 
       <main className="mx-auto max-w-6xl px-6 pb-28">
+        <label className="mb-6 flex items-center gap-3 rounded-full border border-border bg-card px-6 py-3 soft-shadow">
+          <Search className="size-4 shrink-0 text-muted-foreground" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by question, topic, company, sheet or difficulty…"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          />
+        </label>
+
         <div className="flex flex-wrap gap-2.5">
           {TABS.map((t) => (
             <button
@@ -95,6 +111,7 @@ function LibraryPage() {
             </button>
           ))}
         </div>
+
 
         <motion.div
           key={tab}
@@ -141,7 +158,7 @@ function LibraryPage() {
                   </div>
                   <div className="mt-6 space-y-3">
                     {pick(c.questionIds).map((q) => (
-                      <Row key={q.id} q={q} store={store} solvedIds={solvedIds} />
+                      <Row key={q.id} q={q} solvedIds={solvedIds} />
                     ))}
                     {c.questionIds.length === 0 && (
                       <p className="text-sm text-muted-foreground">
@@ -178,7 +195,7 @@ function LibraryPage() {
             <div className="space-y-3">
               {lists[tab].length === 0 && <Empty label="Nothing here yet." />}
               {lists[tab].map((q) => (
-                <Row key={q.id} q={q} store={store} solvedIds={solvedIds} />
+                <Row key={q.id} q={q} solvedIds={solvedIds} />
               ))}
             </div>
           )}
@@ -208,15 +225,7 @@ function Empty({ label }: { label: string }) {
   );
 }
 
-function Row({
-  q,
-  store,
-  solvedIds,
-}: {
-  q: Question;
-  store: ReturnType<typeof useCollections>;
-  solvedIds: string[];
-}) {
+function Row({ q, solvedIds }: { q: Question; solvedIds: string[] }) {
   const isSolved = solvedIds.includes(q.id);
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-border bg-card px-6 py-5 soft-shadow transition-transform duration-300 hover:-translate-y-0.5">
@@ -231,54 +240,8 @@ function Row({
           {isSolved ? <Check className="size-3.5" /> : <Circle className="size-3.5" />}
           {isSolved ? "Solved" : "Unsolved"}
         </span>
-        <IconToggle
-          active={store.favorites.includes(q.id)}
-          onClick={() => store.toggleFavorite(q.id)}
-          label="Favorite"
-        >
-          <Heart className="size-4" />
-        </IconToggle>
-        <IconToggle
-          active={store.bookmarks.includes(q.id)}
-          onClick={() => store.toggleBookmark(q.id)}
-          label="Bookmark"
-        >
-          <Bookmark className="size-4" />
-        </IconToggle>
-        <IconToggle
-          active={store.revision.includes(q.id)}
-          onClick={() => store.toggleRevision(q.id)}
-          label="Revision"
-        >
-          <RotateCcw className="size-4" />
-        </IconToggle>
+        <QuestionActions questionId={q.id} />
       </div>
     </div>
-  );
-}
-
-function IconToggle({
-  active,
-  onClick,
-  label,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      title={label}
-      className={cn(
-        "flex size-9 items-center justify-center rounded-full border border-border transition-all hover:-translate-y-0.5 hover:border-foreground/30",
-        active && "border-transparent bg-foreground text-background",
-      )}
-    >
-      {children}
-    </button>
   );
 }

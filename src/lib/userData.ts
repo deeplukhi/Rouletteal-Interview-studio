@@ -52,6 +52,19 @@ export interface NoteRow {
   updated_at: string;
 }
 
+export interface SessionRow {
+  id: string;
+  question_id: string;
+  question_title: string | null;
+  difficulty: string | null;
+  language: string | null;
+  time_seconds: number;
+  ai_score: number | null;
+  has_recording: boolean;
+  result: string | null;
+  created_at: string;
+}
+
 const today = () => new Date().toISOString().slice(0, 10);
 const yesterday = () => new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
 
@@ -188,5 +201,42 @@ export async function uploadAvatar(userId: string, file: File) {
 
 export async function deleteNote(questionId: string) {
   const { error } = await supabase.from("notes").delete().eq("question_id", questionId);
+  if (error) throw error;
+}
+
+export async function fetchSessions() {
+  const { data, error } = await supabase
+    .from("sessions")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) throw error;
+  return (data ?? []) as SessionRow[];
+}
+
+export async function saveSession(
+  userId: string,
+  input: {
+    questionId: string;
+    questionTitle: string;
+    difficulty: string;
+    language: string;
+    timeSeconds: number;
+    aiScore: number | null;
+    hasRecording: boolean;
+    result: string;
+  },
+) {
+  const { error } = await supabase.from("sessions").insert({
+    user_id: userId,
+    question_id: input.questionId,
+    question_title: input.questionTitle,
+    difficulty: input.difficulty,
+    language: input.language,
+    time_seconds: input.timeSeconds,
+    ai_score: input.aiScore,
+    has_recording: input.hasRecording,
+    result: input.result,
+  });
   if (error) throw error;
 }
