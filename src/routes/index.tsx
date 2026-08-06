@@ -50,8 +50,8 @@ function Index() {
   const [feedbackByQuestion, setFeedbackByQuestion] = useState<Record<string, VoiceFeedback>>({});
   const sessionRef = useRef<HTMLDivElement>(null);
 
-  const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording } = useUserData();
-  const { bookmarks, toggleBookmark } = useCollections();
+  const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording, saveSession } =
+    useUserData();
 
   const pool = useMemo(() => filterQuestions(filters), [filters]);
 
@@ -73,15 +73,28 @@ function Index() {
     );
   };
 
-  const handleSubmit = (q: Question) => {
+  const handleSubmit = (q: Question, payload: SubmitPayload) => {
     setLocalSolvedIds((s) => (s.includes(q.id) ? s : [...s, q.id]));
-    if (signedIn) saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
+    if (!signedIn) return;
+    saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
+    const feedback = feedbackByQuestion[q.id];
+    saveSession({
+      questionId: q.id,
+      questionTitle: q.title,
+      difficulty: q.difficulty,
+      language: payload.language,
+      timeSeconds: payload.timeSeconds,
+      aiScore: feedback ? feedback.overall : null,
+      hasRecording: Boolean(feedback),
+      result: payload.result,
+    });
   };
 
   const handleFeedback = (q: Question, feedback: VoiceFeedback) => {
     setFeedbackByQuestion((prev) => ({ ...prev, [q.id]: feedback }));
     if (signedIn) saveRecording({ questionId: q.id, title: q.title, feedback });
   };
+
 
   const handleNotes = useCallback(
     (content: string) => {
