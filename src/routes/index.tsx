@@ -5,12 +5,12 @@ import { ArrowDown, Code2 } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
 import { Roulette } from "@/components/Roulette";
 import { QuestionDetail } from "@/components/QuestionDetail";
-import { CodeWorkspace } from "@/components/CodeWorkspace";
+import { CodeWorkspace, type SubmitPayload } from "@/components/CodeWorkspace";
 import { VoiceCoach } from "@/components/VoiceCoach";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { useUserData } from "@/hooks/useUserData";
-import { useCollections } from "@/lib/collections";
 import { emptyFilters, filterQuestions, type Filters, type Question } from "@/data/questions";
+
 import type { VoiceFeedback } from "@/lib/interview.functions";
 
 
