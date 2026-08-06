@@ -1,6 +1,11 @@
 import { useMemo } from "react";
 import { Flame, Target, TrendingUp, Trophy } from "lucide-react";
 import { QUESTIONS, TOPICS, type Question } from "@/data/questions";
+import {
+  ContributionHeatmap,
+  type HeatSession,
+  type HeatSolved,
+} from "@/components/ContributionHeatmap";
 import type { VoiceFeedback } from "@/lib/interview.functions";
 import type { ActivityRow, Profile } from "@/lib/userData";
 import { effectiveStreak } from "@/lib/userData";
@@ -16,10 +21,9 @@ interface Props {
   notesCount?: number;
   recordingsCount?: number;
   solvedDates?: string[];
+  heatSolved?: HeatSolved[];
+  heatSessions?: HeatSession[];
 }
-
-const HEATMAP_WEEKS = 18;
-const DAY = 86_400_000;
 
 export function ProgressDashboard({
   solvedIds,
@@ -31,7 +35,10 @@ export function ProgressDashboard({
   notesCount = 0,
   recordingsCount = 0,
   solvedDates = [],
+  heatSolved = [],
+  heatSessions = [],
 }: Props) {
+
   const todayKey = new Date().toISOString().slice(0, 10);
   const solvedToday = solvedDates.filter((d) => d === todayKey).length || (solvedIds.length ? 0 : 0);
   const streak = effectiveStreak(profile);
