@@ -158,7 +158,7 @@ function LibraryPage() {
                   </div>
                   <div className="mt-6 space-y-3">
                     {pick(c.questionIds).map((q) => (
-                      <Row key={q.id} q={q} store={store} solvedIds={solvedIds} />
+                      <Row key={q.id} q={q} solvedIds={solvedIds} />
                     ))}
                     {c.questionIds.length === 0 && (
                       <p className="text-sm text-muted-foreground">
@@ -195,7 +195,7 @@ function LibraryPage() {
             <div className="space-y-3">
               {lists[tab].length === 0 && <Empty label="Nothing here yet." />}
               {lists[tab].map((q) => (
-                <Row key={q.id} q={q} store={store} solvedIds={solvedIds} />
+                <Row key={q.id} q={q} solvedIds={solvedIds} />
               ))}
             </div>
           )}
@@ -225,15 +225,7 @@ function Empty({ label }: { label: string }) {
   );
 }
 
-function Row({
-  q,
-  store,
-  solvedIds,
-}: {
-  q: Question;
-  store: ReturnType<typeof useCollections>;
-  solvedIds: string[];
-}) {
+function Row({ q, solvedIds }: { q: Question; solvedIds: string[] }) {
   const isSolved = solvedIds.includes(q.id);
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-border bg-card px-6 py-5 soft-shadow transition-transform duration-300 hover:-translate-y-0.5">
@@ -248,54 +240,8 @@ function Row({
           {isSolved ? <Check className="size-3.5" /> : <Circle className="size-3.5" />}
           {isSolved ? "Solved" : "Unsolved"}
         </span>
-        <IconToggle
-          active={store.favorites.includes(q.id)}
-          onClick={() => store.toggleFavorite(q.id)}
-          label="Favorite"
-        >
-          <Heart className="size-4" />
-        </IconToggle>
-        <IconToggle
-          active={store.bookmarks.includes(q.id)}
-          onClick={() => store.toggleBookmark(q.id)}
-          label="Bookmark"
-        >
-          <Bookmark className="size-4" />
-        </IconToggle>
-        <IconToggle
-          active={store.revision.includes(q.id)}
-          onClick={() => store.toggleRevision(q.id)}
-          label="Revision"
-        >
-          <RotateCcw className="size-4" />
-        </IconToggle>
+        <QuestionActions questionId={q.id} />
       </div>
     </div>
-  );
-}
-
-function IconToggle({
-  active,
-  onClick,
-  label,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      title={label}
-      className={cn(
-        "flex size-9 items-center justify-center rounded-full border border-border transition-all hover:-translate-y-0.5 hover:border-foreground/30",
-        active && "border-transparent bg-foreground text-background",
-      )}
-    >
-      {children}
-    </button>
   );
 }
