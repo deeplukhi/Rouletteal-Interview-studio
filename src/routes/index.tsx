@@ -145,11 +145,7 @@ function Index() {
         {question ? (
           <>
             <Section index="01" title="The question" subtitle="Read the brief, note the constraints.">
-              <QuestionDetail
-                question={question}
-                bookmarked={bookmarks.includes(question.id)}
-                onToggleBookmark={() => toggleBookmark(question.id)}
-              />
+              <QuestionDetail question={question} />
             </Section>
 
             <Section
@@ -168,12 +164,13 @@ function Index() {
               <CodeWorkspace
                 question={question}
                 solved={solvedIds.includes(question.id)}
-                onSubmit={() => handleSubmit(question)}
+                onSubmit={(payload) => handleSubmit(question, payload)}
                 initialNotes={currentNote}
                 onSaveNotes={handleNotes}
               />
             </Section>
           </>
+
         ) : (
           <motion.div
             {...fadeUp}
