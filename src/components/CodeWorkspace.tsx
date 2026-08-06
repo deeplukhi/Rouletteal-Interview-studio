@@ -1,5 +1,14 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Play, RotateCcw, StickyNote, Timer as TimerIcon } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  CheckCircle2,
+  Maximize2,
+  Minimize2,
+  Play,
+  RotateCcw,
+  StickyNote,
+  Timer as TimerIcon,
+  Wand2,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Question } from "@/data/questions";
 
@@ -7,15 +16,28 @@ const MonacoEditor = lazy(() =>
   import("@monaco-editor/react").then((m) => ({ default: m.default })),
 );
 
+export interface SubmitPayload {
+  timeSeconds: number;
+  language: string;
+  result: string;
+}
+
 interface Props {
   question: Question;
   solved: boolean;
-  onSubmit: () => void;
+  onSubmit: (payload: SubmitPayload) => void;
   initialNotes?: string;
   onSaveNotes?: (content: string) => void;
 }
 
 const LANGUAGES = ["javascript", "typescript", "python", "java", "cpp"] as const;
+const FONT_SIZES = [12, 13, 14, 16, 18] as const;
+const THEMES = [
+  { id: "vs", label: "Light" },
+  { id: "vs-dark", label: "Dark" },
+] as const;
+
+const draftKey = (id: string) => `rouletteal.draft.${id}`;
 
 export function CodeWorkspace({
   question,
@@ -26,18 +48,46 @@ export function CodeWorkspace({
 }: Props) {
   const [code, setCode] = useState(question.starter);
   const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>("javascript");
-  const [output, setOutput] = useState<{ tone: "ok" | "warn" | "err"; lines: string[] } | null>(null);
+  const [fontSize, setFontSize] = useState<number>(13);
+  const [theme, setTheme] = useState<(typeof THEMES)[number]["id"]>("vs");
+  const [fullscreen, setFullscreen] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [output, setOutput] = useState<{ tone: "ok" | "warn" | "err"; lines: string[] } | null>(
+    null,
+  );
   const [notes, setNotes] = useState(initialNotes);
   const [showNotes, setShowNotes] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
+  const editorRef = useRef<{ getAction: (id: string) => { run: () => void } | null } | null>(null);
 
+  // Restore any local draft for this question, otherwise fall back to the starter.
   useEffect(() => {
-    setCode(question.starter);
+    let restored: string | null = null;
+    try {
+      restored = window.localStorage.getItem(draftKey(question.id));
+    } catch {
+      restored = null;
+    }
+    setCode(restored ?? question.starter);
     setOutput(null);
+    setSavedAt(null);
     setSeconds(0);
     setRunning(true);
   }, [question.id, question.starter]);
+
+  // Debounced autosave of the code draft.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      try {
+        window.localStorage.setItem(draftKey(question.id), code);
+        setSavedAt(new Date().toLocaleTimeString());
+      } catch {
+        /* storage unavailable */
+      }
+    }, 800);
+    return () => clearTimeout(id);
+  }, [code, question.id]);
 
   useEffect(() => {
     setNotes(initialNotes);
@@ -50,12 +100,18 @@ export function CodeWorkspace({
     return () => clearTimeout(id);
   }, [notes, initialNotes, onSaveNotes]);
 
-
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [running]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFullscreen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [fullscreen]);
 
   const clock = useMemo(() => {
     const m = Math.floor(seconds / 60)
@@ -65,11 +121,17 @@ export function CodeWorkspace({
     return `${m}:${s}`;
   }, [seconds]);
 
+  const format = useCallback(() => {
+    editorRef.current?.getAction("editor.action.formatDocument")?.run();
+  }, []);
+
   const run = () => {
     if (language !== "javascript" && language !== "typescript") {
       setOutput({
         tone: "warn",
-        lines: [`Local execution supports JavaScript only. Switch language to dry-run ${language} logic mentally.`],
+        lines: [
+          `Local execution supports JavaScript only. Switch language to dry-run ${language} logic mentally.`,
+        ],
       });
       return;
     }
@@ -81,24 +143,36 @@ export function CodeWorkspace({
       fn(sandboxConsole);
       setOutput({
         tone: "ok",
-        lines: logs.length ? logs : ["Compiled with no runtime errors. Add console.log calls to inspect output."],
+        lines: logs.length
+          ? logs
+          : ["Compiled with no runtime errors. Add console.log calls to inspect output."],
       });
+      return true;
     } catch (error) {
       setOutput({ tone: "err", lines: [String(error)] });
+      return false;
     }
   };
 
   const submit = () => {
     setRunning(false);
-    onSubmit();
+    onSubmit({ timeSeconds: seconds, language, result: "Submitted" });
     setOutput({
       tone: "ok",
       lines: [`Submitted in ${clock}.`, "Reference approach:", question.expected],
     });
   };
 
+  const chip =
+    "inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground";
+
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-border bg-card soft-shadow">
+    <div
+      className={cn(
+        "overflow-hidden rounded-[2rem] border border-border bg-card soft-shadow",
+        fullscreen && "fixed inset-0 z-50 rounded-none border-0",
+      )}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {LANGUAGES.map((lang) => (
@@ -117,27 +191,64 @@ export function CodeWorkspace({
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setRunning((r) => !r)}
             className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
           >
-            <TimerIcon className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")} />
+            <TimerIcon
+              className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")}
+            />
             {clock}
           </button>
+
+          <select
+            value={fontSize}
+            onChange={(e) => setFontSize(Number(e.target.value))}
+            aria-label="Font size"
+            className="rounded-full border border-border bg-transparent px-3.5 py-1.5 font-mono text-xs text-muted-foreground outline-none"
+          >
+            {FONT_SIZES.map((size) => (
+              <option key={size} value={size}>
+                {size}px
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={theme}
+            onChange={(e) => setTheme(e.target.value as (typeof THEMES)[number]["id"])}
+            aria-label="Editor theme"
+            className="rounded-full border border-border bg-transparent px-3.5 py-1.5 text-xs text-muted-foreground outline-none"
+          >
+            {THEMES.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+
+          <button onClick={format} className={chip}>
+            <Wand2 className="size-3.5" /> Format
+          </button>
+
           <button
             onClick={() => setShowNotes((s) => !s)}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs transition-colors",
-              showNotes ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
+            className={cn(chip, showNotes && "bg-secondary text-foreground")}
           >
             <StickyNote className="size-3.5" /> Notes
           </button>
+
           <button
-            onClick={() => setCode(question.starter)}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            onClick={() => setFullscreen((f) => !f)}
+            className={chip}
+            aria-label="Toggle fullscreen"
           >
+            {fullscreen ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+            {fullscreen ? "Exit" : "Fullscreen"}
+          </button>
+
+          <button onClick={() => setCode(question.starter)} className={chip}>
             <RotateCcw className="size-3.5" /> Reset
           </button>
         </div>
@@ -153,19 +264,22 @@ export function CodeWorkspace({
             }
           >
             <MonacoEditor
-              height="440px"
-              theme="vs"
+              height={fullscreen ? "calc(100vh - 190px)" : "440px"}
+              theme={theme}
               language={language}
               value={code}
               onChange={(value) => setCode(value ?? "")}
+              onMount={(editor) => {
+                editorRef.current = editor as unknown as typeof editorRef.current;
+              }}
               options={{
-                fontSize: 13,
+                fontSize,
                 fontFamily: "IBM Plex Mono, monospace",
                 minimap: { enabled: false },
                 scrollBeyondLastLine: false,
                 padding: { top: 22, bottom: 22 },
                 smoothScrolling: true,
-                roundedSelection: true,
+                roundedSelection: false,
                 automaticLayout: true,
                 renderLineHighlight: "none",
               }}
@@ -187,7 +301,12 @@ export function CodeWorkspace({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4">
-        <div className="eyebrow">{solved ? "Marked as solved" : "Unsolved"}</div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="eyebrow">{solved ? "Marked as solved" : "Unsolved"}</span>
+          {savedAt && (
+            <span className="text-[11px] text-muted-foreground">Autosaved {savedAt}</span>
+          )}
+        </div>
         <div className="flex gap-2">
           <button
             onClick={run}
