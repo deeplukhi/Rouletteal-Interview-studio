@@ -72,28 +72,6 @@ export function ProgressDashboard({
       .filter((row) => row.total > 0);
   }, [solvedIds]);
 
-  // Real activity heatmap: one cell per day, counting questions solved that day.
-  const heatmap = useMemo(() => {
-    const counts = new Map<string, number>();
-    solvedDates.forEach((d) => counts.set(d, (counts.get(d) ?? 0) + 1));
-    const cells: { key: string; level: number }[] = [];
-    const total = HEATMAP_WEEKS * 7;
-    const start = Date.now() - (total - 1) * DAY;
-    for (let i = 0; i < total; i++) {
-      const key = new Date(start + i * DAY).toISOString().slice(0, 10);
-      cells.push({ key, level: Math.min(4, counts.get(key) ?? 0) });
-    }
-    return cells;
-  }, [solvedDates]);
-
-  const cellTone = (level: number) =>
-    cn(
-      level === 0 && "bg-secondary",
-      level === 1 && "bg-primary/20",
-      level === 2 && "bg-primary/40",
-      level === 3 && "bg-primary/65",
-      level >= 4 && "bg-primary",
-    );
 
   return (
     <div className="space-y-8">
