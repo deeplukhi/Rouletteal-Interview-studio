@@ -170,6 +170,48 @@ export type Database = {
         }
         Relationships: []
       }
+      sessions: {
+        Row: {
+          ai_score: number | null
+          created_at: string
+          difficulty: string | null
+          has_recording: boolean
+          id: string
+          language: string | null
+          question_id: string
+          question_title: string | null
+          result: string | null
+          time_seconds: number
+          user_id: string
+        }
+        Insert: {
+          ai_score?: number | null
+          created_at?: string
+          difficulty?: string | null
+          has_recording?: boolean
+          id?: string
+          language?: string | null
+          question_id: string
+          question_title?: string | null
+          result?: string | null
+          time_seconds?: number
+          user_id: string
+        }
+        Update: {
+          ai_score?: number | null
+          created_at?: string
+          difficulty?: string | null
+          has_recording?: boolean
+          id?: string
+          language?: string | null
+          question_id?: string
+          question_title?: string | null
+          result?: string | null
+          time_seconds?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       solved_questions: {
         Row: {
           difficulty: string | null
