@@ -30,11 +30,33 @@ export const Route = createFileRoute("/progress")({
 });
 
 function ProgressPage() {
-  const { signedIn, profile, solved, notes, recordings, activity } = useUserData();
+  const { signedIn, profile, solved, notes, recordings, activity, sessions } = useUserData();
   const { bookmarks } = useCollections();
 
   const solvedIds = useMemo(() => solved.map((s) => s.question_id), [solved]);
   const solvedDates = useMemo(() => solved.map((s) => s.solved_at.slice(0, 10)), [solved]);
+
+  const heatSolved = useMemo(
+    () =>
+      solved.map((s) => ({
+        date: s.solved_at.slice(0, 10),
+        title: s.title ?? s.question_id,
+        difficulty: s.difficulty,
+      })),
+    [solved],
+  );
+
+  const heatSessions = useMemo(
+    () =>
+      sessions.map((s) => ({
+        date: s.created_at.slice(0, 10),
+        title: s.question_title ?? s.question_id,
+        timeSeconds: s.time_seconds,
+        result: s.result,
+        score: s.ai_score == null ? null : Number(s.ai_score),
+      })),
+    [sessions],
+  );
 
   const feedbackHistory = useMemo(
     () =>
@@ -50,6 +72,7 @@ function ProgressPage() {
       })) as VoiceFeedback[],
     [recordings],
   );
+
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
