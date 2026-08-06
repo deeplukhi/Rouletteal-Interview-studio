@@ -84,6 +84,16 @@ function LibraryPage() {
       />
 
       <main className="mx-auto max-w-6xl px-6 pb-28">
+        <label className="mb-6 flex items-center gap-3 rounded-full border border-border bg-card px-6 py-3 soft-shadow">
+          <Search className="size-4 shrink-0 text-muted-foreground" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by question, topic, company, sheet or difficulty…"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          />
+        </label>
+
         <div className="flex flex-wrap gap-2.5">
           {TABS.map((t) => (
             <button
@@ -101,6 +111,7 @@ function LibraryPage() {
             </button>
           ))}
         </div>
+
 
         <motion.div
           key={tab}
