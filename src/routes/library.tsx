@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { Bookmark, Check, Circle, FolderPlus, Heart, RotateCcw, Trash2 } from "lucide-react";
+import { Check, Circle, FolderPlus, Search, Trash2 } from "lucide-react";
 import { SiteFooter, SiteHeader, PageIntro } from "@/components/SiteHeader";
+import { QuestionActions } from "@/components/QuestionActions";
 import { useUserData } from "@/hooks/useUserData";
 import { useCollections } from "@/lib/collections";
+import { matchesQuery } from "@/lib/search";
 import { QUESTIONS, type Question } from "@/data/questions";
 import { cn } from "@/lib/utils";
+
 
 export const Route = createFileRoute("/library")({
   head: () => ({
