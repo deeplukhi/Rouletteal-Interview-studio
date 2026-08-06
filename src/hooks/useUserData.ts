@@ -6,10 +6,12 @@ import {
   fetchNotes,
   fetchProfile,
   fetchRecordings,
+  fetchSessions,
   fetchSolved,
   recordSolved,
   saveNote,
   saveRecording,
+  saveSession,
   updateProfile,
   uploadAvatar,
   type Profile,
@@ -32,12 +34,14 @@ export function useUserData() {
   const notes = useQuery({ queryKey: ["notes", uid], queryFn: fetchNotes, enabled });
   const recordings = useQuery({ queryKey: ["recordings", uid], queryFn: fetchRecordings, enabled });
   const activity = useQuery({ queryKey: ["activity", uid], queryFn: fetchActivity, enabled });
+  const sessions = useQuery({ queryKey: ["sessions", uid], queryFn: fetchSessions, enabled });
 
   const invalidate = () => {
-    ["profile", "solved", "notes", "recordings", "activity"].forEach((key) =>
+    ["profile", "solved", "notes", "recordings", "activity", "sessions"].forEach((key) =>
       qc.invalidateQueries({ queryKey: [key, uid] }),
     );
   };
+
 
   const solveMutation = useMutation({
     mutationFn: (input: { questionId: string; title: string; difficulty: string }) =>
