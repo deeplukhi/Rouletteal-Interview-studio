@@ -108,23 +108,11 @@ export function ProgressDashboard({
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow">
-          <p className="eyebrow">Activity</p>
-          <div className="mt-6 grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto">
-            {heatmap.map((cell) => (
-              <div
-                key={cell.key}
-                title={`${cell.key} · ${cell.level} solved`}
-                className={cn("size-3 rounded-[4px]", cellTone(cell.level))}
-              />
-            ))}
+          <p className="eyebrow">Contribution activity</p>
+          <div className="mt-6">
+            <ContributionHeatmap solved={heatSolved} sessions={heatSessions} />
           </div>
-          <div className="mt-6 flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            Less
-            {[0, 1, 2, 3, 4].map((l) => (
-              <span key={l} className={cn("size-2.5 rounded-[3px]", cellTone(l))} />
-            ))}
-            More
-          </div>
+
 
           <div className="mt-8 border-t border-border pt-6">
             <p className="eyebrow">Recent activity</p>
