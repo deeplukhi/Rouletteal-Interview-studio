@@ -52,6 +52,19 @@ export interface NoteRow {
   updated_at: string;
 }
 
+export interface SessionRow {
+  id: string;
+  question_id: string;
+  question_title: string | null;
+  difficulty: string | null;
+  language: string | null;
+  time_seconds: number;
+  ai_score: number | null;
+  has_recording: boolean;
+  result: string | null;
+  created_at: string;
+}
+
 const today = () => new Date().toISOString().slice(0, 10);
 const yesterday = () => new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
 
