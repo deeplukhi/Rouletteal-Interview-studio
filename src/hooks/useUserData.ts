@@ -79,6 +79,11 @@ export function useUserData() {
     onSuccess: invalidate,
   });
 
+  const sessionMutation = useMutation({
+    mutationFn: (input: Parameters<typeof saveSession>[1]) => saveSession(uid!, input),
+    onSuccess: invalidate,
+  });
+
   return {
     signedIn: enabled,
     profile: profile.data ?? null,
@@ -86,10 +91,13 @@ export function useUserData() {
     notes: notes.data ?? [],
     recordings: recordings.data ?? [],
     activity: activity.data ?? [],
+    sessions: sessions.data ?? [],
     saveSolve: solveMutation.mutate,
     saveNote: noteMutation.mutate,
     saveRecording: recordingMutation.mutate,
+    saveSession: sessionMutation.mutate,
     deleteNote: deleteNoteMutation.mutate,
+
     updateProfile: profileMutation.mutateAsync,
     savingProfile: profileMutation.isPending,
     uploadAvatar: avatarMutation.mutateAsync,
