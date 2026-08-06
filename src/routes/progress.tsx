@@ -115,7 +115,10 @@ function ProgressPage() {
           notesCount={notes.length}
           recordingsCount={recordings.length}
           solvedDates={solvedDates}
+          heatSolved={heatSolved}
+          heatSessions={heatSessions}
         />
+
       </motion.main>
 
       <SiteFooter />
