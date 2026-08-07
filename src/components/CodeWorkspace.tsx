@@ -31,10 +31,10 @@ interface Props {
   /** Interview mode runs a timer; practice mode does not. */
   timerEnabled?: boolean;
   /** Changing this key re-hydrates the workspace (new session started/resumed). */
-  sessionKey?: string;
-  initialCode?: string;
-  initialLanguage?: string;
-  initialSeconds?: number;
+  sessionKey?: string | undefined;
+  initialCode?: string | undefined;
+  initialLanguage?: string | undefined;
+  initialSeconds?: number | undefined;
   onPersist?: (state: { code: string; language: string; seconds: number }) => void;
 }
 
