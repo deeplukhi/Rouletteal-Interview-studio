@@ -220,15 +220,18 @@ export function CodeWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => setRunning((r) => !r)}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
-          >
-            <TimerIcon
-              className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")}
-            />
-            {clock}
-          </button>
+          {timerEnabled && (
+            <button
+              onClick={() => setRunning((r) => !r)}
+              className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
+            >
+              <TimerIcon
+                className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")}
+              />
+              {clock}
+            </button>
+          )}
+
 
           <select
             value={fontSize}
