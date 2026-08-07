@@ -187,7 +187,11 @@ export function CodeWorkspace({
     onSubmit({ timeSeconds: seconds, language, result: "Submitted" });
     setOutput({
       tone: "ok",
-      lines: [`Submitted in ${clock}.`, "Reference approach:", question.expected],
+      lines: [
+        timerEnabled ? `Submitted in ${clock}.` : "Submitted.",
+        "Reference approach:",
+        question.expected,
+      ],
     });
   };
 
