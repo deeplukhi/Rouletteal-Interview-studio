@@ -1,17 +1,32 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowDown, Code2 } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
 import { Roulette } from "@/components/Roulette";
+import { ModeChooser } from "@/components/ModeChooser";
+import { ResumeCard } from "@/components/ResumeCard";
 import { QuestionDetail } from "@/components/QuestionDetail";
 import { CodeWorkspace, type SubmitPayload } from "@/components/CodeWorkspace";
 import { VoiceCoach } from "@/components/VoiceCoach";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { useUserData } from "@/hooks/useUserData";
-import { emptyFilters, filterQuestions, type Filters, type Question } from "@/data/questions";
+import {
+  clearSession,
+  patchSession,
+  startSession,
+  useActiveSession,
+} from "@/lib/activeSession";
+import {
+  emptyFilters,
+  filterQuestions,
+  QUESTIONS,
+  type Filters,
+  type Question,
+} from "@/data/questions";
 
 import type { VoiceFeedback } from "@/lib/interview.functions";
+
 
 
 export const Route = createFileRoute("/")({
