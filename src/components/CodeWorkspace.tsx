@@ -28,6 +28,14 @@ interface Props {
   onSubmit: (payload: SubmitPayload) => void;
   initialNotes?: string;
   onSaveNotes?: (content: string) => void;
+  /** Interview mode runs a timer; practice mode does not. */
+  timerEnabled?: boolean;
+  /** Changing this key re-hydrates the workspace (new session started/resumed). */
+  sessionKey?: string | undefined;
+  initialCode?: string | undefined;
+  initialLanguage?: string | undefined;
+  initialSeconds?: number | undefined;
+  onPersist?: (state: { code: string; language: string; seconds: number }) => void;
 }
 
 const LANGUAGES = ["javascript", "typescript", "python", "java", "cpp"] as const;
@@ -45,9 +53,17 @@ export function CodeWorkspace({
   onSubmit,
   initialNotes = "",
   onSaveNotes,
+  timerEnabled = true,
+  sessionKey,
+  initialCode,
+  initialLanguage,
+  initialSeconds = 0,
+  onPersist,
 }: Props) {
-  const [code, setCode] = useState(question.starter);
-  const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>("javascript");
+  const [code, setCode] = useState(initialCode ?? question.starter);
+  const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>(
+    (initialLanguage as (typeof LANGUAGES)[number] | undefined) ?? "javascript",
+  );
   const [fontSize, setFontSize] = useState<number>(13);
   const [theme, setTheme] = useState<(typeof THEMES)[number]["id"]>("vs");
   const [fullscreen, setFullscreen] = useState(false);
@@ -57,24 +73,29 @@ export function CodeWorkspace({
   );
   const [notes, setNotes] = useState(initialNotes);
   const [showNotes, setShowNotes] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-  const [running, setRunning] = useState(true);
+  const [seconds, setSeconds] = useState(initialSeconds);
+  const [running, setRunning] = useState(timerEnabled);
   const editorRef = useRef<{ getAction: (id: string) => { run: () => void } | null } | null>(null);
+  const hydrationKey = sessionKey ?? question.id;
 
-  // Restore any local draft for this question, otherwise fall back to the starter.
+  // Restore the session draft (or any local draft) whenever the session changes.
   useEffect(() => {
-    let restored: string | null = null;
-    try {
-      restored = window.localStorage.getItem(draftKey(question.id));
-    } catch {
-      restored = null;
+    let restored: string | null = initialCode ?? null;
+    if (!restored) {
+      try {
+        restored = window.localStorage.getItem(draftKey(question.id));
+      } catch {
+        restored = null;
+      }
     }
     setCode(restored ?? question.starter);
+    if (initialLanguage) setLanguage(initialLanguage as (typeof LANGUAGES)[number]);
     setOutput(null);
     setSavedAt(null);
-    setSeconds(0);
-    setRunning(true);
-  }, [question.id, question.starter]);
+    setSeconds(initialSeconds);
+    setRunning(timerEnabled);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrationKey]);
 
   // Debounced autosave of the code draft.
   useEffect(() => {
@@ -89,6 +110,13 @@ export function CodeWorkspace({
     return () => clearTimeout(id);
   }, [code, question.id]);
 
+  // Debounced persistence of the live session state.
+  useEffect(() => {
+    if (!onPersist) return;
+    const id = setTimeout(() => onPersist({ code, language, seconds }), 1000);
+    return () => clearTimeout(id);
+  }, [code, language, seconds, onPersist]);
+
   useEffect(() => {
     setNotes(initialNotes);
   }, [question.id, initialNotes]);
@@ -101,10 +129,10 @@ export function CodeWorkspace({
   }, [notes, initialNotes, onSaveNotes]);
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || !timerEnabled) return;
     const id = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, timerEnabled]);
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -159,7 +187,11 @@ export function CodeWorkspace({
     onSubmit({ timeSeconds: seconds, language, result: "Submitted" });
     setOutput({
       tone: "ok",
-      lines: [`Submitted in ${clock}.`, "Reference approach:", question.expected],
+      lines: [
+        timerEnabled ? `Submitted in ${clock}.` : "Submitted.",
+        "Reference approach:",
+        question.expected,
+      ],
     });
   };
 
@@ -192,15 +224,18 @@ export function CodeWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => setRunning((r) => !r)}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
-          >
-            <TimerIcon
-              className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")}
-            />
-            {clock}
-          </button>
+          {timerEnabled && (
+            <button
+              onClick={() => setRunning((r) => !r)}
+              className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
+            >
+              <TimerIcon
+                className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")}
+              />
+              {clock}
+            </button>
+          )}
+
 
           <select
             value={fontSize}

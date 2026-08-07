@@ -8,6 +8,8 @@ interface Props {
   pool: Question[];
   selected: Question | null;
   onSelect: (question: Question) => void;
+  /** Increment to trigger a spin from outside (e.g. "Draw again"). */
+  spinToken?: number;
 }
 
 const difficultyTone: Record<string, string> = {
@@ -16,7 +18,7 @@ const difficultyTone: Record<string, string> = {
   Hard: "text-destructive",
 };
 
-export function Roulette({ pool, selected, onSelect }: Props) {
+export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
   const [spinning, setSpinning] = useState(false);
   const [display, setDisplay] = useState<Question | null>(null);
   const timeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -61,6 +63,14 @@ export function Roulette({ pool, selected, onSelect }: Props) {
       );
     });
   }, [onSelect, pool, spinning]);
+
+  const spinRef = useRef(spin);
+  spinRef.current = spin;
+  useEffect(() => {
+    if (spinToken > 0) spinRef.current();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spinToken]);
+
 
   const empty = pool.length === 0;
   const current = display ?? selected;
