@@ -64,6 +64,14 @@ export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
     });
   }, [onSelect, pool, spinning]);
 
+  const spinRef = useRef(spin);
+  spinRef.current = spin;
+  useEffect(() => {
+    if (spinToken > 0) spinRef.current();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spinToken]);
+
+
   const empty = pool.length === 0;
   const current = display ?? selected;
 
