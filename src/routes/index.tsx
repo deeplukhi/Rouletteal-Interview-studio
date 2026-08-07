@@ -60,15 +60,29 @@ const fadeUp = {
 
 function Index() {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
-  const [question, setQuestion] = useState<Question | null>(null);
+  const [preview, setPreview] = useState<Question | null>(null);
+  const [spinToken, setSpinToken] = useState(0);
+  const [resumed, setResumed] = useState(false);
+  const [completed, setCompleted] = useState<Question | null>(null);
   const [localSolvedIds, setLocalSolvedIds] = useState<string[]>([]);
   const [feedbackByQuestion, setFeedbackByQuestion] = useState<Record<string, VoiceFeedback>>({});
   const sessionRef = useRef<HTMLDivElement>(null);
+
+  const session = useActiveSession();
 
   const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording, saveSession } =
     useUserData();
 
   const pool = useMemo(() => filterQuestions(filters), [filters]);
+
+  const sessionQuestion = useMemo(
+    () => (session ? (QUESTIONS.find((q) => q.id === session.questionId) ?? null) : null),
+    [session],
+  );
+
+  const activeQuestion = (resumed && sessionQuestion) || completed || null;
+  const question = activeQuestion ?? preview;
+  const interview = session?.mode === "interview";
 
   const solvedIds = useMemo(
     () => (signedIn ? solved.map((s) => s.question_id) : localSolvedIds),
@@ -80,16 +94,56 @@ function Index() {
     [notes, question],
   );
 
-  const handleSelect = (next: Question) => {
-    setQuestion(next);
+  // A brand new session (started this visit) is already "resumed".
+  useEffect(() => {
+    if (!session) setResumed(false);
+  }, [session]);
+
+  const scrollToSession = () =>
     window.setTimeout(
       () => sessionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      900,
+      600,
     );
+
+  const handleSelect = (next: Question) => {
+    setPreview(next);
+    setCompleted(null);
   };
 
+  const handleStart = (mode: "practice" | "interview") => {
+    if (!preview) return;
+    startSession({
+      mode,
+      questionId: preview.id,
+      questionTitle: preview.title,
+      code: preview.starter,
+    });
+    setResumed(true);
+    setCompleted(null);
+    scrollToSession();
+  };
+
+  const handleEndSession = () => {
+    clearSession();
+    setResumed(false);
+    setPreview(null);
+    setCompleted(null);
+  };
+
+  const handlePersist = useCallback(
+    (state: { code: string; language: string; seconds: number }) => {
+      patchSession(state);
+    },
+    [],
+  );
+
   const handleSubmit = (q: Question, payload: SubmitPayload) => {
+    const mode = session?.mode ?? "practice";
     setLocalSolvedIds((s) => (s.includes(q.id) ? s : [...s, q.id]));
+    setCompleted(q);
+    clearSession();
+    setResumed(false);
+    setPreview(null);
     if (!signedIn) return;
     saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
     const feedback = feedbackByQuestion[q.id];
@@ -98,21 +152,22 @@ function Index() {
       questionTitle: q.title,
       difficulty: q.difficulty,
       language: payload.language,
-      timeSeconds: payload.timeSeconds,
+      timeSeconds: mode === "interview" ? payload.timeSeconds : 0,
       aiScore: feedback ? feedback.overall : null,
       hasRecording: Boolean(feedback),
-      result: payload.result,
+      result: mode === "interview" ? "Interview · Completed" : "Practice · Completed",
     });
   };
 
   const handleFeedback = (q: Question, feedback: VoiceFeedback) => {
     setFeedbackByQuestion((prev) => ({ ...prev, [q.id]: feedback }));
+    patchSession({ hasRecording: true, transcript: feedback.transcript });
     if (signedIn) saveRecording({ questionId: q.id, title: q.title, feedback });
   };
 
-
   const handleNotes = useCallback(
     (content: string) => {
+      patchSession({ notes: content });
       if (!signedIn || !question) return;
       saveNote({ questionId: question.id, title: question.title, content });
     },
@@ -153,11 +208,70 @@ function Index() {
           )}
         </motion.div>
 
-        <FilterBar filters={filters} onChange={setFilters} matchCount={pool.length} />
+        {session && !resumed ? (
+          <ResumeCard
+            session={session}
+            coding={Boolean(sessionQuestion && session.code !== sessionQuestion.starter)}
+            submitted={false}
+            onResume={() => {
+              setResumed(true);
+              scrollToSession();
+            }}
+            onEnd={handleEndSession}
+          />
+        ) : activeQuestion ? (
+          <div className="w-full max-w-3xl rounded-[2rem] border border-border bg-card px-6 py-8 text-center soft-shadow sm:px-12">
+            <p className="eyebrow">
+              {session
+                ? interview
+                  ? "Interview in progress"
+                  : "Practice session"
+                : "Session complete"}
+            </p>
+            <h2 className="mt-3 text-balance font-display text-3xl leading-tight">
+              {activeQuestion.title}
+            </h2>
+            {session ? (
+              <button
+                onClick={handleEndSession}
+                className="mt-6 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
+              >
+                {interview ? "Abandon interview" : "Discard practice"}
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  setCompleted(null);
+                  setPreview(null);
+                }}
+                className="mt-6 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
+              >
+                Draw a new question
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            <FilterBar filters={filters} onChange={setFilters} matchCount={pool.length} />
 
-        <Roulette pool={pool} selected={question} onSelect={handleSelect} />
+            <Roulette
+              pool={pool}
+              selected={preview}
+              onSelect={handleSelect}
+              spinToken={spinToken}
+            />
 
-        {question && (
+            {preview && (
+              <ModeChooser
+                question={preview}
+                onStart={handleStart}
+                onDrawAgain={() => setSpinToken((t) => t + 1)}
+              />
+            )}
+          </>
+        )}
+
+        {activeQuestion && (
           <button
             onClick={() => sessionRef.current?.scrollIntoView({ behavior: "smooth" })}
             className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -170,10 +284,10 @@ function Index() {
 
       {/* SESSION */}
       <div ref={sessionRef} className="mx-auto max-w-6xl space-y-24 px-6 pb-32">
-        {question ? (
+        {activeQuestion ? (
           <>
             <Section index="01" title="The question" subtitle="Read the brief, note the constraints.">
-              <QuestionDetail question={question} />
+              <QuestionDetail question={activeQuestion} />
             </Section>
 
             <Section
@@ -182,22 +296,29 @@ function Index() {
               subtitle="Record first — the AI scores your reasoning before you code."
             >
               <VoiceCoach
-                question={question}
-                feedback={feedbackByQuestion[question.id] ?? null}
-                onFeedback={(feedback) => handleFeedback(question, feedback)}
+                question={activeQuestion}
+                feedback={feedbackByQuestion[activeQuestion.id] ?? null}
+                onFeedback={(feedback) => handleFeedback(activeQuestion, feedback)}
               />
             </Section>
 
             <Section index="03" title="Write the solution" subtitle="A quiet editor, a timer and a scratchpad.">
               <CodeWorkspace
-                question={question}
-                solved={solvedIds.includes(question.id)}
-                onSubmit={(payload) => handleSubmit(question, payload)}
+                question={activeQuestion}
+                solved={solvedIds.includes(activeQuestion.id)}
+                onSubmit={(payload) => handleSubmit(activeQuestion, payload)}
                 initialNotes={currentNote}
                 onSaveNotes={handleNotes}
+                timerEnabled={interview}
+                sessionKey={session?.id ?? activeQuestion.id}
+                initialCode={session?.code}
+                initialLanguage={session?.language}
+                initialSeconds={session?.seconds ?? 0}
+                onPersist={handlePersist}
               />
             </Section>
           </>
+
 
         ) : (
           <motion.div
