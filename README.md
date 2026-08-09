@@ -12,8 +12,9 @@ draw → question → explain (voice) → code → solved
 
 - **Roulette wheel** — draw a random question, filtered by difficulty, sheet,
   topic, company, or solved/revision status.
-- **Question library** — browse the full pool (`src/data/questions.ts`) with
-  the same filters.
+- **Question library** — browse the full pool (stored in Supabase, seeded via
+  `supabase/migrations/20260809000002_seed_question_bank.sql`) with the same
+  filters.
 - **Voice coach** — record your explanation before coding; AI returns a
   transcript, scores for correctness/communication/technical, and bullet-point
   improvements.
@@ -32,7 +33,7 @@ draw → question → explain (voice) → code → solved
   functions) on Vite
 - TypeScript · Tailwind CSS · framer-motion · `@monaco-editor/react`
 - Supabase (auth, Postgres, storage)
-- Lovable AI Gateway for voice transcription + explanation feedback
+- AI gateway for voice transcription + explanation feedback
 - Deploys to Cloudflare Workers (Nitro)
 
 See `ARCHITECTURE.md` for a deep dive and `ENVIRONMENT.md` for setup/secrets.
@@ -41,7 +42,7 @@ See `ARCHITECTURE.md` for a deep dive and `ENVIRONMENT.md` for setup/secrets.
 
 ```sh
 npm install
-cp .env.example .env   # fill in Supabase + LOVABLE_API_KEY values
+cp .env.example .env   # fill in Supabase + AI gateway (OPENROUTER_API_KEY) values
 npm run dev
 ```
 
@@ -51,12 +52,4 @@ built worker locally), `npm run lint`, `npm run format`.
 ## Deployment
 
 `npm run build` emits a Cloudflare-module worker in `.output/`. Deploy with
-`npx nitro deploy --prebuilt` or push to main if your Lovable/Cloudflare
-integration is set to auto-deploy.
-
-## Built with Lovable
-
-This project was built with [Lovable](https://lovable.dev). Continue developing
-in the [Lovable editor](https://lovable.dev/projects/6c93ee26-4aca-4048-bdb3-fc7c4ebd499a)
-— every change made in Lovable is committed straight to this repository, and
-pushes to `main` sync back into Lovable.
+`npx nitro deploy --prebuilt` (or your own Cloudflare CI).

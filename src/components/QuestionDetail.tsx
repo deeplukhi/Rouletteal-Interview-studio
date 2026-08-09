@@ -39,7 +39,6 @@ export function QuestionDetail({ question }: Props) {
         <QuestionActions questionId={question.id} />
       </div>
 
-
       <p className="mt-8 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">
         {question.prompt}
       </p>
@@ -47,7 +46,10 @@ export function QuestionDetail({ question }: Props) {
       {question.examples && question.examples.length > 0 && (
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {question.examples.map((example, i) => (
-            <div key={i} className="rounded-3xl border border-border bg-secondary/50 p-6 font-mono text-xs">
+            <div
+              key={i}
+              className="rounded-3xl border border-border bg-secondary/50 p-6 font-mono text-xs"
+            >
               <p className="eyebrow">Input</p>
               <p className="mt-2 break-words text-foreground">{example.input}</p>
               <p className="mt-4 eyebrow">Output</p>
@@ -72,7 +74,11 @@ export function QuestionDetail({ question }: Props) {
       <div className="mt-12 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
         <Meta icon={<Layers className="size-3.5" />} label="Sheets" values={question.sheets} />
         <Meta icon={<Tag className="size-3.5" />} label="Topics" values={question.topics} />
-        <Meta icon={<Building2 className="size-3.5" />} label="Companies" values={question.companies} />
+        <Meta
+          icon={<Building2 className="size-3.5" />}
+          label="Companies"
+          values={question.companies}
+        />
       </div>
     </article>
   );

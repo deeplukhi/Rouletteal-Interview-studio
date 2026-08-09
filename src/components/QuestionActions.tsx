@@ -34,9 +34,7 @@ export function QuestionActions({
         onClick={() => toggleBookmark(questionId)}
         label={isBookmarked ? "Bookmarked" : "Bookmark"}
         size={size}
-        icon={
-          isBookmarked ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />
-        }
+        icon={isBookmarked ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
       />
       <Action
         active={revision.includes(questionId)}

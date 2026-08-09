@@ -13,7 +13,6 @@ const NAV = [
   { to: "/profile", label: "Profile" },
 ] as const;
 
-
 export function SiteHeader({ profile }: { profile: Profile | null }) {
   const [open, setOpen] = useState(false);
 
@@ -77,28 +76,33 @@ const FOOTER_COLUMNS = [
   {
     title: "Explore",
     links: [
-      { to: "/library", label: "Library" },
-      { to: "/notes", label: "Notes" },
-      { to: "/progress", label: "Progress" },
-      { to: "/history", label: "History" },
+      { to: "/library", label: "Library", hash: undefined, search: undefined },
+      { to: "/notes", label: "Notes", hash: undefined, search: undefined },
+      { to: "/progress", label: "Progress", hash: undefined, search: undefined },
+      { to: "/history", label: "History", hash: undefined, search: undefined },
     ] as const,
   },
   {
     title: "Practice",
     links: [
-      { to: "/", label: "Draw a question" },
-      { to: "/library", label: "Browse the pool" },
-      { to: "/progress", label: "Streaks & readiness" },
-      { to: "/history", label: "Past practice" },
+      { to: "/", label: "Draw a question", hash: undefined, search: undefined },
+      { to: "/library", label: "Browse the pool", hash: undefined, search: undefined },
+      { to: "/progress", label: "Streaks & readiness", hash: undefined, search: undefined },
+      { to: "/history", label: "Past practice", hash: undefined, search: undefined },
     ] as const,
   },
   {
     title: "Account",
     links: [
-      { to: "/profile", label: "Profile" },
-      { to: "/profile", label: "Settings", hash: "settings" as const },
-      { to: "/auth", label: "Sign in", search: { mode: "signin" as const } },
-      { to: "/auth", label: "Create an account", search: { mode: "signup" as const } },
+      { to: "/profile", label: "Profile", hash: undefined, search: undefined },
+      { to: "/profile", label: "Settings", hash: "settings", search: undefined },
+      { to: "/auth", label: "Sign in", hash: undefined, search: { mode: "signin" as const } },
+      {
+        to: "/auth",
+        label: "Create an account",
+        hash: undefined,
+        search: { mode: "signup" as const },
+      },
     ] as const,
   },
 ];
@@ -132,8 +136,8 @@ export function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       to={link.to}
-                      hash={link.hash}
-                      search={link.search}
+                      {...(link.hash !== undefined ? { hash: link.hash } : {})}
+                      {...(link.search !== undefined ? { search: link.search } : {})}
                       className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
@@ -147,9 +151,7 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 pb-16 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Rouletteal. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            Practice like it is the real loop — calmly.
-          </p>
+          <p className="flex items-center gap-1.5">Practice like it is the real loop — calmly.</p>
         </div>
       </div>
     </footer>

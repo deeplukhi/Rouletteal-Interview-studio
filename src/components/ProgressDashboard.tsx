@@ -1,6 +1,4 @@
-import { useMemo } from "react";
 import { Flame, Target, TrendingUp, Trophy } from "lucide-react";
-import { QUESTIONS, TOPICS, type Question } from "@/data/questions";
 import {
   ContributionHeatmap,
   type HeatSession,
@@ -11,11 +9,19 @@ import type { ActivityRow, Profile } from "@/lib/userData";
 import { effectiveStreak } from "@/lib/userData";
 import { cn } from "@/lib/utils";
 
+interface TopicStat {
+  topic: string;
+  total: number;
+  done: number;
+}
+
 interface Props {
   solvedIds: string[];
   bookmarkedIds: string[];
   feedbackHistory: VoiceFeedback[];
   dailyGoal: number;
+  totalQuestionCount?: number;
+  topicStats?: TopicStat[];
   profile?: Profile | null;
   activity?: ActivityRow[];
   notesCount?: number;
@@ -30,6 +36,8 @@ export function ProgressDashboard({
   bookmarkedIds,
   feedbackHistory,
   dailyGoal,
+  totalQuestionCount = 0,
+  topicStats = [],
   profile = null,
   activity = [],
   notesCount = 0,
@@ -38,9 +46,9 @@ export function ProgressDashboard({
   heatSolved = [],
   heatSessions = [],
 }: Props) {
-
   const todayKey = new Date().toISOString().slice(0, 10);
-  const solvedToday = solvedDates.filter((d) => d === todayKey).length || (solvedIds.length ? 0 : 0);
+  const solvedToday =
+    solvedDates.filter((d) => d === todayKey).length || (solvedIds.length ? 0 : 0);
   const streak = effectiveStreak(profile);
   const longest = profile?.longest_streak ?? 0;
   const totalSolved = profile?.total_solved ?? solvedIds.length;
@@ -56,22 +64,10 @@ export function ProgressDashboard({
 
   const readiness = Math.min(
     100,
-    Math.round((totalSolved / QUESTIONS.length) * 60 + overall * 4),
+    Math.round(
+      (totalQuestionCount > 0 ? (totalSolved / totalQuestionCount) * 60 : 0) + overall * 4,
+    ),
   );
-
-  const topicRows = useMemo(() => {
-    const solved = new Set(solvedIds);
-    return TOPICS.slice(0, 8)
-      .map((topic) => {
-        const total = QUESTIONS.filter((q: Question) => q.topics.includes(topic)).length;
-        const done = QUESTIONS.filter(
-          (q: Question) => q.topics.includes(topic) && solved.has(q.id),
-        ).length;
-        return { topic, total, done };
-      })
-      .filter((row) => row.total > 0);
-  }, [solvedIds]);
-
 
   return (
     <div className="space-y-8">
@@ -113,7 +109,6 @@ export function ProgressDashboard({
             <ContributionHeatmap solved={heatSolved} sessions={heatSessions} />
           </div>
 
-
           <div className="mt-8 border-t border-border pt-6">
             <p className="eyebrow">Recent activity</p>
             <ul className="mt-4 space-y-3 text-sm">
@@ -142,7 +137,7 @@ export function ProgressDashboard({
         <div className="rounded-[2rem] border border-border bg-card p-8 soft-shadow">
           <p className="eyebrow">Topic progress</p>
           <div className="mt-6 space-y-4">
-            {topicRows.map((row) => (
+            {topicStats.map((row) => (
               <div key={row.topic}>
                 <div className="flex items-center justify-between text-sm">
                   <span>{row.topic}</span>

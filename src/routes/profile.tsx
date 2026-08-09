@@ -87,9 +87,9 @@ function ProfilePage() {
         subtitle="Your name, your goal, your face — kept tidy and private."
       />
 
-      <main className="mx-auto max-w-4xl px-6 pb-28">
+      <main className="mx-auto max-w-6xl px-6 pb-28">
         {!signedIn ? (
-          <div className="flex flex-col items-center gap-3 rounded-[2rem] border border-border bg-card px-8 py-20 text-center soft-shadow">
+          <div className="flex max-w-4xl flex-col items-center gap-3 rounded-[2rem] border border-border bg-card px-8 py-20 text-center soft-shadow">
             <h2 className="font-display text-3xl">Sign in to view your profile</h2>
             <Link
               to="/auth"
@@ -104,7 +104,7 @@ function ProfilePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-8"
+            className="max-w-4xl space-y-8"
           >
             <section className="flex flex-wrap items-center gap-7 rounded-[2rem] border border-border bg-card p-8 soft-shadow">
               <div className="relative">
@@ -140,10 +140,8 @@ function ProfilePage() {
                 <p className="mt-1 text-muted-foreground">{profile?.email ?? user?.email}</p>
                 <p className="mt-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">
                   Member since{" "}
-                  {profile?.created_at
-                    ? new Date(profile.created_at).toLocaleDateString()
-                    : "—"}{" "}
-                  · Last login{" "}
+                  {profile?.created_at ? new Date(profile.created_at).toLocaleDateString() : "—"} ·
+                  Last login{" "}
                   {profile?.last_login ? new Date(profile.last_login).toLocaleDateString() : "—"}
                 </p>
               </div>

@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { SiteFooter, SiteHeader, PageIntro } from "@/components/SiteHeader";
 import { ProgressDashboard } from "@/components/ProgressDashboard";
 import { useUserData } from "@/hooks/useUserData";
 import { useCollections } from "@/lib/collections";
+import { fetchQuestionCards } from "@/lib/questions";
+import { emptyFilters } from "@/data/questions";
 import type { VoiceFeedback } from "@/lib/ai.functions";
 
 export const Route = createFileRoute("/progress")({
@@ -35,6 +38,29 @@ function ProgressPage() {
 
   const solvedIds = useMemo(() => solved.map((s) => s.question_id), [solved]);
   const solvedDates = useMemo(() => solved.map((s) => s.solved_at.slice(0, 10)), [solved]);
+
+  const allCardsQuery = useQuery({
+    queryKey: ["questionBankAll"],
+    queryFn: () => fetchQuestionCards(emptyFilters, { limit: 2000, random: false }),
+  });
+  const allCards = useMemo(() => allCardsQuery.data ?? [], [allCardsQuery.data]);
+
+  const topicStats = useMemo(() => {
+    const solvedSet = new Set(solvedIds);
+    const byTopic = new Map<string, { total: number; done: number }>();
+    for (const q of allCards) {
+      for (const topic of q.topics) {
+        const row = byTopic.get(topic) ?? { total: 0, done: 0 };
+        row.total += 1;
+        if (solvedSet.has(q.id)) row.done += 1;
+        byTopic.set(topic, row);
+      }
+    }
+    return [...byTopic.entries()]
+      .map(([topic, value]) => ({ topic, ...value }))
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 8);
+  }, [allCards, solvedIds]);
 
   const heatSolved = useMemo(
     () =>
@@ -73,7 +99,6 @@ function ProgressPage() {
     [recordings],
   );
 
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <SiteHeader profile={profile} />
@@ -110,6 +135,8 @@ function ProgressPage() {
           bookmarkedIds={bookmarks}
           feedbackHistory={feedbackHistory}
           dailyGoal={profile?.daily_goal ?? 3}
+          totalQuestionCount={allCards.length}
+          topicStats={topicStats}
           profile={profile}
           activity={activity}
           notesCount={notes.length}
@@ -118,7 +145,6 @@ function ProgressPage() {
           heatSolved={heatSolved}
           heatSessions={heatSessions}
         />
-
       </motion.main>
 
       <SiteFooter />

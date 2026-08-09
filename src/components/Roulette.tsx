@@ -2,14 +2,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Dices, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Question } from "@/data/questions";
+import type { Question, QuestionSummary } from "@/data/questions";
 
 interface Props {
-  pool: Question[];
+  /** Lightweight cards matching the active filters — used for the spin animation. */
+  deck: QuestionSummary[];
+  /** Number of questions matching the active filters (drives the empty state). */
+  matchCount: number;
+  /** True while the count/deck are being loaded from the database. */
+  loading?: boolean;
   selected: Question | null;
   onSelect: (question: Question) => void;
+  /** Draws the actual winner at the database level (random + filtered). */
+  onDraw: () => Promise<Question | null>;
   /** Increment to trigger a spin from outside (e.g. "Draw again"). */
   spinToken?: number;
+  /** Hide the built-in draw button so the parent can render its own actions. */
+  hideFooterButton?: boolean;
 }
 
 const difficultyTone: Record<string, string> = {
@@ -18,7 +27,16 @@ const difficultyTone: Record<string, string> = {
   Hard: "text-destructive",
 };
 
-export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
+export function Roulette({
+  deck,
+  matchCount,
+  loading = false,
+  selected,
+  onSelect,
+  onDraw,
+  spinToken = 0,
+  hideFooterButton = false,
+}: Props) {
   const [spinning, setSpinning] = useState(false);
   const [display, setDisplay] = useState<Question | null>(null);
   const timeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -31,13 +49,25 @@ export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
     if (!spinning) setDisplay(selected);
   }, [selected, spinning]);
 
-  const spin = useCallback(() => {
-    if (spinning || pool.length === 0) return;
+  const spin = useCallback(async () => {
+    if (spinning || matchCount === 0) return;
     timeouts.current.forEach(clearTimeout);
     timeouts.current = [];
     setSpinning(true);
 
-    const winner = pool[Math.floor(Math.random() * pool.length)]!;
+    let winner: Question | null = null;
+    try {
+      winner = await onDraw();
+    } catch {
+      winner = null;
+    }
+    if (!winner) {
+      setSpinning(false);
+      setDisplay(selected);
+      return;
+    }
+
+    setDisplay(winner);
     const delays: number[] = [];
     let delay = 55;
     for (let i = 0; i < 26; i++) delays.push(delay);
@@ -55,39 +85,43 @@ export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
           if (isLast) {
             setDisplay(winner);
             setSpinning(false);
-            onSelect(winner);
+            onSelect(winner!);
           } else {
-            setDisplay(pool[Math.floor(Math.random() * pool.length)] ?? null);
+            const flash = deck[Math.floor(Math.random() * deck.length)];
+            setDisplay(flash ? { ...winner!, ...flash } : winner);
           }
         }, elapsed),
       );
     });
-  }, [onSelect, pool, spinning]);
+  }, [onSelect, onDraw, deck, selected, spinning, matchCount]);
 
   const spinRef = useRef(spin);
   spinRef.current = spin;
   useEffect(() => {
     if (spinToken > 0) spinRef.current();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spinToken]);
 
-
-  const empty = pool.length === 0;
+  const empty = matchCount === 0;
   const current = display ?? selected;
 
   return (
     <div className="flex w-full max-w-3xl flex-col items-center gap-10">
-      <div className="relative w-full overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-16 lift-shadow sm:px-14">
+      <div className="relative w-full overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-10 lift-shadow sm:px-14">
         <span className="pointer-events-none absolute left-8 top-8 h-8 w-px bg-border" />
         <span className="pointer-events-none absolute right-8 top-8 h-8 w-px bg-border" />
         <span className="pointer-events-none absolute bottom-8 left-8 h-8 w-px bg-border" />
         <span className="pointer-events-none absolute bottom-8 right-8 h-8 w-px bg-border" />
 
-        <div className="flex min-h-[200px] flex-col items-center justify-center gap-6">
+        <div className="flex min-h-[210px] flex-col items-center justify-center gap-5">
           {empty ? (
-            <p className="max-w-sm text-center text-muted-foreground">
-              No questions match these filters. Loosen them to fill the roulette.
-            </p>
+            <div className="max-w-md text-center">
+              <p className="font-display text-2xl text-foreground sm:text-3xl">
+                No questions match these filters.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Remove one filter, switch difficulty, or broaden the sheet/topic to refill the pool.
+              </p>
+            </div>
           ) : current ? (
             <motion.div
               key={`${current.id}-${spinning}`}
@@ -96,6 +130,9 @@ export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
               transition={{ duration: spinning ? 0.08 : 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col items-center gap-5 text-center"
             >
+              <p className="eyebrow">
+                {spinning ? "Drawing the next question…" : "Ready to practice"}
+              </p>
               <div className="flex flex-wrap items-center justify-center gap-3 eyebrow">
                 <span className={difficultyTone[current.difficulty]}>{current.difficulty}</span>
                 <span className="opacity-30">—</span>
@@ -118,35 +155,42 @@ export function Roulette({ pool, selected, onSelect, spinToken = 0 }: Props) {
               </div>
             </motion.div>
           ) : (
-            <p className="max-w-md text-balance text-center font-display text-2xl text-muted-foreground sm:text-3xl">
-              Draw your next interview question.
-            </p>
+            <div className="max-w-lg text-center">
+              <p className="font-display text-3xl leading-tight text-foreground sm:text-5xl">
+                Draw your next interview question.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                One filtered prompt, one focused answer, one clean solution path.
+              </p>
+            </div>
           )}
         </div>
       </div>
 
-      <motion.button
-        onClick={spin}
-        disabled={spinning || empty}
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.98 }}
-        className={cn(
-          "group inline-flex items-center gap-3 rounded-full bg-foreground px-9 py-4 text-base font-medium text-background transition-colors lift-shadow",
-          "hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40",
-        )}
-      >
-        {spinning ? (
-          <>
-            <Loader2 className="size-5 animate-spin" />
-            Drawing…
-          </>
-        ) : (
-          <>
-            <Dices className="size-5 transition-transform group-hover:rotate-12" />
-            {selected ? "Draw again" : "Draw a question"}
-          </>
-        )}
-      </motion.button>
+      {!hideFooterButton && (
+        <motion.button
+          onClick={() => spin()}
+          disabled={spinning || empty || loading}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.98 }}
+          className={cn(
+            "group inline-flex items-center gap-3 rounded-full bg-foreground px-9 py-4 text-base font-medium text-background transition-colors lift-shadow",
+            "hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40",
+          )}
+        >
+          {spinning ? (
+            <>
+              <Loader2 className="size-5 animate-spin" />
+              Drawing…
+            </>
+          ) : (
+            <>
+              <Dices className="size-5 transition-transform group-hover:rotate-12" />
+              {selected ? "Draw again" : "Draw a question"}
+            </>
+          )}
+        </motion.button>
+      )}
     </div>
   );
 }

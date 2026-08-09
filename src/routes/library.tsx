@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { Check, Circle, FolderPlus, Search, Trash2 } from "lucide-react";
 import { SiteFooter, SiteHeader, PageIntro } from "@/components/SiteHeader";
@@ -7,9 +8,9 @@ import { QuestionActions } from "@/components/QuestionActions";
 import { useUserData } from "@/hooks/useUserData";
 import { useCollections } from "@/lib/collections";
 import { matchesQuery } from "@/lib/search";
-import { QUESTIONS, type Question } from "@/data/questions";
+import { fetchQuestionCards } from "@/lib/questions";
+import { emptyFilters, type QuestionSummary } from "@/data/questions";
 import { cn } from "@/lib/utils";
-
 
 export const Route = createFileRoute("/library")({
   head: () => ({
@@ -52,16 +53,24 @@ function LibraryPage() {
   const [query, setQuery] = useState("");
 
   const solvedIds = useMemo(() => solved.map((s) => s.question_id), [solved]);
-  const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
-  const pick = (ids: string[]) => ids.map((id) => byId.get(id)).filter(Boolean) as Question[];
-  const search = (items: Question[]) => items.filter((q) => matchesQuery(q, query));
 
-  const lists: Record<Exclude<TabId, "collections">, Question[]> = {
+  const allCardsQuery = useQuery({
+    queryKey: ["questionBankAll"],
+    queryFn: () => fetchQuestionCards(emptyFilters, { limit: 2000, random: false }),
+  });
+  const allCards = useMemo(() => allCardsQuery.data ?? [], [allCardsQuery.data]);
+
+  const byId = useMemo(() => new Map(allCards.map((q) => [q.id, q])), [allCards]);
+  const pick = (ids: string[]) =>
+    ids.map((id) => byId.get(id)).filter(Boolean) as QuestionSummary[];
+  const search = (items: QuestionSummary[]) => items.filter((q) => matchesQuery(q, query));
+
+  const lists: Record<Exclude<TabId, "collections">, QuestionSummary[]> = {
     favorites: search(pick(store.favorites)),
     bookmarks: search(pick(store.bookmarks)),
     revision: search(pick(store.revision)),
     solved: search(pick(solvedIds)),
-    unsolved: search(QUESTIONS.filter((q) => !solvedIds.includes(q.id))),
+    unsolved: search(allCards.filter((q) => !solvedIds.includes(q.id))),
   };
 
   const counts: Record<TabId, number> = {
@@ -72,7 +81,6 @@ function LibraryPage() {
     unsolved: lists.unsolved.length,
     collections: store.collections.length,
   };
-
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
@@ -111,7 +119,6 @@ function LibraryPage() {
             </button>
           ))}
         </div>
-
 
         <motion.div
           key={tab}
@@ -171,7 +178,7 @@ function LibraryPage() {
                       Add questions
                     </summary>
                     <div className="mt-4 grid max-h-64 gap-2 overflow-y-auto pr-2">
-                      {QUESTIONS.map((q) => (
+                      {allCards.map((q) => (
                         <button
                           key={q.id}
                           onClick={() => store.toggleInCollection(c.id, q.id)}
@@ -225,7 +232,7 @@ function Empty({ label }: { label: string }) {
   );
 }
 
-function Row({ q, solvedIds }: { q: Question; solvedIds: string[] }) {
+function Row({ q, solvedIds }: { q: QuestionSummary; solvedIds: string[] }) {
   const isSolved = solvedIds.includes(q.id);
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-border bg-card px-6 py-5 soft-shadow transition-transform duration-300 hover:-translate-y-0.5">

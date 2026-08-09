@@ -50,7 +50,8 @@ export function VoiceCoach({ question, feedback, onFeedback }: Props) {
         onFeedback(result);
         toast.success("Explanation reviewed");
       } catch (e) {
-        const message = e instanceof Error ? e.message : "Something went wrong analysing your audio.";
+        const message =
+          e instanceof Error ? e.message : "Something went wrong analysing your audio.";
         setError(message);
         toast.error(message);
       } finally {
@@ -73,7 +74,9 @@ export function VoiceCoach({ question, feedback, onFeedback }: Props) {
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
         if (blob.size < 2048) {
-          setError("That recording was too short — talk through your approach for at least a few seconds.");
+          setError(
+            "That recording was too short — talk through your approach for at least a few seconds.",
+          );
           return;
         }
         void analyze(blob);
@@ -216,7 +219,10 @@ function Score({ label, value, highlight }: { label: string; value: number; high
       </p>
       <div className={cn("mt-4 h-1 rounded-full", highlight ? "bg-background/25" : "bg-border")}>
         <div
-          className={cn("h-full rounded-full transition-all duration-700", highlight ? "bg-background" : "bg-accent")}
+          className={cn(
+            "h-full rounded-full transition-all duration-700",
+            highlight ? "bg-background" : "bg-accent",
+          )}
           style={{ width: `${value * 10}%` }}
         />
       </div>

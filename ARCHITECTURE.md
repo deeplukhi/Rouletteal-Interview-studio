@@ -20,9 +20,9 @@ draw → question → explain (voice) → code → solved
 | Animations   | framer-motion |
 | Editor       | `@monaco-editor/react` |
 | Data/state   | `@tanstack/react-query` (client cache), `useUserData` hook, localStorage collections store |
-| Auth         | Supabase Auth (email/password) + Lovable cloud OAuth (Google, Apple, Microsoft, Lovable) |
+| Auth         | Supabase Auth (email/password + Google OAuth) |
 | Database     | Supabase (Postgres), migrations in `supabase/migrations/` |
-| AI           | Lovable AI Gateway (`https://ai.gateway.lovable.dev/v1`) — server-side only |
+| AI           | OpenRouter (`https://openrouter.ai/api/v1`) — server-side only |
 | Deploy       | Cloudflare Workers via Nitro (`preset: cloudflare-module`) |
 
 ## Source layout
@@ -35,8 +35,7 @@ src/
   lib/                    data layer, AI, collections store, utils
   data/questions.ts       static question pool + filter metadata
   integrations/
-    supabase/             client, server (service-role), auth middleware/attacher
-    lovable/              cloud OAuth wiring
+    supabase/             client (browser/anon), types, auth-attacher (session attach)
 ```
 
 ## Routes
@@ -86,36 +85,45 @@ src/
 ### Database tables (Supabase)
 
 `profiles`, `solved_questions`, `notes`, `activity`, `sessions`, `recordings`
-plus supporting tables/RLS defined in `supabase/migrations/`. The service-role
-client in `src/integrations/supabase/client.server.ts` is only used for
-server-side work (e.g. AI scoring, auth checks) and must keep its key out of
-the client bundle.
+plus supporting tables/RLS defined in `supabase/migrations/`. All reads/writes go
+through the browser (anon/publishable) client in
+`src/integrations/supabase/client.ts` and are constrained by RLS — there are no
+server-side data functions. The service-role key is used only by
+`scripts/import-questions.mjs` (question-bank seeding) and never touches the
+client bundle.
 
 ## Auth
 
-Two layers:
+Supabase Auth only:
 
-1. **Lovable cloud OAuth** (`src/integrations/lovable/index.ts`) using
-   `@lovable.dev/cloud-auth-js` — Google, Apple, Microsoft, and Lovable
-   sessions.
-2. **Supabase email/password** (`src/lib/auth.tsx`).
+1. **Email/password** and **Google OAuth** (`src/routes/auth.tsx`,
+   `src/lib/auth.tsx`).
+2. On the server, `src/integrations/supabase/auth-attacher.ts` (registered in
+   `src/start.ts`) forwards the session cookie so SSR renders the signed-in
+   state; the browser client keeps the session.
 
-On the server, `auth-middleware.ts` / `auth-attacher.ts` verify the session and
-attach the user to requests. Signed-out visitors can still use the core
-draw/explain/code loop; saving requires an account.
+Signed-out visitors can still use the core draw/explain/code loop; saving
+requires an account.
 
 ## AI (voice feedback)
 
 - `evaluateExplanation` (`src/lib/ai.functions.ts`) is a TanStack Start server
-  function. It calls the Lovable AI Gateway (`/v1/chat/completions` style,
-  base URL `https://ai.gateway.lovable.dev/v1`) with the recorded audio.
-- The gateway returns a transcript and a structured `VoiceFeedback`:
-  `transcript`, `correctness`, `communication`, `technical`, `overall`,
-  `verdict`, `strengths[]`, `improvements[]`.
-- Requires `LOVABLE_API_KEY` (server-side only — see `ENVIRONMENT.md`).
-- `VoiceCoach` records with `MediaRecorder` and posts the audio blob; the
-  server response is rendered as a score + strengths/improvements and persisted
-  as a recording.
+  function. It calls OpenRouter (`https://openrouter.ai/api/v1`, OpenAI-compatible)
+  with the recorded audio.
+- Transcription uses an audio-capable model
+  (`OPENROUTER_TRANSCRIBE_MODEL`, default `openai/gpt-audio-mini`) via chat
+  completions with an `input_audio` part. Feedback uses `OPENROUTER_MODEL`
+  (default `openrouter/free`) with `response_format: json_object`, falling back
+  to JSON parsing from text if the model rejects json mode.
+- Returns a structured `VoiceFeedback`: `transcript`, `correctness`,
+  `communication`, `technical`, `overall`, `verdict`, `strengths[]`,
+  `improvements[]`.
+- Requires `OPENROUTER_API_KEY` (server-side only — see `ENVIRONMENT.md`).
+  Audio requests need a small OpenRouter credit balance (≥ $0.50); the free
+  feedback route works without one.
+- `VoiceCoach` records with `MediaRecorder` and posts the audio blob; the server
+  response is rendered as a score + strengths/improvements and persisted as a
+  recording.
 
 ## Code execution
 
@@ -137,10 +145,15 @@ writing solutions, not a verified judge.
 
 ## Build & deploy
 
-- `npm run dev` — local dev server (Vite).
+- `npm run dev` — local dev server (Vite, port 8080).
 - `npm run build` — client + SSR build, then Nitro bundles a
-  Cloudflare-module worker (`npm run preview` to run it locally).
+  Cloudflare-module worker, then `scripts/fix-ssr-csrf.mjs` patches a
+  TanStack-Start+nitro `_ssr` chunking bug (a circular import makes
+  `defaultCsrfMiddleware` read `createCsrfMiddleware` before its chunk
+  initializes). The patch runs every build and fails loudly if the pattern
+  changes.
 - Deploy output lives in `.output/` and is git-ignored.
+- `npm run preview` — run the built worker locally.
 
 ## Out-of-scope / legacy (removed)
 
@@ -148,3 +161,6 @@ writing solutions, not a verified judge.
   machine were removed.
 - The old README's Next.js / Prisma / PostgreSQL / OpenAI claims are obsolete;
   this project has never used those.
+- The Lovable build plugin (`@lovable.dev/vite-tanstack-config`) and the Lovable
+  AI gateway / cloud OAuth were removed. Build config is a native
+  `vite.config.ts`; AI goes through OpenRouter.

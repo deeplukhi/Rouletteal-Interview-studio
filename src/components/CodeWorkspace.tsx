@@ -69,6 +69,7 @@ export function CodeWorkspace({
   const [showNotes, setShowNotes] = useState(false);
   const [seconds, setSeconds] = useState(initialSeconds);
   const editorRef = useRef<{ getAction: (id: string) => { run: () => void } | null } | null>(null);
+  const hasEditedNoteRef = useRef(false);
   const hydrationKey = question.id;
 
   // Restore the saved draft (or any local draft) whenever the question changes.
@@ -110,8 +111,16 @@ export function CodeWorkspace({
   }, [code, language, seconds, onPersist]);
 
   useEffect(() => {
+    hasEditedNoteRef.current = false;
     setNotes(initialNotes);
-  }, [question.id, initialNotes]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [question.id]);
+
+  useEffect(() => {
+    if (!hasEditedNoteRef.current) {
+      setNotes(initialNotes);
+    }
+  }, [initialNotes]);
 
   // Debounced autosave of the scratchpad.
   useEffect(() => {
@@ -158,7 +167,7 @@ export function CodeWorkspace({
     const logs: string[] = [];
     try {
       const sandboxConsole = { log: (...args: unknown[]) => logs.push(args.map(String).join(" ")) };
-      // eslint-disable-next-line no-new-func
+
       const fn = new Function("console", `"use strict";\n${code}`);
       fn(sandboxConsole);
       setOutput({
@@ -184,12 +193,31 @@ export function CodeWorkspace({
 
   const chip =
     "inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground";
+  const notesPanel = (
+    <div
+      className={cn(
+        "min-w-0 p-5",
+        fullscreen ? "h-full min-h-0 overflow-y-auto lg:border-l" : "border-b border-border",
+      )}
+    >
+      <p className="eyebrow">Scratchpad</p>
+      <textarea
+        value={notes}
+        onChange={(e) => {
+          hasEditedNoteRef.current = true;
+          setNotes(e.target.value);
+        }}
+        placeholder="Edge cases, complexity, follow-up questions…"
+        className="mt-4 h-[380px] w-full max-w-full resize-none rounded-lg border border-border bg-secondary/40 p-5 font-mono text-xs leading-relaxed outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground/25"
+      />
+    </div>
+  );
 
   return (
     <div
       className={cn(
         "overflow-hidden rounded-lg border border-border bg-card soft-shadow",
-        fullscreen && "fixed inset-0 z-50 rounded-none border-0",
+        fullscreen && "fixed inset-0 z-50 flex flex-col rounded-none border-0",
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
@@ -218,7 +246,6 @@ export function CodeWorkspace({
             <Clock className="size-3.5 text-accent" />
             {clock}
           </span>
-
 
           <select
             value={fontSize}
@@ -252,6 +279,7 @@ export function CodeWorkspace({
 
           <button
             onClick={() => setShowNotes((s) => !s)}
+            aria-pressed={showNotes}
             className={cn(chip, showNotes && "bg-secondary text-foreground")}
           >
             <StickyNote className="size-3.5" /> Notes
@@ -272,8 +300,23 @@ export function CodeWorkspace({
         </div>
       </div>
 
-      <div className={cn("grid", showNotes ? "lg:grid-cols-[1.6fr_1fr]" : "grid-cols-1")}>
-        <div className="min-h-[380px] border-border lg:border-r">
+      {!fullscreen && showNotes && notesPanel}
+
+      <div
+        className={cn(
+          fullscreen
+            ? showNotes
+              ? "grid flex-1 min-h-0 overflow-y-auto overflow-x-hidden lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
+              : "flex-1 min-h-0 overflow-y-auto overflow-x-hidden"
+            : "grid grid-cols-1",
+        )}
+      >
+        <div
+          className={cn(
+            "min-w-0 border-border",
+            fullscreen ? "h-full min-h-0 lg:border-r" : "min-h-[380px] lg:border-r",
+          )}
+        >
           <Suspense
             fallback={
               <div className="flex h-[380px] items-center justify-center text-sm text-muted-foreground">
@@ -282,7 +325,7 @@ export function CodeWorkspace({
             }
           >
             <MonacoEditor
-              height={fullscreen ? "calc(100vh - 190px)" : "440px"}
+              height={fullscreen ? "100%" : "440px"}
               theme={theme}
               language={language}
               value={code}
@@ -305,17 +348,7 @@ export function CodeWorkspace({
           </Suspense>
         </div>
 
-        {showNotes && (
-          <div className="p-5">
-            <p className="eyebrow">Scratchpad</p>
-            <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Edge cases, complexity, follow-up questions…"
-              className="mt-4 h-[380px] w-full resize-none rounded-lg border border-border bg-secondary/40 p-5 font-mono text-xs leading-relaxed outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground/25"
-            />
-          </div>
-        )}
+        {fullscreen && showNotes && notesPanel}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4">

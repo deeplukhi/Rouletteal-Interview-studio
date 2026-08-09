@@ -1,0 +1,41 @@
+[
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "description": "Classic hash-map pairing problem.",
+    "type": "DSA",
+    "difficulty": "Easy",
+    "prompt": "Given an array of integers `nums` and an integer `target`, return the indices of the two numbers such that they add up to `target`. Each input has exactly one solution, and you may not use the same element twice.",
+    "examples": [
+      { "input": "nums = [2,7,11,15], target = 9", "output": "[0,1]", "note": "nums[0] + nums[1] === 9" },
+      { "input": "nums = [3,2,4], target = 6", "output": "[1,2]" }
+    ],
+    "constraints": [
+      "2 <= nums.length <= 10^4",
+      "-10^9 <= nums[i] <= 10^9",
+      "Exactly one valid answer exists"
+    ],
+    "starter": "function twoSum(nums, target) {\n  // Explain your approach out loud first, then code it here.\n}\n",
+    "expected": "Single pass hash map storing value -> index. For each number check if target - num was already seen; if yes return the pair of indices. O(n) time, O(n) space.",
+    "tags": ["array", "hash-map"],
+    "companies": ["Google", "Amazon", "Microsoft", "Apple"],
+    "topics": ["Array", "Hash Table"],
+    "sheets": ["Blind 75", "NeetCode 150", "Grind 169", "Top Interview 150", "Striver A2Z"]
+  },
+  {
+    "id": "merge-intervals",
+    "title": "Merge Intervals",
+    "type": "DSA",
+    "difficulty": "Medium",
+    "prompt": "Given an array of `intervals` where intervals[i] = [start_i, end_i], merge all overlapping intervals and return an array of the non-overlapping intervals that cover all the intervals in the input.",
+    "examples": [
+      { "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]", "output": "[[1,6],[8,10],[15,18]]" }
+    ],
+    "constraints": ["1 <= intervals.length <= 10^4", "intervals[i].length == 2"],
+    "starter": "function merge(intervals) {\n  // Explain your approach out loud first, then code it here.\n}\n",
+    "expected": "Sort intervals by start. Iterate and either extend the last merged interval's end when the current start overlaps, or push a new interval. O(n log n) time from the sort, O(n) space for output.",
+    "companies": ["Google", "Meta", "Atlassian"],
+    "topics": ["Array", "Greedy"],
+    "sheets": ["Blind 75", "NeetCode 150", "Top Interview 150", "Grind 169"]
+  }
+]

@@ -2,15 +2,13 @@ import { useCallback, useSyncExternalStore } from "react";
 
 /**
  * Lightweight client-side store for library organisation that lives on the device:
- * bookmarks, favourites, revision flags, note folders and custom collections.
+ * bookmarks, favourites, revision flags and custom collections.
  */
 export interface CollectionsState {
   bookmarks: string[];
   favorites: string[];
   revision: string[];
   collections: { id: string; name: string; questionIds: string[] }[];
-  noteFolders: Record<string, string>;
-  folders: string[];
 }
 
 const KEY = "rouletteal.collections.v1";
@@ -20,8 +18,6 @@ const empty: CollectionsState = {
   favorites: [],
   revision: [],
   collections: [],
-  noteFolders: {},
-  folders: ["Inbox"],
 };
 
 let state: CollectionsState = empty;
@@ -116,20 +112,6 @@ export function useCollections() {
       })),
     [],
   );
-  const addFolder = useCallback(
-    (name: string) =>
-      setCollections((p) =>
-        p.folders.includes(name) || !name.trim()
-          ? p
-          : { ...p, folders: [...p.folders, name.trim()] },
-      ),
-    [],
-  );
-  const setNoteFolder = useCallback(
-    (noteId: string, folder: string) =>
-      setCollections((p) => ({ ...p, noteFolders: { ...p.noteFolders, [noteId]: folder } })),
-    [],
-  );
 
   return {
     ...snapshot,
@@ -139,7 +121,5 @@ export function useCollections() {
     createCollection,
     removeCollection,
     toggleInCollection,
-    addFolder,
-    setNoteFolder,
   };
 }

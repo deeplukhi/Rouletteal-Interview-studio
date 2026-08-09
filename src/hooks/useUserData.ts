@@ -42,7 +42,6 @@ export function useUserData() {
     );
   };
 
-
   const solveMutation = useMutation({
     mutationFn: (input: { questionId: string; title: string; difficulty: string }) =>
       recordSolved(input),

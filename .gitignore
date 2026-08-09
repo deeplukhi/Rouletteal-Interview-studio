@@ -20,6 +20,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Supabase CLI
+supabase/.temp/
+
 # Environment secrets — never commit real values
 .env
 .env.*

@@ -64,8 +64,7 @@ export function ContributionHeatmap({
     return cols;
   }, []);
 
-  const countFor = (k: string) =>
-    (bySolved.get(k)?.length ?? 0) + (bySession.get(k)?.length ?? 0);
+  const countFor = (k: string) => (bySolved.get(k)?.length ?? 0) + (bySession.get(k)?.length ?? 0);
 
   const level = (n: number) => (n === 0 ? 0 : n <= 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4);
 
@@ -151,7 +150,7 @@ export function ContributionHeatmap({
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <p className="min-h-[1.25rem] text-xs text-muted-foreground">
           {hover
-            ? `${(bySolved.get(hover)?.length ?? 0)} solved · ${(bySession.get(hover)?.length ?? 0)} practised — ${pretty(hover)}`
+            ? `${bySolved.get(hover)?.length ?? 0} solved · ${bySession.get(hover)?.length ?? 0} practised — ${pretty(hover)}`
             : "Hover a day for detail, click to open that day's history."}
         </p>
         <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -187,9 +186,7 @@ export function ContributionHeatmap({
               </div>
 
               {activeSolved.length === 0 && activeSessions.length === 0 ? (
-                <p className="mt-5 text-sm text-muted-foreground">
-                  Nothing practised on this day.
-                </p>
+                <p className="mt-5 text-sm text-muted-foreground">Nothing practised on this day.</p>
               ) : (
                 <div className="mt-5 space-y-4 text-sm">
                   {activeSolved.length > 0 && (

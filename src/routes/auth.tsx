@@ -172,7 +172,8 @@ function AuthPage() {
             </button>
 
             <div className="my-7 flex items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-              <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+              <span className="h-px flex-1 bg-border" /> or{" "}
+              <span className="h-px flex-1 bg-border" />
             </div>
 
             <form onSubmit={submit} className="space-y-4">

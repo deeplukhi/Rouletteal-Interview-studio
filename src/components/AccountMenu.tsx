@@ -78,11 +78,15 @@ export function AccountMenu({ profile }: { profile: Profile | null }) {
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-border px-4 py-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Streak</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                Streak
+              </p>
               <p className="mt-1 font-display text-2xl tabular-nums">{streak}</p>
             </div>
             <div className="rounded-2xl border border-border px-4 py-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Solved</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                Solved
+              </p>
               <p className="mt-1 font-display text-2xl tabular-nums">{totalSolved}</p>
             </div>
           </div>
@@ -109,12 +113,7 @@ export function AccountMenu({ profile }: { profile: Profile | null }) {
             <Link to="/progress" onClick={() => setOpen(false)} className={shortcut}>
               <BarChart3 className="size-3.5" /> Progress
             </Link>
-            <Link
-              to="/profile"
-              hash="settings"
-              onClick={() => setOpen(false)}
-              className={shortcut}
-            >
+            <Link to="/profile" hash="settings" onClick={() => setOpen(false)} className={shortcut}>
               <Settings className="size-3.5" /> Settings
             </Link>
             <button

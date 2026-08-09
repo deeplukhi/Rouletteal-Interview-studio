@@ -181,9 +181,7 @@ function HistoryPage() {
                     className="rounded-[2rem] border border-border bg-card px-8 py-6 soft-shadow"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
-                      <h2 className="font-display text-xl">
-                        {r.question_title ?? r.question_id}
-                      </h2>
+                      <h2 className="font-display text-xl">{r.question_title ?? r.question_id}</h2>
                       <span className="text-xs text-muted-foreground">{fmtDate(r.created_at)}</span>
                     </div>
                     <div className="mt-2">
@@ -207,9 +205,7 @@ function HistoryPage() {
                       <Cell
                         label="Communication"
                         value={
-                          r.communication == null
-                            ? "—"
-                            : `${Number(r.communication).toFixed(1)}/10`
+                          r.communication == null ? "—" : `${Number(r.communication).toFixed(1)}/10`
                         }
                       />
                     </dl>

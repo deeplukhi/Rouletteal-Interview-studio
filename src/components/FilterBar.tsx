@@ -25,23 +25,22 @@ interface Props {
   filters: Filters;
   onChange: (filters: Filters) => void;
   matchCount: number;
+  loading?: boolean;
 }
 
-export function FilterBar({ filters, onChange, matchCount }: Props) {
+export function FilterBar({ filters, onChange, matchCount, loading = false }: Props) {
   const [open, setOpen] = useState<string | null>(null);
 
   const toggle = (key: Key, value: string) => {
     const current = filters[key] as string[];
-    const next = current.includes(value)
-      ? current.filter((v) => v !== value)
-      : [...current, value];
+    const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
     onChange({ ...filters, [key]: next } as Filters);
   };
 
   const activeCount = GROUPS.reduce((sum, g) => sum + (filters[g.key] as string[]).length, 0);
 
   return (
-    <div className="flex w-full flex-col items-center gap-5">
+    <div className="flex w-full flex-col items-center gap-4">
       <div className="flex flex-wrap items-center justify-center gap-2.5">
         {GROUPS.map((group) => {
           const selected = filters[group.key] as string[];
@@ -88,10 +87,7 @@ export function FilterBar({ filters, onChange, matchCount }: Props) {
                       >
                         {option}
                         <span
-                          className={cn(
-                            "size-1.5 rounded-full",
-                            isOn ? "bg-accent" : "bg-border",
-                          )}
+                          className={cn("size-1.5 rounded-full", isOn ? "bg-accent" : "bg-border")}
                         />
                       </button>
                     );
@@ -101,22 +97,58 @@ export function FilterBar({ filters, onChange, matchCount }: Props) {
             </Popover>
           );
         })}
-
-        {activeCount > 0 && (
-          <button
-            onClick={() =>
-              onChange({ categories: [], sheets: [], topics: [], companies: [], difficulties: [] })
-            }
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-accent"
-          >
-            <X className="size-3.5" /> Clear
-          </button>
-        )}
       </div>
 
-      <p className="eyebrow">
-        {matchCount} question{matchCount === 1 ? "" : "s"} in the pool
-      </p>
+      <div className="flex w-full flex-col items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {activeCount > 0 ? (
+            GROUPS.flatMap((group) => {
+              const selected = filters[group.key] as string[];
+              return selected.map((value) => (
+                <button
+                  key={`${group.key}-${value}`}
+                  onClick={() => toggle(group.key, value)}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-foreground/25 hover:text-foreground"
+                >
+                  <span className="uppercase tracking-[0.18em] text-[10px] text-muted-foreground/80">
+                    {group.label}
+                  </span>
+                  <span>{value}</span>
+                  <X className="size-3" />
+                </button>
+              ));
+            })
+          ) : (
+            <p className="text-center text-sm text-muted-foreground">
+              Keep the pool broad or narrow it down with one filter at a time.
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          {activeCount > 0 && (
+            <button
+              onClick={() =>
+                onChange({
+                  categories: [],
+                  sheets: [],
+                  topics: [],
+                  companies: [],
+                  difficulties: [],
+                })
+              }
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-foreground/25 hover:text-foreground"
+            >
+              <X className="size-3.5" /> Clear all
+            </button>
+          )}
+          <p className="eyebrow">
+            {loading
+              ? "Counting the pool…"
+              : `${matchCount} question${matchCount === 1 ? "" : "s"} in the pool`}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
