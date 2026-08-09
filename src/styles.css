@@ -58,6 +58,8 @@
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --container-6xl: 96rem;
+  --container-7xl: 96rem;
 }
 
 :root {

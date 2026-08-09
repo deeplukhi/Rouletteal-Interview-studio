@@ -87,7 +87,7 @@ function ProfilePage() {
         subtitle="Your name, your goal, your face — kept tidy and private."
       />
 
-      <main className="mx-auto max-w-6xl px-6 pb-28">
+      <main className="mx-auto max-w-6xl px-6 pb-28 lg:px-10">
         {!signedIn ? (
           <div className="flex max-w-4xl flex-col items-center gap-3 rounded-[2rem] border border-border bg-card px-8 py-20 text-center soft-shadow">
             <h2 className="font-display text-3xl">Sign in to view your profile</h2>
@@ -104,7 +104,7 @@ function ProfilePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl space-y-8"
+            className="max-w-5xl space-y-8"
           >
             <section className="flex flex-wrap items-center gap-7 rounded-[2rem] border border-border bg-card p-8 soft-shadow">
               <div className="relative">

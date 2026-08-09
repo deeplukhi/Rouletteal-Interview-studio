@@ -83,7 +83,7 @@ function HistoryPage() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto max-w-6xl px-6 pb-28"
+        className="mx-auto max-w-6xl px-6 pb-28 lg:px-10"
       >
         {!signedIn && (
           <div className="mb-10 rounded-[2rem] border border-border bg-card px-8 py-7 soft-shadow">

@@ -40,8 +40,8 @@ export function FilterBar({ filters, onChange, matchCount, loading = false }: Pr
   const activeCount = GROUPS.reduce((sum, g) => sum + (filters[g.key] as string[]).length, 0);
 
   return (
-    <div className="flex w-full flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-2.5">
+    <div className="flex w-full flex-col items-start gap-4">
+      <div className="flex flex-wrap items-center justify-start gap-2.5">
         {GROUPS.map((group) => {
           const selected = filters[group.key] as string[];
           return (
@@ -99,8 +99,8 @@ export function FilterBar({ filters, onChange, matchCount, loading = false }: Pr
         })}
       </div>
 
-      <div className="flex w-full flex-col items-center gap-3">
-        <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex w-full flex-col items-start gap-3">
+        <div className="flex flex-wrap items-center justify-start gap-2">
           {activeCount > 0 ? (
             GROUPS.flatMap((group) => {
               const selected = filters[group.key] as string[];
@@ -125,7 +125,7 @@ export function FilterBar({ filters, onChange, matchCount, loading = false }: Pr
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-start gap-4">
           {activeCount > 0 && (
             <button
               onClick={() =>

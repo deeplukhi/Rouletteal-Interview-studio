@@ -91,7 +91,7 @@ function LibraryPage() {
         subtitle="Favourites, bookmarks, revision picks, your solved history and collections you curate yourself."
       />
 
-      <main className="mx-auto max-w-6xl px-6 pb-28">
+      <main className="mx-auto max-w-6xl px-6 pb-28 lg:px-10">
         <label className="mb-6 flex items-center gap-3 rounded-full border border-border bg-card px-6 py-3 soft-shadow">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <input

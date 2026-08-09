@@ -153,7 +153,7 @@ function NotesPage() {
         subtitle="A quiet, private workspace — write freely, tag lightly, search anytime."
       />
 
-      <main className="mx-auto max-w-6xl px-6 pb-28">
+      <main className="mx-auto max-w-6xl px-6 pb-28 lg:px-10">
         {!signedIn ? (
           <div className="flex flex-col items-center gap-3 rounded-[2rem] border border-border bg-card px-8 py-20 text-center soft-shadow">
             <h2 className="font-display text-3xl">Sign in to open your notebook</h2>

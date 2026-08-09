@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-r
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "motion/react";
-import { ArrowRight, Dices } from "lucide-react";
 import { z } from "zod";
 import { FilterBar } from "@/components/FilterBar";
 import { Roulette } from "@/components/Roulette";
@@ -114,17 +113,20 @@ function Index() {
     navigate({ search: { q: next.id } });
   };
 
+  const handleDrawAnother = useCallback(async () => {
+    if (!poolReady || matchCount === 0) return;
+    const next = await drawQuestion(filters);
+    if (!next) return;
+    setInterviewStarted(false);
+    setPreview(next);
+    navigate({ search: { q: next.id } });
+  }, [poolReady, matchCount, filters, navigate]);
+
   const handleDrawAgain = () => {
     setPreview(null);
     setInterviewStarted(false);
     setSpinToken((t) => t + 1);
     navigate({ search: {} });
-  };
-
-  const startInterview = () => {
-    if (!preview) return;
-    setInterviewStarted(true);
-    interviewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const stageIndex = useMemo(() => {
@@ -168,9 +170,38 @@ function Index() {
       <SiteHeader profile={profile} />
 
       {/* HERO */}
-      <section id="practice" className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-20 pt-24 sm:pt-28">
+      <section
+        id="practice"
+        className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-20 pt-24 sm:pt-28 lg:px-10"
+      >
+        {/* Progress indicator */}
+        <div
+          className="mb-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:mb-10 sm:gap-x-7"
+          aria-label="Practice flow"
+        >
+          {["Pool", "Question", "Practice", "Score"].map((label, index) => (
+            <Fragment key={label}>
+              {index > 0 && <span aria-hidden="true" className="h-px w-8 bg-border sm:w-14" />}
+              <span
+                className={cn(
+                  "inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] transition-colors",
+                  index <= stageIndex ? "text-foreground" : "text-muted-foreground/50",
+                )}
+              >
+                <span
+                  className={cn(
+                    "size-1.5 rounded-full transition-colors",
+                    index <= stageIndex ? "bg-accent" : "bg-border",
+                  )}
+                />
+                {label}
+              </span>
+            </Fragment>
+          ))}
+        </div>
+
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: copy, filters, count, draw CTA */}
+          {/* Left: copy, filters, count */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -196,18 +227,9 @@ function Index() {
                 loading={!poolReady}
               />
             </div>
-
-            <button
-              onClick={handleDrawAgain}
-              disabled={!poolReady || matchCount === 0}
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              Draw a question
-              <ArrowRight className="size-4" />
-            </button>
           </motion.div>
 
-          {/* Right: roulette card + actions */}
+          {/* Right: roulette card + draw CTA */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -225,57 +247,21 @@ function Index() {
               hideFooterButton
             />
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <button
-                onClick={startInterview}
-                disabled={!preview}
-                className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Start interview
-                <ArrowRight className="size-4" />
-              </button>
-              <button
-                onClick={handleDrawAgain}
-                disabled={!poolReady || matchCount === 0}
-                className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <Dices className="size-4" /> Draw another
-              </button>
-            </div>
+            <button
+              onClick={handleDrawAgain}
+              disabled={!poolReady || matchCount === 0}
+              className="mx-auto inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Draw a question
+            </button>
           </motion.div>
-        </div>
-
-        {/* Progress indicator */}
-        <div
-          className="mt-16 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-7"
-          aria-label="Practice flow"
-        >
-          {["Pool", "Question", "Interview", "Score"].map((label, index) => (
-            <Fragment key={label}>
-              {index > 0 && <span aria-hidden="true" className="h-px w-8 bg-border sm:w-14" />}
-              <span
-                className={cn(
-                  "inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] transition-colors",
-                  index <= stageIndex ? "text-foreground" : "text-muted-foreground/50",
-                )}
-              >
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full transition-colors",
-                    index <= stageIndex ? "bg-accent" : "bg-border",
-                  )}
-                />
-                {label}
-              </span>
-            </Fragment>
-          ))}
         </div>
       </section>
 
       {preview && (
         <main
           ref={interviewRef}
-          className="mx-auto flex max-w-6xl scroll-mt-28 flex-col items-center space-y-24 px-6 pb-32"
+          className="mx-auto flex max-w-6xl scroll-mt-28 flex-col items-center space-y-24 px-6 pb-32 lg:px-10"
         >
           <Section
             index="01"
@@ -283,7 +269,7 @@ function Index() {
             subtitle="Read the brief, note the constraints. Draw again if it is not your moment."
           >
             <div className="flex flex-col items-center gap-6">
-              <QuestionDetail question={preview} />
+              <QuestionDetail question={preview} onDrawAgain={handleDrawAnother} />
             </div>
           </Section>
 

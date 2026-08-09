@@ -18,7 +18,7 @@ export function SiteHeader({ profile }: { profile: Profile | null }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 lg:px-10">
         <Link to="/" className="flex items-baseline gap-2.5">
           <span className="font-display text-xl tracking-tight">Rouletteal</span>
           <span className="hidden text-[11px] uppercase tracking-[0.22em] text-muted-foreground xl:inline">
@@ -110,7 +110,7 @@ const FOOTER_COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 pt-16">
+      <div className="mx-auto max-w-6xl px-6 pt-16 lg:px-10">
         <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="max-w-sm space-y-5">
             <Link to="/" className="flex items-baseline gap-2.5">
@@ -168,7 +168,7 @@ export function PageIntro({
   subtitle: string;
 }) {
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 pb-14 pt-28">
+    <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 pb-14 pt-28 lg:px-10">
       <p className="eyebrow">{eyebrow}</p>
       <h1 className="max-w-3xl text-balance font-display text-5xl leading-[1.05] sm:text-6xl">
         {title}
