@@ -18,7 +18,7 @@ export function SiteHeader({ profile }: { profile: Profile | null }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
         <Link to="/" className="flex items-baseline gap-2.5">
           <span className="font-display text-xl tracking-tight">Rouletteal</span>
@@ -73,14 +73,84 @@ export function SiteHeader({ profile }: { profile: Profile | null }) {
   );
 }
 
+const FOOTER_COLUMNS = [
+  {
+    title: "Explore",
+    links: [
+      { to: "/library", label: "Library" },
+      { to: "/notes", label: "Notes" },
+      { to: "/progress", label: "Progress" },
+      { to: "/history", label: "History" },
+    ] as const,
+  },
+  {
+    title: "Practice",
+    links: [
+      { to: "/", label: "Draw a question" },
+      { to: "/library", label: "Browse the pool" },
+      { to: "/progress", label: "Streaks & readiness" },
+      { to: "/history", label: "Past practice" },
+    ] as const,
+  },
+  {
+    title: "Account",
+    links: [
+      { to: "/profile", label: "Profile" },
+      { to: "/profile", label: "Settings", hash: "settings" as const },
+      { to: "/auth", label: "Sign in", search: { mode: "signin" as const } },
+      { to: "/auth", label: "Create an account", search: { mode: "signup" as const } },
+    ] as const,
+  },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-12">
-        <span className="font-display text-lg">Rouletteal</span>
-        <span className="text-sm text-muted-foreground">
-          Practice like it is the real loop — calmly.
-        </span>
+    <footer className="relative overflow-hidden border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 pt-16">
+        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="max-w-sm space-y-5">
+            <Link to="/" className="flex items-baseline gap-2.5">
+              <span className="font-display text-xl tracking-tight">Rouletteal</span>
+              <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                Interview studio
+              </span>
+            </Link>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Practice like it is the real loop — calmly. Draw one question, explain your reasoning
+              out loud, then write the solution in an unhurried, editorial workspace.
+            </p>
+            <p className="eyebrow">Issue 01 · Practice, unhurried</p>
+          </div>
+
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title}>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                {col.title}
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      hash={link.hash}
+                      search={link.search}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 pb-16 text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} Rouletteal. All rights reserved.</p>
+          <p className="flex items-center gap-1.5">
+            Practice like it is the real loop — calmly.
+          </p>
+        </div>
       </div>
     </footer>
   );
@@ -96,7 +166,7 @@ export function PageIntro({
   subtitle: string;
 }) {
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 pb-14 pt-20">
+    <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 pb-14 pt-28">
       <p className="eyebrow">{eyebrow}</p>
       <h1 className="max-w-3xl text-balance font-display text-5xl leading-[1.05] sm:text-6xl">
         {title}

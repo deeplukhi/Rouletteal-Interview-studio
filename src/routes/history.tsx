@@ -3,23 +3,24 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Search } from "lucide-react";
 import { SiteFooter, SiteHeader, PageIntro } from "@/components/SiteHeader";
+import { QuestionActions } from "@/components/QuestionActions";
 import { useUserData } from "@/hooks/useUserData";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "History — Practice Sessions & Voice Reviews" },
+      { title: "History — Practice Log & Voice Reviews" },
       {
         name: "description",
         content:
-          "Revisit every practice session and AI voice explanation: question, time taken, score, language, transcript and feedback.",
+          "Revisit every practice run and AI voice explanation: question, time taken, score, language, transcript and feedback.",
       },
-      { property: "og:title", content: "History — Practice Sessions & Voice Reviews" },
+      { property: "og:title", content: "History — Practice Log & Voice Reviews" },
       {
         property: "og:description",
         content:
-          "Every completed session and recorded explanation, searchable and saved to your account.",
+          "Every solved question and recorded explanation, searchable and saved to your account.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/history")({
 });
 
 const TABS = [
-  { id: "sessions", label: "Practice sessions" },
+  { id: "sessions", label: "Practice log" },
   { id: "voice", label: "Voice explanations" },
 ] as const;
 
@@ -74,8 +75,8 @@ function HistoryPage() {
       <SiteHeader profile={profile} />
       <PageIntro
         eyebrow="Chapter 05 · Archive"
-        title="Every session, kept."
-        subtitle="Practice sessions and voice explanations are saved automatically, so you can revisit how you reasoned on any given day."
+        title="Every practice, kept."
+        subtitle="Solved questions and voice explanations are saved automatically, so you can revisit how you reasoned on any given day."
       />
 
       <motion.main
@@ -132,16 +133,19 @@ function HistoryPage() {
         <div className="mt-8 space-y-4">
           {tab === "sessions" &&
             (filteredSessions.length === 0 ? (
-              <Empty text="No practice sessions yet — submit a solution on the practice page." />
+              <Empty text="No practice yet — solve a question on the home page." />
             ) : (
               filteredSessions.map((s) => (
                 <article
                   key={s.id}
                   className="rounded-[2rem] border border-border bg-card px-8 py-6 soft-shadow"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="font-display text-xl">{s.question_title ?? s.question_id}</h2>
-                    <span className="text-xs text-muted-foreground">{fmtDate(s.created_at)}</span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-xs text-muted-foreground">{fmtDate(s.created_at)}</span>
+                      <QuestionActions questionId={s.question_id} />
+                    </div>
                   </div>
                   <dl className="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-5">
                     <Cell label="Difficulty" value={s.difficulty ?? "—"} />
@@ -181,6 +185,9 @@ function HistoryPage() {
                         {r.question_title ?? r.question_id}
                       </h2>
                       <span className="text-xs text-muted-foreground">{fmtDate(r.created_at)}</span>
+                    </div>
+                    <div className="mt-2">
+                      <QuestionActions questionId={r.question_id} />
                     </div>
                     <dl className="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                       <Cell

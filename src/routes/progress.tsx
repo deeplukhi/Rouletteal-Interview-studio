@@ -5,18 +5,18 @@ import { SiteFooter, SiteHeader, PageIntro } from "@/components/SiteHeader";
 import { ProgressDashboard } from "@/components/ProgressDashboard";
 import { useUserData } from "@/hooks/useUserData";
 import { useCollections } from "@/lib/collections";
-import type { VoiceFeedback } from "@/lib/interview.functions";
+import type { VoiceFeedback } from "@/lib/ai.functions";
 
 export const Route = createFileRoute("/progress")({
   head: () => ({
     meta: [
-      { title: "Progress — Rouletteal Interview Analytics" },
+      { title: "Progress — Rouletteal Analytics" },
       {
         name: "description",
         content:
-          "Track your daily goal, streaks, solved heatmap, topic coverage, communication score and interview readiness.",
+          "Track your daily goal, streaks, solved heatmap, topic coverage and AI communication score.",
       },
-      { property: "og:title", content: "Progress — Rouletteal Interview Analytics" },
+      { property: "og:title", content: "Progress — Rouletteal Analytics" },
       {
         property: "og:description",
         content:
@@ -80,7 +80,7 @@ function ProgressPage() {
       <PageIntro
         eyebrow="Chapter 04 · Analytics"
         title="Your progress, measured calmly."
-        subtitle="Consistency, coverage and interview readiness — everything you have built so far, in one quiet view."
+        subtitle="Consistency, coverage and readiness — everything you have built so far, in one quiet view."
       />
 
       <motion.main

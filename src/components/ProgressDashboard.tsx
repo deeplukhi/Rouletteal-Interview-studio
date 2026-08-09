@@ -6,7 +6,7 @@ import {
   type HeatSession,
   type HeatSolved,
 } from "@/components/ContributionHeatmap";
-import type { VoiceFeedback } from "@/lib/interview.functions";
+import type { VoiceFeedback } from "@/lib/ai.functions";
 import type { ActivityRow, Profile } from "@/lib/userData";
 import { effectiveStreak } from "@/lib/userData";
 import { cn } from "@/lib/utils";
@@ -101,7 +101,7 @@ export function ProgressDashboard({
           icon={<Trophy className="size-4" />}
           label="Readiness"
           value={`${readiness}%`}
-          hint="interview ready"
+          hint="practice readiness"
           progress={readiness}
         />
       </div>

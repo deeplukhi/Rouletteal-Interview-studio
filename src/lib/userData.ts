@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { VoiceFeedback } from "@/lib/interview.functions";
+import type { VoiceFeedback } from "@/lib/ai.functions";
 
 export interface Profile {
   id: string;

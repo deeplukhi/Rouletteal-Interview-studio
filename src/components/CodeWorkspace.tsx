@@ -1,12 +1,12 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  Clock,
   Maximize2,
   Minimize2,
   Play,
   RotateCcw,
   StickyNote,
-  Timer as TimerIcon,
   Wand2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ const MonacoEditor = lazy(() =>
   import("@monaco-editor/react").then((m) => ({ default: m.default })),
 );
 
-export interface SubmitPayload {
+export interface SolvePayload {
   timeSeconds: number;
   language: string;
   result: string;
@@ -25,13 +25,9 @@ export interface SubmitPayload {
 interface Props {
   question: Question;
   solved: boolean;
-  onSubmit: (payload: SubmitPayload) => void;
+  onSolved: (payload: SolvePayload) => void;
   initialNotes?: string;
   onSaveNotes?: (content: string) => void;
-  /** Interview mode runs a timer; practice mode does not. */
-  timerEnabled?: boolean;
-  /** Changing this key re-hydrates the workspace (new session started/resumed). */
-  sessionKey?: string | undefined;
   initialCode?: string | undefined;
   initialLanguage?: string | undefined;
   initialSeconds?: number | undefined;
@@ -50,11 +46,9 @@ const draftKey = (id: string) => `rouletteal.draft.${id}`;
 export function CodeWorkspace({
   question,
   solved,
-  onSubmit,
+  onSolved,
   initialNotes = "",
   onSaveNotes,
-  timerEnabled = true,
-  sessionKey,
   initialCode,
   initialLanguage,
   initialSeconds = 0,
@@ -74,11 +68,10 @@ export function CodeWorkspace({
   const [notes, setNotes] = useState(initialNotes);
   const [showNotes, setShowNotes] = useState(false);
   const [seconds, setSeconds] = useState(initialSeconds);
-  const [running, setRunning] = useState(timerEnabled);
   const editorRef = useRef<{ getAction: (id: string) => { run: () => void } | null } | null>(null);
-  const hydrationKey = sessionKey ?? question.id;
+  const hydrationKey = question.id;
 
-  // Restore the session draft (or any local draft) whenever the session changes.
+  // Restore the saved draft (or any local draft) whenever the question changes.
   useEffect(() => {
     let restored: string | null = initialCode ?? null;
     if (!restored) {
@@ -93,7 +86,6 @@ export function CodeWorkspace({
     setOutput(null);
     setSavedAt(null);
     setSeconds(initialSeconds);
-    setRunning(timerEnabled);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrationKey]);
 
@@ -110,7 +102,7 @@ export function CodeWorkspace({
     return () => clearTimeout(id);
   }, [code, question.id]);
 
-  // Debounced persistence of the live session state.
+  // Debounced persistence of the live draft state.
   useEffect(() => {
     if (!onPersist) return;
     const id = setTimeout(() => onPersist({ code, language, seconds }), 1000);
@@ -128,11 +120,11 @@ export function CodeWorkspace({
     return () => clearTimeout(id);
   }, [notes, initialNotes, onSaveNotes]);
 
+  // Quietly track time spent on this question so it can be saved to history.
   useEffect(() => {
-    if (!running || !timerEnabled) return;
     const id = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
-  }, [running, timerEnabled]);
+  }, []);
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -182,16 +174,11 @@ export function CodeWorkspace({
     }
   };
 
-  const submit = () => {
-    setRunning(false);
-    onSubmit({ timeSeconds: seconds, language, result: "Submitted" });
+  const markSolved = () => {
+    onSolved({ timeSeconds: seconds, language, result: "Practice · Completed" });
     setOutput({
       tone: "ok",
-      lines: [
-        timerEnabled ? `Submitted in ${clock}.` : "Submitted.",
-        "Reference approach:",
-        question.expected,
-      ],
+      lines: ["Marked as solved.", "Reference approach:", question.expected],
     });
   };
 
@@ -201,7 +188,7 @@ export function CodeWorkspace({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[2rem] border border-border bg-card soft-shadow",
+        "overflow-hidden rounded-lg border border-border bg-card soft-shadow",
         fullscreen && "fixed inset-0 z-50 rounded-none border-0",
       )}
     >
@@ -212,7 +199,7 @@ export function CodeWorkspace({
               key={lang}
               onClick={() => setLanguage(lang)}
               className={cn(
-                "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
+                "rounded-md px-3.5 py-1.5 font-mono text-xs transition-colors",
                 language === lang
                   ? "bg-foreground text-background"
                   : "text-muted-foreground hover:bg-secondary hover:text-foreground",
@@ -224,24 +211,20 @@ export function CodeWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {timerEnabled && (
-            <button
-              onClick={() => setRunning((r) => !r)}
-              className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums"
-            >
-              <TimerIcon
-                className={cn("size-3.5", running ? "text-accent" : "text-muted-foreground")}
-              />
-              {clock}
-            </button>
-          )}
+          <span
+            className="inline-flex items-center gap-2 rounded-md border border-border px-3.5 py-1.5 font-mono text-xs tabular-nums text-muted-foreground"
+            title="Time spent on this question"
+          >
+            <Clock className="size-3.5 text-accent" />
+            {clock}
+          </span>
 
 
           <select
             value={fontSize}
             onChange={(e) => setFontSize(Number(e.target.value))}
             aria-label="Font size"
-            className="rounded-full border border-border bg-transparent px-3.5 py-1.5 font-mono text-xs text-muted-foreground outline-none"
+            className="rounded-md border border-border bg-transparent px-3.5 py-1.5 font-mono text-xs text-muted-foreground outline-none"
           >
             {FONT_SIZES.map((size) => (
               <option key={size} value={size}>
@@ -254,7 +237,7 @@ export function CodeWorkspace({
             value={theme}
             onChange={(e) => setTheme(e.target.value as (typeof THEMES)[number]["id"])}
             aria-label="Editor theme"
-            className="rounded-full border border-border bg-transparent px-3.5 py-1.5 text-xs text-muted-foreground outline-none"
+            className="rounded-md border border-border bg-transparent px-3.5 py-1.5 text-xs text-muted-foreground outline-none"
           >
             {THEMES.map((t) => (
               <option key={t.id} value={t.id}>
@@ -329,7 +312,7 @@ export function CodeWorkspace({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Edge cases, complexity, follow-up questions…"
-              className="mt-4 h-[380px] w-full resize-none rounded-3xl border border-border bg-secondary/40 p-5 font-mono text-xs leading-relaxed outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground/25"
+              className="mt-4 h-[380px] w-full resize-none rounded-lg border border-border bg-secondary/40 p-5 font-mono text-xs leading-relaxed outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground/25"
             />
           </div>
         )}
@@ -350,10 +333,10 @@ export function CodeWorkspace({
             <Play className="size-4" /> Run
           </button>
           <button
-            onClick={submit}
+            onClick={markSolved}
             className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-all hover:-translate-y-0.5 hover:bg-primary"
           >
-            <CheckCircle2 className="size-4" /> Submit
+            <CheckCircle2 className="size-4" /> Mark as solved
           </button>
         </div>
       </div>

@@ -151,7 +151,7 @@ export function ContributionHeatmap({
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <p className="min-h-[1.25rem] text-xs text-muted-foreground">
           {hover
-            ? `${(bySolved.get(hover)?.length ?? 0)} solved · ${(bySession.get(hover)?.length ?? 0)} submissions — ${pretty(hover)}`
+            ? `${(bySolved.get(hover)?.length ?? 0)} solved · ${(bySession.get(hover)?.length ?? 0)} practised — ${pretty(hover)}`
             : "Hover a day for detail, click to open that day's history."}
         </p>
         <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -209,7 +209,7 @@ export function ContributionHeatmap({
                   )}
                   {activeSessions.length > 0 && (
                     <div>
-                      <p className="eyebrow">Submissions</p>
+                      <p className="eyebrow">Practice activity</p>
                       <ul className="mt-3 space-y-2">
                         {activeSessions.map((s, i) => (
                           <li key={i} className="flex items-baseline justify-between gap-4">

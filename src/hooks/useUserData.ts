@@ -16,7 +16,7 @@ import {
   uploadAvatar,
   type Profile,
 } from "@/lib/userData";
-import type { VoiceFeedback } from "@/lib/interview.functions";
+import type { VoiceFeedback } from "@/lib/ai.functions";
 
 export function useUserData() {
   const { user } = useAuth();

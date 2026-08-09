@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { Question } from "@/data/questions";
-import { evaluateExplanation, type VoiceFeedback } from "@/lib/interview.functions";
+import { evaluateExplanation, type VoiceFeedback } from "@/lib/ai.functions";
 
 interface Props {
   question: Question;

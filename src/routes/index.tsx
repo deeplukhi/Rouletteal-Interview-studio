@@ -1,22 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowDown, Code2 } from "lucide-react";
+import { Dices } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
 import { Roulette } from "@/components/Roulette";
-import { ModeChooser } from "@/components/ModeChooser";
-import { ResumeCard } from "@/components/ResumeCard";
 import { QuestionDetail } from "@/components/QuestionDetail";
-import { CodeWorkspace, type SubmitPayload } from "@/components/CodeWorkspace";
+import { CodeWorkspace, type SolvePayload } from "@/components/CodeWorkspace";
 import { VoiceCoach } from "@/components/VoiceCoach";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { useUserData } from "@/hooks/useUserData";
-import {
-  clearSession,
-  patchSession,
-  startSession,
-  useActiveSession,
-} from "@/lib/activeSession";
 import {
   emptyFilters,
   filterQuestions,
@@ -25,9 +17,7 @@ import {
   type Question,
 } from "@/data/questions";
 
-import type { VoiceFeedback } from "@/lib/interview.functions";
-
-
+import type { VoiceFeedback } from "@/lib/ai.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,27 +52,13 @@ function Index() {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [preview, setPreview] = useState<Question | null>(null);
   const [spinToken, setSpinToken] = useState(0);
-  const [resumed, setResumed] = useState(false);
-  const [completed, setCompleted] = useState<Question | null>(null);
   const [localSolvedIds, setLocalSolvedIds] = useState<string[]>([]);
   const [feedbackByQuestion, setFeedbackByQuestion] = useState<Record<string, VoiceFeedback>>({});
-  const sessionRef = useRef<HTMLDivElement>(null);
-
-  const session = useActiveSession();
 
   const { signedIn, profile, solved, notes, saveSolve, saveNote, saveRecording, saveSession } =
     useUserData();
 
   const pool = useMemo(() => filterQuestions(filters), [filters]);
-
-  const sessionQuestion = useMemo(
-    () => (session ? (QUESTIONS.find((q) => q.id === session.questionId) ?? null) : null),
-    [session],
-  );
-
-  const activeQuestion = (resumed && sessionQuestion) || completed || null;
-  const question = activeQuestion ?? preview;
-  const interview = session?.mode === "interview";
 
   const solvedIds = useMemo(
     () => (signedIn ? solved.map((s) => s.question_id) : localSolvedIds),
@@ -90,60 +66,21 @@ function Index() {
   );
 
   const currentNote = useMemo(
-    () => (question ? (notes.find((n) => n.question_id === question.id)?.content ?? "") : ""),
-    [notes, question],
+    () => (preview ? (notes.find((n) => n.question_id === preview.id)?.content ?? "") : ""),
+    [notes, preview],
   );
-
-  // A brand new session (started this visit) is already "resumed".
-  useEffect(() => {
-    if (!session) setResumed(false);
-  }, [session]);
-
-  const scrollToSession = () =>
-    window.setTimeout(
-      () => sessionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      600,
-    );
 
   const handleSelect = (next: Question) => {
     setPreview(next);
-    setCompleted(null);
   };
 
-  const handleStart = (mode: "practice" | "interview") => {
-    if (!preview) return;
-    startSession({
-      mode,
-      questionId: preview.id,
-      questionTitle: preview.title,
-      code: preview.starter,
-    });
-    setResumed(true);
-    setCompleted(null);
-    scrollToSession();
-  };
-
-  const handleEndSession = () => {
-    clearSession();
-    setResumed(false);
+  const handleDrawAgain = () => {
     setPreview(null);
-    setCompleted(null);
+    setSpinToken((t) => t + 1);
   };
 
-  const handlePersist = useCallback(
-    (state: { code: string; language: string; seconds: number }) => {
-      patchSession(state);
-    },
-    [],
-  );
-
-  const handleSubmit = (q: Question, payload: SubmitPayload) => {
-    const mode = session?.mode ?? "practice";
+  const handleSolved = (q: Question, payload: SolvePayload) => {
     setLocalSolvedIds((s) => (s.includes(q.id) ? s : [...s, q.id]));
-    setCompleted(q);
-    clearSession();
-    setResumed(false);
-    setPreview(null);
     if (!signedIn) return;
     saveSolve({ questionId: q.id, title: q.title, difficulty: q.difficulty });
     const feedback = feedbackByQuestion[q.id];
@@ -152,35 +89,32 @@ function Index() {
       questionTitle: q.title,
       difficulty: q.difficulty,
       language: payload.language,
-      timeSeconds: mode === "interview" ? payload.timeSeconds : 0,
+      timeSeconds: payload.timeSeconds,
       aiScore: feedback ? feedback.overall : null,
       hasRecording: Boolean(feedback),
-      result: mode === "interview" ? "Interview · Completed" : "Practice · Completed",
+      result: "Practice · Completed",
     });
   };
 
   const handleFeedback = (q: Question, feedback: VoiceFeedback) => {
     setFeedbackByQuestion((prev) => ({ ...prev, [q.id]: feedback }));
-    patchSession({ hasRecording: true, transcript: feedback.transcript });
     if (signedIn) saveRecording({ questionId: q.id, title: q.title, feedback });
   };
 
   const handleNotes = useCallback(
     (content: string) => {
-      patchSession({ notes: content });
-      if (!signedIn || !question) return;
-      saveNote({ questionId: question.id, title: question.title, content });
+      if (!signedIn || !preview) return;
+      saveNote({ questionId: preview.id, title: preview.title, content });
     },
-    [signedIn, question, saveNote],
+    [signedIn, preview, saveNote],
   );
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <SiteHeader profile={profile} />
 
-
       {/* HERO */}
-      <section className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pb-28 pt-24 sm:pt-32">
+      <section className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pb-28 pt-28 sm:pt-36">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -207,51 +141,73 @@ function Index() {
             </Link>
           )}
         </motion.div>
+      </section>
 
-        {session && !resumed ? (
-          <ResumeCard
-            session={session}
-            coding={Boolean(sessionQuestion && session.code !== sessionQuestion.starter)}
-            submitted={false}
-            onResume={() => {
-              setResumed(true);
-              scrollToSession();
-            }}
-            onEnd={handleEndSession}
-          />
-        ) : activeQuestion ? (
-          <div className="w-full max-w-3xl rounded-[2rem] border border-border bg-card px-6 py-8 text-center soft-shadow sm:px-12">
-            <p className="eyebrow">
-              {session
-                ? interview
-                  ? "Interview in progress"
-                  : "Practice session"
-                : "Session complete"}
+      {preview ? (
+        <main className="mx-auto flex max-w-6xl flex-col items-center space-y-24 px-6 pb-32">
+          <Section
+            index="01"
+            title="The question"
+            subtitle="Read the brief, note the constraints. Draw again if it is not your moment."
+          >
+            <div className="flex flex-col items-center gap-6">
+              <QuestionDetail question={preview} />
+              <button
+                onClick={handleDrawAgain}
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
+              >
+                <Dices className="size-4" /> Draw again
+              </button>
+            </div>
+          </Section>
+
+          <Section
+            index="02"
+            title="Explain it out loud"
+            subtitle="Record first if you like — the AI scores your reasoning before you code."
+          >
+            <VoiceCoach
+              question={preview}
+              feedback={feedbackByQuestion[preview.id] ?? null}
+              onFeedback={(feedback) => handleFeedback(preview, feedback)}
+            />
+          </Section>
+
+          <Section
+            index="03"
+            title="Write the solution"
+            subtitle="A quiet editor and a scratchpad."
+          >
+            <CodeWorkspace
+              question={preview}
+              solved={solvedIds.includes(preview.id)}
+              onSolved={(payload) => handleSolved(preview, payload)}
+              initialNotes={currentNote}
+              onSaveNotes={handleNotes}
+            />
+          </Section>
+
+          <motion.div
+            {...fadeUp}
+            className="flex w-full flex-col items-center gap-4 rounded-[2rem] border border-border bg-card px-8 py-16 text-center soft-shadow"
+          >
+            <p className="eyebrow">Chapter 04 · Analytics</p>
+            <h2 className="font-display text-3xl">Your streaks and readiness live on Progress</h2>
+            <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
+              Daily goal, heatmap, topic coverage and communication scoring — all in one calm
+              dashboard.
             </p>
-            <h2 className="mt-3 text-balance font-display text-3xl leading-tight">
-              {activeQuestion.title}
-            </h2>
-            {session ? (
-              <button
-                onClick={handleEndSession}
-                className="mt-6 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
-              >
-                {interview ? "Abandon interview" : "Discard practice"}
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setCompleted(null);
-                  setPreview(null);
-                }}
-                className="mt-6 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
-              >
-                Draw a new question
-              </button>
-            )}
-          </div>
-        ) : (
-          <>
+            <Link
+              to="/progress"
+              className="mt-2 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
+            >
+              Open progress
+            </Link>
+          </motion.div>
+        </main>
+      ) : (
+        <>
+          <main className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pb-32">
             <FilterBar filters={filters} onChange={setFilters} matchCount={pool.length} />
 
             <Roulette
@@ -260,101 +216,11 @@ function Index() {
               onSelect={handleSelect}
               spinToken={spinToken}
             />
-
-            {preview && (
-              <ModeChooser
-                question={preview}
-                onStart={handleStart}
-                onDrawAgain={() => setSpinToken((t) => t + 1)}
-              />
-            )}
-          </>
-        )}
-
-        {activeQuestion && (
-          <button
-            onClick={() => sessionRef.current?.scrollIntoView({ behavior: "smooth" })}
-            className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowDown className="size-4 animate-bounce" /> Begin the session
-          </button>
-        )}
-      </section>
-
-
-      {/* SESSION */}
-      <div ref={sessionRef} className="mx-auto max-w-6xl space-y-24 px-6 pb-32">
-        {activeQuestion ? (
-          <>
-            <Section index="01" title="The question" subtitle="Read the brief, note the constraints.">
-              <QuestionDetail question={activeQuestion} />
-            </Section>
-
-            <Section
-              index="02"
-              title="Explain it out loud"
-              subtitle="Record first — the AI scores your reasoning before you code."
-            >
-              <VoiceCoach
-                question={activeQuestion}
-                feedback={feedbackByQuestion[activeQuestion.id] ?? null}
-                onFeedback={(feedback) => handleFeedback(activeQuestion, feedback)}
-              />
-            </Section>
-
-            <Section index="03" title="Write the solution" subtitle="A quiet editor, a timer and a scratchpad.">
-              <CodeWorkspace
-                question={activeQuestion}
-                solved={solvedIds.includes(activeQuestion.id)}
-                onSubmit={(payload) => handleSubmit(activeQuestion, payload)}
-                initialNotes={currentNote}
-                onSaveNotes={handleNotes}
-                timerEnabled={interview}
-                sessionKey={session?.id ?? activeQuestion.id}
-                initialCode={session?.code}
-                initialLanguage={session?.language}
-                initialSeconds={session?.seconds ?? 0}
-                onPersist={handlePersist}
-              />
-            </Section>
-          </>
-
-
-        ) : (
-          <motion.div
-            {...fadeUp}
-            className="flex flex-col items-center gap-4 rounded-[2rem] border border-border bg-card px-8 py-24 text-center soft-shadow"
-          >
-            <Code2 className="size-6 text-accent" />
-            <h2 className="font-display text-3xl">Your studio opens after the first draw</h2>
-            <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
-              Set your filters above and draw a question — the brief, the voice coach and the editor
-              appear right here.
-            </p>
-          </motion.div>
-        )}
-
-        <motion.div
-          {...fadeUp}
-          className="flex flex-col items-center gap-4 rounded-[2rem] border border-border bg-card px-8 py-16 text-center soft-shadow"
-        >
-          <p className="eyebrow">Chapter 04 · Analytics</p>
-          <h2 className="font-display text-3xl">Your streaks and readiness live on Progress</h2>
-          <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Daily goal, heatmap, topic coverage and communication scoring — all in one calm
-            dashboard.
-          </p>
-          <Link
-            to="/progress"
-            className="mt-2 rounded-full border border-border px-6 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-foreground/30"
-          >
-            Open progress
-          </Link>
-        </motion.div>
-      </div>
+          </main>
+        </>
+      )}
 
       <SiteFooter />
-
     </div>
   );
 }
@@ -371,7 +237,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <motion.section {...fadeUp} className="space-y-10">
+    <motion.section {...fadeUp} className="w-full space-y-10">
       <div className="flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <p className="eyebrow">Chapter {index}</p>
