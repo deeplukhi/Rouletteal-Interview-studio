@@ -1,18 +1,22 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// --- Patch 1: fix SSR CSRF circular import ---
+// --- Patch 1: fix SSR circular imports ---
 const ssrDir = join(process.cwd(), ".output", "server", "_ssr");
-const pattern = /var defaultCsrfMiddleware = createCsrfMiddleware\([^;]*?\);/g;
-const replacement =
+const csrfPattern = /var defaultCsrfMiddleware = createCsrfMiddleware\([^;]*?\);/g;
+const csrfReplacement =
   "var defaultCsrfMiddleware = void 0; // patched by fix-ssr-csrf.mjs: init would dereference createCsrfMiddleware before its chunk finishes (circular import)";
+
+const exportAllPattern = /\/\* @__PURE__ \*\/ __exportAll\(\{/g;
+const exportAllReplacement = "/* @__PURE__ */ (typeof __exportAll === 'function' ? __exportAll : (all, no_symbols) => { let target = {}; for (var name in all) Object.defineProperty(target, name, { get: all[name], enumerable: true }); if (!no_symbols) Object.defineProperty(target, Symbol.toStringTag, { value: 'Module' }); return target; })({";
 
 let patched = 0;
 for (const file of await readdir(ssrDir)) {
   if (!file.endsWith(".mjs")) continue;
   const path = join(ssrDir, file);
   let src = await readFile(path, "utf8");
-  const next = src.replace(pattern, replacement);
+  let next = src.replace(csrfPattern, csrfReplacement);
+  next = next.replace(exportAllPattern, exportAllReplacement);
   if (next !== src) {
     await writeFile(path, next);
     patched++;
@@ -50,11 +54,6 @@ if (!wrangler.observability) {
   console.log("[fix-ssr-csrf] observability enabled");
 }
 
-if (wrangler.no_bundle) {
-  delete wrangler.no_bundle;
-  changed = true;
-  console.log("[fix-ssr-csrf] removed no_bundle → Wrangler will re-bundle (fixes __exportAll)");
-}
 
 if (changed) {
   await writeFile(wranglerPath, JSON.stringify(wrangler, null, 2) + "\n");
