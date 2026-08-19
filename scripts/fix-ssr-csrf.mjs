@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
+// --- Patch 1: fix SSR CSRF circular import ---
 const ssrDir = join(process.cwd(), ".output", "server", "_ssr");
 const pattern = /var defaultCsrfMiddleware = createCsrfMiddleware\([^;]*?\);/g;
 const replacement =
@@ -24,4 +25,31 @@ if (patched === 0) {
     "[fix-ssr-csrf] nothing to patch: the expected pattern was not found in the SSR bundle",
   );
   process.exit(1);
+}
+
+// --- Patch 2: override Cloudflare worker name + observability ---
+const wranglerPath = join(process.cwd(), ".output", "server", "wrangler.json");
+const wrangler = JSON.parse(await readFile(wranglerPath, "utf8"));
+let changed = false;
+
+const DESIRED_NAME = "rouletteal";
+if (wrangler.name !== DESIRED_NAME) {
+  wrangler.name = DESIRED_NAME;
+  changed = true;
+  console.log(`[fix-ssr-csrf] worker name → "${DESIRED_NAME}"`);
+}
+
+if (!wrangler.observability) {
+  wrangler.observability = {
+    enabled: true,
+    head_sampling_rate: 1,
+    logs: { enabled: true, head_sampling_rate: 1, persist: true, invocation_logs: true },
+    traces: { enabled: true, persist: true, head_sampling_rate: 1 },
+  };
+  changed = true;
+  console.log("[fix-ssr-csrf] observability enabled");
+}
+
+if (changed) {
+  await writeFile(wranglerPath, JSON.stringify(wrangler, null, 2) + "\n");
 }
