@@ -1,0 +1,212 @@
+{
+  "id": "interview",
+  "name": "Interview",
+  "sourceUrl": null,
+  "description": "System design and interview-stage prompts covering rate limiting, chat, feeds, storage, and distributed systems.",
+  "items": [
+    {
+      "order": 1,
+      "title": "Design a rate limiter.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-rate-limiter",
+        "prompt": "Design a rate limiter for a public API. Cover the algorithms (token bucket, sliding window), where it lives (client, gateway, per-service), the storage needed for distributed enforcement, and how you'd pick the limits. Discuss behavior on overflow (reject vs. queue) and how you'd observe and tune it in production.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 2,
+      "title": "Design a chat application.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-chat-application",
+        "prompt": "Design a 1:1 and group chat app. Cover message storage and ordering, real-time delivery (WebSockets, polling, pub/sub), presence, unread counts, and offline handling. Include the data model, the read-path vs write-path split, and how you'd scale fan-out for group messages.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 3,
+      "title": "Design a social media news feed.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-news-feed",
+        "prompt": "Design a news feed for a social network. Discuss the two classic approaches (pull on read vs. push on write / fan-out), how you'd rank and reorder content, caching strategy for hot users, and how you'd handle the billion-follower case. Cover the data model and the API surface.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 4,
+      "title": "Design a parking lot system.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-parking-lot",
+        "prompt": "Design a parking lot system with multiple floors, sizes, and hourly rates. Cover the object model, how you'd assign a spot on entry, the pricing calc on exit, and how you'd track availability per floor in real time. This is a class-design + concurrency question — call out the locks and invariants.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 5,
+      "title": "Design a key-value store.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-key-value-store",
+        "prompt": "Design a distributed key-value store. Cover sharding, replication and consistency (read/write quorums), durability, and failure handling. Contrast consistency vs availability tradeoffs you'd make and how you'd implement get/put against a specific consistency level.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 6,
+      "title": "Design a search autocomplete / typeahead system.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-search-autocomplete",
+        "prompt": "Design a typeahead autocomplete for a search box. Cover how suggestions are generated and stored (trie, prefix data structures), ranking by popularity, caching and latency budget, and how you'd handle top-10 suggestions under heavy query load. Discuss offline aggregation for the suggestion index.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 7,
+      "title": "Design a notification service.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-notification-service",
+        "prompt": "Design a service that sends push, email, and SMS notifications at scale. Cover the ingestion path (queues), templating and personalization, provider routing and retries, and deduplication. Include how you'd cap per-user volume and how you'd monitor delivery rates.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 8,
+      "title": "Explain how you would design consistent hashing.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "explain-consistent-hashing",
+        "prompt": "Explain consistent hashing from first principles: the ring, virtual nodes, and why it minimizes remapping when nodes change. Then design the concrete version you'd ship — hash function choice, replica/vnode count, and how a client locates a key. Contrast with naive modulo sharding.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 9,
+      "title": "Design a caching layer for a read-heavy API.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-caching-layer",
+        "prompt": "Design a cache in front of a read-heavy API. Cover cache placement (CDN, edge, in-memory), eviction and TTL policies, cache-aside vs write-through, invalidation on writes, and failure modes (stampede, stale reads). Include how you'd size it and what you'd monitor.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 10,
+      "title": "Design a distributed task scheduler.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-task-scheduler",
+        "prompt": "Design a system that runs delayed and recurring tasks across many workers. Cover how tasks are stored and claimed (queue + lease), how scheduling and retries work, at-least-once vs exactly-once semantics, and leader election for the scheduler. Discuss backpressure and dead-lettering.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 11,
+      "title": "Design a log aggregation system.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-log-aggregation-system",
+        "prompt": "Design a system that collects, stores, and searches logs from thousands of services. Cover ingestion (agents, buffering, batching), storage and indexing for time-based search, and the query path. Discuss retention tiers and how you'd make search fast without indexing everything.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    },
+    {
+      "order": 12,
+      "title": "Design the backend for a survey/feedback form.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Design"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "design-a-feedback-form-backend",
+        "prompt": "Design the backend for a survey tool that stores responses and shows live aggregate results. Cover the data model for flexible forms, write throughput for bursts of submissions, and the read path for dashboards. Discuss how you'd prevent duplicate submissions and how you'd aggregate without a hot row.",
+        "type": "Interview",
+        "section": "interview"
+      }
+    }
+  ]
+}

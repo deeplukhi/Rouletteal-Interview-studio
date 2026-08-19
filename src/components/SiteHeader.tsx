@@ -6,6 +6,7 @@ import type { Profile } from "@/lib/userData";
 
 const NAV = [
   { to: "/", label: "Home" },
+  { to: "/sheets", label: "Sheets" },
   { to: "/library", label: "Library" },
   { to: "/notes", label: "Notes" },
   { to: "/progress", label: "Progress" },
@@ -76,6 +77,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Explore",
     links: [
+      { to: "/sheets", label: "Sheets", hash: undefined, search: undefined },
       { to: "/library", label: "Library", hash: undefined, search: undefined },
       { to: "/notes", label: "Notes", hash: undefined, search: undefined },
       { to: "/progress", label: "Progress", hash: undefined, search: undefined },
@@ -86,6 +88,7 @@ const FOOTER_COLUMNS = [
     title: "Practice",
     links: [
       { to: "/", label: "Draw a question", hash: undefined, search: undefined },
+      { to: "/sheets", label: "Question sheets", hash: undefined, search: undefined },
       { to: "/library", label: "Browse the pool", hash: undefined, search: undefined },
       { to: "/progress", label: "Streaks & readiness", hash: undefined, search: undefined },
       { to: "/history", label: "Past practice", hash: undefined, search: undefined },

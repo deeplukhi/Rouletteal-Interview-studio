@@ -1,0 +1,353 @@
+{
+  "id": "behavioral",
+  "name": "Behavioral",
+  "sourceUrl": null,
+  "description": "Behavioral interview questions built on the STAR format: conflict, failure, initiative, feedback and working style.",
+  "items": [
+    {
+      "order": 1,
+      "title": "Tell me about a time you had to learn something quickly.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership",
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-learned-something-quickly",
+        "prompt": "Use STAR: the deadline and what forced the speed, what you did to learn efficiently (structured search, pairing, building a small spike), and the result. Emphasize the technique you used to compress the learning curve, not just the fact that you learned fast.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 2,
+      "title": "Tell me about a time you received difficult feedback.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-received-difficult-feedback",
+        "prompt": "Show emotional maturity: what the feedback was and why it stung, your first reaction, and what you did next. The pivot is the point — how you separated your ego from the signal, and the concrete behavior you changed. End with what improved.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 3,
+      "title": "Describe a project you are most proud of.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "project-you-are-proud-of",
+        "prompt": "Pick a project with real stakes and a measurable outcome. Walk through the problem, your specific contribution (not the team's), the hardest decision or tradeoff you made, and the result in numbers. Explain why it's the one you're proudest of — usually a hint about your values.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 4,
+      "title": "Tell me about a disagreement you had with a colleague.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "disagreement-with-a-colleague",
+        "prompt": "Describe a genuine technical or product disagreement, not a personality clash. Lay out both positions fairly, what you did to find common ground (data, a prototype, involving a third party), and how it resolved. Highlight that you separated the idea from the person.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 5,
+      "title": "Tell me about a time you missed a deadline.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-missed-a-deadline",
+        "prompt": "Pick a real miss with real consequences. Take responsibility for your part, explain the root cause honestly (poor estimation, scope creep, bad communication), and show what you communicated to stakeholders when you saw it slipping. End with the process change that prevents the same miss.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 6,
+      "title": "Tell me about a mistake you made and how you handled it.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "mistake-you-made-and-handled",
+        "prompt": "Own a real mistake that had actual impact. Describe what happened, how you discovered it, who you told and how, and what you did to fix it. Then name the durable guardrail you added so it can't recur. The measure of this answer is honesty plus remediation, not a clever \"mistake.\"",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 7,
+      "title": "Tell me about a time you took initiative without being asked.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-took-initiative",
+        "prompt": "Describe something you started because you saw a problem, not because you were assigned it: what the problem was, why you decided to act, and what you built or changed. Show judgment — initiative that aligns with the team's goals, plus how you brought others along.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 8,
+      "title": "Tell me about a time you worked under pressure.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-worked-under-pressure",
+        "prompt": "Pick a high-stakes, time-constrained situation (incident, launch, outage). Walk through how you triaged: what you protected first, how you communicated status, and how you kept the work visible. Focus on your composure and decision-making under the deadline, and what you learned.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 9,
+      "title": "Tell me about a time you disagreed with a decision.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Communication",
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-disagreed-with-a-decision",
+        "prompt": "Choose a decision you genuinely opposed and explain your reasoning at the time. Then show how you pushed back productively — evidence, escalation path, timing — and how you committed once the decision was made even if it wasn't yours. That last part is what interviewers are really testing.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 10,
+      "title": "Tell me about a time you mentored a teammate.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership",
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-mentored-someone",
+        "prompt": "Describe the person's starting point, what they were struggling with, and how you tailored your help (pairing, structured feedback, handing them ownership). Show that mentoring is about raising the other person's independence, not just answering questions. End with their outcome.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 11,
+      "title": "Tell me about a time you had competing priorities.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "competing-priorities",
+        "prompt": "Show how you decided what mattered most: the framework you used to rank the work, what you said no to or deferred, and how you communicated the tradeoff to stakeholders. The point is judgment under scarcity, so make the tradeoff explicit and defend it.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 12,
+      "title": "Tell me about a time you set an ambitious goal.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "ambitious-goal-you-set",
+        "prompt": "Pick a goal that genuinely stretched you, explain why you set it, and how you broke it into milestones. Show how you tracked progress, adjusted when reality diverged, and the final result. Reveal the ambition and the discipline in equal measure.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 13,
+      "title": "Tell me about a time you used data to make a decision.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "data-driven-decision",
+        "prompt": "Describe a decision where you went from intuition to evidence: the question, the data you gathered, and how you analyzed it. Include a moment where the data contradicted your initial belief and what you did about it. Land on the decision and its measured outcome.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 14,
+      "title": "Tell me about a time the requirements changed mid-project.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication",
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "requirements-changed-mid-project",
+        "prompt": "Show how you reacted to a change without losing the thread: what changed, how you re-scoped and re-sequenced the work, and how you reset expectations with stakeholders. Emphasize flexibility plus communication — changing direction is easy, changing direction without losing trust is the skill.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 15,
+      "title": "Tell me about a time you asked for help.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "time-you-asked-for-help",
+        "prompt": "Pick a moment where you were genuinely stuck and unblocked yourself by asking. Show the judgment of when to ask, how you made the ask easy to answer (what you'd already tried, a sharp question), and what the help unlocked. This is a test of self-awareness, not weakness.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 16,
+      "title": "Tell me about a time you explained something complex.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "explained-something-complex",
+        "prompt": "Describe a complex technical topic you had to make understandable — to a non-engineer, a new hire, or a stakeholder. Walk through how you chose the framing, the analogy or structure you used, and how you knew it landed (questions, follow-up, outcome).",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 17,
+      "title": "Tell me about a time you went beyond your job description.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Ownership"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "went-beyond-your-role",
+        "prompt": "Describe a contribution that wasn't yours to make but clearly needed doing: what you saw, why you stepped in, and what it cost or took. Show that you did it because the team needed it, not for credit, and describe the impact once it was done.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 18,
+      "title": "Tell me about a time your team failed.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Ownership",
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "team-failed",
+        "prompt": "Be honest about a collective failure. Own your slice of it first (don't hide behind \"we\"), explain the systemic cause, and describe what the team changed as a result — process, communication, or tooling. End with the outcome since the change.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 19,
+      "title": "Tell me about a time you dealt with a difficult stakeholder.",
+      "slug": null,
+      "difficulty": "Hard",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "difficult-stakeholder",
+        "prompt": "Describe a stakeholder who was hard to work with — demanding, unresponsive, or misaligned — without villainizing them. Explain what was driving their behavior, the relationship-building you did (listening, setting expectations, over-communicating), and the working outcome you reached.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    },
+    {
+      "order": 20,
+      "title": "Tell me about a time you turned feedback into action.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "feedback-into-action",
+        "prompt": "Choose feedback you actually acted on: what it was, the plan you made, and how you tracked the change over time. The strongest version includes the feedback source and a before/after in your behavior, plus how you'd know it was working.",
+        "type": "Behavioral",
+        "section": "behavioral"
+      }
+    }
+  ]
+}

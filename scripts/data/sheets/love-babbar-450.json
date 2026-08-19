@@ -1,0 +1,6728 @@
+{
+  "id": "love-babbar-450",
+  "name": "Love Babbar 450",
+  "sourceUrl": "https://www.geeksforgeeks.org/dsa/dsa-sheet-by-love-babbar/",
+  "description": "Love Babbar's 450-question DSA Cracker sheet, a comprehensive topic-by-topic interview preparation list.",
+  "items": [
+    {
+      "order": 1,
+      "title": "Reverse the array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/write-a-program-to-reverse-an-array-or-string/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 2,
+      "title": "Find the maximum and minimum element in an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-and-minimum-in-an-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 3,
+      "title": "Find the \"Kth\" max and min element of an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/kth-smallest-element/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 4,
+      "title": "Given an array which consists of only 0, 1 and 2. Sort the array without using any sorting algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sort-an-array-of-0s-1s-and-2s/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 5,
+      "title": "Move all the negative elements to one side of the array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/move-negative-numbers-beginning-positive-end-constant-extra-space/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 6,
+      "title": "Find the Union and Intersection of the two sorted arrays.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/union-of-two-arrays/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 7,
+      "title": "Write a program to cyclically rotate an array by one.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/cyclically-rotate-an-array-by-one/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 8,
+      "title": "find Largest sum contiguous Subarray [V. IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 9,
+      "title": "Minimise the maximum difference between heights [V.IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimize-the-heights3351/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 10,
+      "title": "Minimum no. of Jumps to reach end of an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-number-of-jumps/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 11,
+      "title": "find duplicate in an array of N+1 Integers",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/find-the-duplicate-number/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 12,
+      "title": "Merge 2 sorted arrays without using Extra space.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/merge-two-sorted-arrays5135/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 13,
+      "title": "Kadane's Algo [V.V.V.V.V IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 14,
+      "title": "Merge Intervals",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/merge-intervals/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 15,
+      "title": "Next Permutation",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/next-permutation/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 16,
+      "title": "Count Inversion",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/inversion-of-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 17,
+      "title": "Best time to buy and Sell stock",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 18,
+      "title": "find all pairs on integer array whose sum is equal to given number",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-pairs-with-given-sum5022/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 19,
+      "title": "find common elements In 3 sorted arrays",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/common-elements1132/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 20,
+      "title": "Rearrange the array in alternating positive and negative items with O(1) extra space",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/rearrange-array-alternating-positive-negative-items-o1-extra-space/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 21,
+      "title": "Find if there is any subarray with sum equal to 0",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/subarray-with-0-sum/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 22,
+      "title": "Find factorial of a large number",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/factorials-of-large-numbers/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 23,
+      "title": "find maximum product subarray",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximum-product-subarray3604/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 24,
+      "title": "Find longest coinsecutive subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-consecutive-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 25,
+      "title": "Given an array of size n and a number k, fin all elements that appear more than \" n/k \" times.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/given-an-array-of-of-size-n-finds-all-the-elements-that-appear-more-than-nk-times/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 26,
+      "title": "Maximum profit by buying and selling a share atmost twice",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-profit-by-buying-and-selling-a-share-at-most-twice/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 27,
+      "title": "Find whether an array is a subset of another array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/array-subset-of-another-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 28,
+      "title": "Find the triplet that sum to a given value",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/triplet-sum-in-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 29,
+      "title": "Trapping Rain water problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/trapping-rain-water/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 30,
+      "title": "Chocolate Distribution problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/chocolate-distribution-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 31,
+      "title": "Smallest Subarray with sum greater than a given value",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/smallest-subarray-with-sum-greater-than-x/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 32,
+      "title": "Three way partitioning of an array around a given value",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/three-way-partitioning/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 33,
+      "title": "Minimum swaps required bring elements less equal K together",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-swaps-required-to-bring-all-elements-less-than-or-equal-to-k-together/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 34,
+      "title": "Minimum no. of operations required to make an array palindrome",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/palindromic-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 35,
+      "title": "Median of 2 sorted arrays of equal size",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-the-median0527/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 36,
+      "title": "Median of 2 sorted arrays of different size",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Array"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/median-of-two-sorted-arrays-of-different-sizes/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Array",
+        "done": true
+      }
+    },
+    {
+      "order": 37,
+      "title": "Spiral traversal on a Matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/spirally-traversing-a-matrix/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 38,
+      "title": "Search an element in a matriix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/search-a-2d-matrix/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 39,
+      "title": "Find median in a row wise sorted matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 40,
+      "title": "Find row with maximum no. of 1's",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/row-with-max-1s0023/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 41,
+      "title": "Print elements in sorted order using row-column wise sorted matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sorted-matrix/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 42,
+      "title": "Maximum size rectangle",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/max-rectangle/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 43,
+      "title": "Find a specific pair in matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-a-specific-pair-in-matrix/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 44,
+      "title": "Rotate matrix by 90 degrees",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/rotate-a-matrix-by-90-degree-in-clockwise-direction-without-using-any-extra-space/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 45,
+      "title": "Kth smallest element in a row-cpumn wise sorted matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/kth-element-in-matrix/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 46,
+      "title": "Common elements in all rows of a given matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Matrix"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/common-elements-in-all-rows-of-a-given-matrix/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Matrix",
+        "done": true
+      }
+    },
+    {
+      "order": 47,
+      "title": "Reverse a String",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/reverse-string/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 48,
+      "title": "Check whether a String is Palindrome or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/palindrome-string0817/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 49,
+      "title": "Find Duplicate characters in a string",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/print-all-the-duplicates-in-the-input-string/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 50,
+      "title": "Why strings are immutable in Java?",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 51,
+      "title": "Write a Code to check whether one string is a rotation of another",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/a-program-to-check-if-strings-are-rotations-of-each-other/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 52,
+      "title": "Write a Program to check whether a string is a valid shuffle of two strings or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.programiz.com/java-programming/examples/check-valid-shuffle-of-strings",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 53,
+      "title": "Count and Say problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/count-and-say/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 54,
+      "title": "Write a program to find the longest Palindrome in a string.[ Longest palindromic Substring]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-palindrome-in-a-string/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 55,
+      "title": "Find Longest Recurring Subsequence in String",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-repeating-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 56,
+      "title": "Print all Subsequences of a string.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/print-subsequences-string/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 57,
+      "title": "Print all the permutations of the given string",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/permutations-of-a-given-string/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 58,
+      "title": "Split the Binary string into two substring with equal 0’s and 1’s",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/split-the-binary-string-into-substrings-with-equal-number-of-0s-and-1s/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 59,
+      "title": "Word Wrap Problem [VERY IMP].",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/word-wrap/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 60,
+      "title": "EDIT Distance [Very Imp]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/edit-distance3702/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 61,
+      "title": "Find next greater number with same set of digits. [Very Very IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/next-permutation/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 62,
+      "title": "Balanced Parenthesis problem.[Imp]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/parenthesis-checker/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 63,
+      "title": "Word break Problem[ Very Imp]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/word-break/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 64,
+      "title": "Rabin Karp Algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/rabin-karp-algorithm-for-pattern-searching/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 65,
+      "title": "KMP Algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-prefix-suffix2527/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 66,
+      "title": "Convert a Sentence into its equivalent mobile numeric keypad sequence.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/convert-a-sentence-into-its-equivalent-mobile-numeric-keypad-sequence0547/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 67,
+      "title": "Minimum number of bracket reversals needed to make an expression balanced.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-the-reversals/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 68,
+      "title": "Count All Palindromic Subsequence in a given String.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 69,
+      "title": "Count of number of given string in 2D character array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-occurences-of-a-given-word-in-a-2-d-array/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 70,
+      "title": "Search a Word in a 2D Grid of characters.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-the-string-in-grid/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 71,
+      "title": "Boyer Moore Algorithm for Pattern Searching.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/boyer-moore-algorithm-for-pattern-searching/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 72,
+      "title": "Converting Roman Numerals to Decimal",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/roman-number-to-integer/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 73,
+      "title": "Longest Common Prefix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/longest-common-prefix/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 74,
+      "title": "Number of flips to make binary string alternate",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/min-number-of-flips/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 75,
+      "title": "Find the first repeated word in string.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/second-most-repeated-string-in-a-sequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 76,
+      "title": "Minimum number of swaps for bracket balancing.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-swaps-for-bracket-balancing/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 77,
+      "title": "Find the longest common subsequence between two strings.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 78,
+      "title": "Program to generate all possible valid IP addresses from given  string.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/generate-ip-addresses/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 79,
+      "title": "Write a program to find the smallest window that contains all characters of string itself.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/smallest-distant-window/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 80,
+      "title": "Rearrange characters in a string such that no two adjacent are same",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/rearrange-characters/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 81,
+      "title": "Minimum characters to be added at front to make string palindrome",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-characters-added-front-make-string-palindrome/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 82,
+      "title": "Given a sequence of words, print all anagrams together",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/k-anagrams-1/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 83,
+      "title": "Find the smallest window in a string containing all characters of another string",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/smallest-window-in-a-string-containing-all-the-characters-of-another-string/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 84,
+      "title": "Recursively remove all adjacent duplicates",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/consecutive-elements/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 85,
+      "title": "String matching where one string contains wildcard characters",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/wildcard-string-matching/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 86,
+      "title": "Function to find Number of customers who could not get a computer",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/function-to-find-number-of-customers-who-could-not-get-a-computer/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 87,
+      "title": "Transform One String to Another using Minimum Number of Given Operation",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/transform-one-string-to-another-using-minimum-number-of-given-operation/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 88,
+      "title": "Check if two given strings are isomorphic to each other",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/isomorphic-strings/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 89,
+      "title": "Recursively print all sentences that can be formed from list of word lists",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "String"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/recursively-print-all-sentences-that-can-be-formed-from-list-of-word-lists/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "String",
+        "done": true
+      }
+    },
+    {
+      "order": 90,
+      "title": "Find first and last positions of an element in a sorted array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/first-and-last-occurrences-of-x/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 91,
+      "title": "Find a Fixed Point (Value equal to index) in a given array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/value-equal-to-index-value1330/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 92,
+      "title": "Search in a rotated sorted array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 93,
+      "title": "square root of an integer",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/square-root/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 94,
+      "title": "Maximum and minimum of an array using minimum number of comparisons",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/middle-of-three2926/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 95,
+      "title": "Optimum location of point to minimize total distance",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/optimum-location-point-minimize-total-distance/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 96,
+      "title": "Find the repeating and the missing",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 97,
+      "title": "find majority element",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/majority-element/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 98,
+      "title": "Searching in an array where adjacent differ by at most k",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/searching-in-an-array-where-adjacent-differ-by-at-most-k0456/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 99,
+      "title": "find a pair with a given difference",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-pair-given-difference/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 100,
+      "title": "find four elements that sum to a given value",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-all-four-sum-numbers/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 101,
+      "title": "maximum sum such that no 2 elements are adjacent",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/stickler-theif/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 102,
+      "title": "Count triplet with sum smaller than a given value",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-triplets-with-sum-smaller-than-x5549/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 103,
+      "title": "merge 2 sorted arrays",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/merge-two-sorted-arrays5135/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 104,
+      "title": "print all subarrays with 0 sum",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/zero-sum-subarrays/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 105,
+      "title": "Product array Puzzle",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/product-array-puzzle/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 106,
+      "title": "Sort array according to count of set bits",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sort-by-set-bit-count/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 107,
+      "title": "minimum no. of swaps required to sort the array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-swaps/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 108,
+      "title": "Bishu and Soldiers",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/bishu-and-soldiers/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 109,
+      "title": "Rasta and Kheshtak",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/rasta-and-kheshtak/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 110,
+      "title": "Kth smallest number again",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/kth-smallest-number-again-2/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 111,
+      "title": "Find pivot element in a sorted array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "http://theoryofprogramming.com/2017/12/16/find-pivot-element-sorted-rotated-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 112,
+      "title": "K-th Element of Two Sorted Arrays",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 113,
+      "title": "Aggressive cows",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/AGGRCOW/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 114,
+      "title": "Book Allocation Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/allocate-minimum-number-of-pages/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 115,
+      "title": "EKOSPOJ:",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/EKO/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 116,
+      "title": "Job Scheduling Algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/weighted-job-scheduling-log-n-time/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 117,
+      "title": "Missing Number in AP",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/arithmetic-number/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 118,
+      "title": "Smallest number with atleastn trailing zeroes infactorial",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/smallest-factorial-number5929/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 119,
+      "title": "Painters Partition Problem:",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/allocate-minimum-number-of-pages/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 120,
+      "title": "ROTI-Prata SPOJ",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/PRATA/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 121,
+      "title": "DoubleHelix SPOJ",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/ANARC05B/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 122,
+      "title": "Subset Sums",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/SUBSUMS/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 123,
+      "title": "Findthe inversion count",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/inversion-of-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 124,
+      "title": "Implement Merge-sort in-place",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/in-place-merge-sort/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 125,
+      "title": "Partitioning and Sorting Arrays with Many Repeated Entries",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Searching & Sorting"
+      ],
+      "sourceUrl": "https://www.baeldung.com/java-sorting-arrays-with-repeated-entries",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Searching & Sorting",
+        "done": true
+      }
+    },
+    {
+      "order": 126,
+      "title": "Write a Program to reverse the Linked List. (Both Iterative and recursive)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/reverse-a-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 127,
+      "title": "Reverse a Linked List in group of Given Size. [Very Imp]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/reverse-a-linked-list-in-groups-of-given-size/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 128,
+      "title": "Write a program to Detect loop in a linked list.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/detect-loop-in-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 129,
+      "title": "Write a program to Delete loop in a linked list.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/remove-loop-in-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 130,
+      "title": "Find the starting point of the loop.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-first-node-of-loop-in-a-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 131,
+      "title": "Remove Duplicates in a sorted Linked List.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/remove-duplicate-element-from-sorted-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 132,
+      "title": "Remove Duplicates in a Un-sorted Linked List.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/remove-duplicates-from-an-unsorted-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 133,
+      "title": "Write a Program to Move the last element to Front in a Linked List.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/move-last-element-to-front-of-a-given-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 134,
+      "title": "Add “1” to a number represented as a Linked List.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/add-1-to-a-number-represented-as-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 135,
+      "title": "Add two numbers represented by linked lists.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/add-two-numbers-represented-by-linked-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 136,
+      "title": "Intersection of two Sorted Linked List.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/intersection-of-two-sorted-linked-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 137,
+      "title": "Intersection Point of two Linked Lists.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/intersection-point-in-y-shapped-linked-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 138,
+      "title": "Merge Sort For Linked lists.[Very Important]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sort-a-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 139,
+      "title": "Quicksort for Linked Lists.[Very Important]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/quick-sort-on-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 140,
+      "title": "Find the middle Element of a linked list.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/middle-of-the-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 141,
+      "title": "Check if a linked list is a circular linked list.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/circular-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 142,
+      "title": "Split a Circular linked list into two halves.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/split-a-circular-linked-list-into-two-halves/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 143,
+      "title": "Write a Program to check whether the Singly Linked list is a palindrome or not.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/check-if-linked-list-is-pallindrome/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 144,
+      "title": "Deletion from a Circular Linked List.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/deletion-circular-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 145,
+      "title": "Reverse a Doubly Linked list.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 146,
+      "title": "Find pairs with a given sum in a DLL.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-pairs-given-sum-doubly-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 147,
+      "title": "Count triplets in a sorted DLL whose sum is equal to given value “X”.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/count-triplets-sorted-doubly-linked-list-whose-sum-equal-given-value-x/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 148,
+      "title": "Sort a “k”sorted Doubly Linked list.[Very IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/sort-k-sorted-doubly-linked-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 149,
+      "title": "Rotate DoublyLinked list by N nodes.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/rotate-doubly-linked-list-n-nodes/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 150,
+      "title": "Rotate a Doubly Linked list in group of Given Size.[Very IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/reverse-doubly-linked-list-groups-given-size/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 151,
+      "title": "Can we reverse a linked list in less than O(n) ?",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 152,
+      "title": "Why Quicksort is preferred for. Arrays and Merge Sort for LinkedLists ?",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 153,
+      "title": "Flatten a Linked List",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/flattening-a-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 154,
+      "title": "Sort a LL of 0's, 1's and 2's",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 155,
+      "title": "Clone a linked list with next and random pointer",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 156,
+      "title": "Merge K sorted Linked list",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-linked-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 157,
+      "title": "Multiply 2 no. represented by LL",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/multiply-two-linked-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 158,
+      "title": "Delete nodes which have a greater value on right side",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/delete-nodes-having-greater-value-on-right/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 159,
+      "title": "Segregate even and odd nodes in a Linked List",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/segregate-even-and-odd-nodes-in-a-linked-list/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 160,
+      "title": "Program for n’th node from the end of a Linked List",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/nth-node-from-end-of-linked-list/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 161,
+      "title": "Find the first non-repeating character from a stream of characters",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "LinkedList"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/first-non-repeating-character-in-a-stream/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "LinkedList",
+        "done": true
+      }
+    },
+    {
+      "order": 162,
+      "title": "level order traversal",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/level-order-traversal/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 163,
+      "title": "Reverse Level Order traversal",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/reverse-level-order-traversal/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 164,
+      "title": "Height of a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/height-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 165,
+      "title": "Diameter of a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/diameter-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 166,
+      "title": "Mirror of a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/create-a-mirror-tree-from-the-given-binary-tree/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 167,
+      "title": "Inorder Traversal of a tree both using recursion and Iteration",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.techiedelight.com/inorder-tree-traversal-iterative-recursive/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 168,
+      "title": "Preorder Traversal of a tree both using recursion and Iteration",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.techiedelight.com/preorder-tree-traversal-iterative-recursive/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 169,
+      "title": "Postorder Traversal of a tree both using recursion and Iteration",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.techiedelight.com/postorder-tree-traversal-iterative-recursive/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 170,
+      "title": "Left View of a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 171,
+      "title": "Right View of Tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/right-view-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 172,
+      "title": "Top View of a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 173,
+      "title": "Bottom View of a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 174,
+      "title": "Zig-Zag traversal of a binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/zigzag-tree-traversal/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 175,
+      "title": "Check if a tree is balanced or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/check-for-balanced-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 176,
+      "title": "Diagonal Traversal of a Binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/diagonal-traversal-of-binary-tree/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 177,
+      "title": "Boundary traversal of a Binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 178,
+      "title": "Construct Binary Tree from String with Bracket Representation",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/construct-binary-tree-from-string-with-bracket-representation/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 179,
+      "title": "Convert Binary tree into Doubly Linked List",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/binary-tree-to-dll/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 180,
+      "title": "Convert Binary tree into Sum tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/transform-to-sum-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 181,
+      "title": "Construct Binary tree from Inorder and preorder traversal",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/construct-tree-1/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 182,
+      "title": "Find minimum swaps required to convert a Binary tree into BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-swap-required-convert-binary-tree-binary-search-tree/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 183,
+      "title": "Check if Binary tree is Sum tree or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sum-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 184,
+      "title": "Check if all leaf nodes are at same level or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/leaf-at-same-level/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 185,
+      "title": "Check if a Binary Tree contains duplicate subtrees of size 2 or more [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/duplicate-subtree-in-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 186,
+      "title": "Check if 2 trees are mirror or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/check-mirror-in-n-ary-tree/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 187,
+      "title": "Sum of Nodes on the Longest path from root to leaf node",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sum-of-the-longest-bloodline-of-a-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 188,
+      "title": "Check if given graph is tree or not.  [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/check-given-graph-tree/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 189,
+      "title": "Find Largest subtree sum in a tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-largest-subtree-sum-tree/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 190,
+      "title": "Maximum Sum of nodes in Binary tree such that no two are adjacent",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-sum-nodes-binary-tree-no-two-adjacent/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 191,
+      "title": "Print all \"K\" Sum paths in a Binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/print-k-sum-paths-binary-tree/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 192,
+      "title": "Find LCA in a Binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 193,
+      "title": "Find distance between 2 nodes in a Binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/min-distance-between-two-given-nodes-of-a-binary-tree/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 194,
+      "title": "Kth Ancestor of node in a Binary tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/kth-ancestor-node-binary-tree-set-2/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 195,
+      "title": "Find all Duplicate subtrees in a Binary tree [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/duplicate-subtrees/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 196,
+      "title": "Tree Isomorphism Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/check-if-tree-is-isomorphic/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 197,
+      "title": "Fina a value in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/binary-search-tree-set-1-search-and-insertion/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 198,
+      "title": "Deletion of a node in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/delete-node-in-a-bst/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 199,
+      "title": "Find min and max value in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-element-in-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 200,
+      "title": "Find inorder successor and inorder predecessor in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/predecessor-and-successor/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 201,
+      "title": "Check if a tree is a BST or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/check-for-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 202,
+      "title": "Populate Inorder successor of all nodes",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/populate-inorder-successor-for-all-nodes/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 203,
+      "title": "Find LCA  of 2 nodes in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 204,
+      "title": "Construct BST from preorder traversal",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/construct-bst-from-given-preorder-traversa/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 205,
+      "title": "Convert Binary tree into BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/binary-tree-to-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 206,
+      "title": "Convert a normal BST into a Balanced BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/convert-normal-bst-balanced-bst/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 207,
+      "title": "Merge two BST [ V.V.V>IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/merge-two-balanced-binary-search-trees/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 208,
+      "title": "Find Kth largest element in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/kth-largest-element-in-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 209,
+      "title": "Find Kth smallest element in a BST",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-k-th-smallest-element-in-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 210,
+      "title": "Count pairs from 2 BST whose sum is equal to given value \"X\"",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/brothers-from-different-root/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 211,
+      "title": "Find the median of BST in O(n) time and O(1) space",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-median-bst-time-o1-space/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 212,
+      "title": "Count BST ndoes that lie in a given range",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-bst-nodes-that-lie-in-a-given-range/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 213,
+      "title": "Replace every element with the least greater element on its right",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/replace-every-element-with-the-least-greater-element-on-its-right/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 214,
+      "title": "Given \"n\" appointments, find the conflicting appointments",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/given-n-appointments-find-conflicting-appointments/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 215,
+      "title": "Check preorder is valid or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/preorder-to-postorder/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 216,
+      "title": "Check whether BST contains Dead end",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/check-whether-bst-contains-dead-end/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 217,
+      "title": "Largest BST in a Binary Tree [ V.V.V.V.V IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/largest-bst/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 218,
+      "title": "Flatten BST to sorted list",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Binary Search Trees"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/flatten-bst-to-sorted-list-increasing-order/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Binary Search Trees",
+        "done": true
+      }
+    },
+    {
+      "order": 219,
+      "title": "Activity Selection Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/activity-selection-1587115620/1/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 220,
+      "title": "Job SequencingProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/job-sequencing-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 221,
+      "title": "Huffman Coding",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/huffman-encoding/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 222,
+      "title": "Water Connection Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/water-connection-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 223,
+      "title": "Fractional Knapsack Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/fractional-knapsack/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 224,
+      "title": "Greedy Algorithm to find Minimum number of Coins",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/coin-piles/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 225,
+      "title": "Maximum trains for which stoppage can be provided",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-trains-stoppage-can-provided/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 226,
+      "title": "Minimum Platforms Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-platforms/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 227,
+      "title": "Buy Maximum Stocks if i stocks can be bought on i-th day",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/buy-maximum-stocks-stocks-can-bought-th-day/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 228,
+      "title": "Find the minimum and maximum amount to buy all N candies",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/shop-in-candy-store/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 229,
+      "title": "Minimize Cash Flow among a given set of friends who have borrowed money from each other",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimize-cash-flow-among-given-set-friends-borrowed-money/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 230,
+      "title": "Minimum Cost to cut a board into squares",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-cost-cut-board-squares/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 231,
+      "title": "Check if it is possible to survive on Island",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/survival/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 232,
+      "title": "Find maximum meetings in one room",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-maximum-meetings-in-one-room/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 233,
+      "title": "Maximum product subset of an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-product-subset-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 234,
+      "title": "Maximize array sum after K negations",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximize-sum-after-k-negations/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 235,
+      "title": "Maximize the sum of arr[i]*i",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximize-arrii-of-an-array/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 236,
+      "title": "Maximum sum of absolute difference of an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-sum-absolute-difference-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 237,
+      "title": "Maximize sum of consecutive differences in a circular array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/swap-and-maximize/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 238,
+      "title": "Minimum sum of absolute difference of pairs of two arrays",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-sum-absolute-difference-pairs-two-arrays/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 239,
+      "title": "Program for Shortest Job First (or SJF) CPU Scheduling",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/program-for-shortest-job-first-or-sjf-cpu-scheduling-set-1-non-preemptive/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 240,
+      "title": "Program for Least Recently Used (LRU) Page Replacement algorithm",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/page-faults-in-lru/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 241,
+      "title": "Smallest subset with sum greater than all other elements",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/smallest-subset-sum-greater-elements/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 242,
+      "title": "Chocolate Distribution Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/chocolate-distribution-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 243,
+      "title": "DEFKIN -Defense of a Kingdom",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/DEFKIN/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 244,
+      "title": "DIEHARD -DIE HARD",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/DIEHARD/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 245,
+      "title": "GERGOVIA -Wine trading in Gergovia",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/GERGOVIA/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 246,
+      "title": "Picking Up Chicks",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/GCJ101BB/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 247,
+      "title": "CHOCOLA –Chocolate",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/CHOCOLA/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 248,
+      "title": "ARRANGE -Arranging Amplifiers",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.spoj.com/problems/ARRANGE/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 249,
+      "title": "K Centers Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/k-centers-problem-set-1-greedy-approximate-algorithm/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 250,
+      "title": "Minimum Cost of ropes",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-cost-of-ropes/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 251,
+      "title": "Find smallest number with given number of digits and sum of digits",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/smallest-number5829/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 252,
+      "title": "Rearrange characters in a string such that no two adjacent are same",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/rearrange-characters/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 253,
+      "title": "Find maximum sum possible equal sum of three stacks",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Greedy"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-maximum-sum-possible-equal-sum-three-stacks/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Greedy",
+        "done": true
+      }
+    },
+    {
+      "order": 254,
+      "title": "Rat in a maze Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 255,
+      "title": "Printing all solutions in N-Queen Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/printing-solutions-n-queen-problem/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 256,
+      "title": "Word Break Problem using Backtracking",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/word-break-part-2/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 257,
+      "title": "Remove Invalid Parentheses",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/remove-invalid-parentheses/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 258,
+      "title": "Sudoku Solver",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/solve-the-sudoku/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 259,
+      "title": "m Coloring Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/m-coloring-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 260,
+      "title": "Print all palindromic partitions of a string",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/given-a-string-print-all-possible-palindromic-partition/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 261,
+      "title": "Subset Sum Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 262,
+      "title": "The Knight’s tour problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/the-knights-tour-problem-backtracking-1/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 263,
+      "title": "Tug of War",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/tug-of-war/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 264,
+      "title": "Find shortest safe route in a path with landmines",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-shortest-safe-route-in-a-path-with-landmines/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 265,
+      "title": "Combinational Sum",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/combination-sum/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 266,
+      "title": "Find Maximum number possible by doing at-most K swaps",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/largest-number-in-k-swaps/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 267,
+      "title": "Print all permutations of a string",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/permutations-of-a-given-string/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 268,
+      "title": "Find if there is a path of more than k length from a source",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-if-there-is-a-path-of-more-than-k-length-from-a-source/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 269,
+      "title": "Longest Possible Route in a Matrix with Hurdles",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/longest-possible-route-in-a-matrix-with-hurdles/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 270,
+      "title": "Print all possible paths from top left to bottom right of a mXn matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/print-all-possible-paths-from-top-left-to-bottom-right-of-a-mxn-matrix/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 271,
+      "title": "Partition of a set intoK subsets with equal sum",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/partition-array-to-k-subsets/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 272,
+      "title": "Find the K-th Permutation Sequence of first N natural numbers",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "BackTracking"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-the-k-th-permutation-sequence-of-first-n-natural-numbers/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "BackTracking",
+        "done": true
+      }
+    },
+    {
+      "order": 273,
+      "title": "Implement Stack from Scratch",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.tutorialspoint.com/javaexamples/data_stack.htm",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 274,
+      "title": "Implement Queue from Scratch",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/queue-set-1introduction-and-array-implementation/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 275,
+      "title": "Implement 2 stack in an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/implement-two-stacks-in-an-array/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 276,
+      "title": "find the middle element of a stack",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/design-a-stack-with-find-middle-operation/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 277,
+      "title": "Implement \"N\" stacks in an Array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/efficiently-implement-k-stacks-single-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 278,
+      "title": "Check the expression has valid or Balanced parenthesis or not.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/parenthesis-checker/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 279,
+      "title": "Reverse a String using Stack",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/reverse-a-string-using-stack/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 280,
+      "title": "Design a Stack that supports getMin() in O(1) time and O(1) extra space.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/special-stack/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 281,
+      "title": "Find the next Greater element",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/next-larger-element/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 282,
+      "title": "The celebrity Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/the-celebrity-problem/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 283,
+      "title": "Arithmetic Expression evaluation",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/arithmetic-expression-evalution/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 284,
+      "title": "Evaluation of Postfix expression",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/evaluation-of-postfix-expression/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 285,
+      "title": "Implement a method to insert an element at its bottom without using any other data structure.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/program-to-insert-an-element-at-the-bottom-of-a-stack/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 286,
+      "title": "Reverse a stack using recursion",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/reverse-a-stack-using-recursion/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 287,
+      "title": "Sort a Stack using recursion",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/sort-a-stack/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 288,
+      "title": "Merge Overlapping Intervals",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/overlapping-intervals/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 289,
+      "title": "Largest rectangular Area in Histogram",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximum-rectangular-area-in-a-histogram/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 290,
+      "title": "Length of the Longest Valid Substring",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/valid-substring0624/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 291,
+      "title": "Expression contains redundant bracket or not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/expression-contains-redundant-bracket-not/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 292,
+      "title": "Implement Stack using Queue",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/stack-using-two-queues/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 293,
+      "title": "Implement Stack using Deque",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/implement-stack-queue-using-deque/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 294,
+      "title": "Stack Permutations (Check if an array is stack permutation of other)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/stack-permutations-check-if-an-array-is-stack-permutation-of-other/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 295,
+      "title": "Implement Queue using Stack",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/queue-using-two-stacks/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 296,
+      "title": "Implement \"n\" queue in an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/efficiently-implement-k-queues-single-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 297,
+      "title": "Implement a Circular queue",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/circular-queue-set-1-introduction-array-implementation/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 298,
+      "title": "LRU Cache Implementationa",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/lru-cache/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 299,
+      "title": "Reverse a Queue using recursion",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/queue-reversal/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 300,
+      "title": "Reverse the first “K” elements of a queue",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/reverse-first-k-elements-of-queue/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 301,
+      "title": "Interleave the first half of the queue with second half",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/interleave-first-half-queue-second-half/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 302,
+      "title": "Find the first circular tour that visits all Petrol Pumps",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/circular-tour/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 303,
+      "title": "Minimum time required to rot all oranges",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/rotten-oranges/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 304,
+      "title": "Distance of nearest cell having 1 in a binary matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/distance-of-nearest-cell-having-1/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 305,
+      "title": "First negative integer in every window of size “k”",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/first-negative-integer-in-every-window-of-size-k/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 306,
+      "title": "Check if all levels of two trees are anagrams or not.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/check-if-all-levels-of-two-trees-are-anagrams-or-not/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 307,
+      "title": "Sum of minimum and maximum elements of all subarrays of size “k”.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/sum-minimum-maximum-elements-subarrays-size-k/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 308,
+      "title": "Minimum sum of squares of character counts in a given string after removing “k” characters.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/game-with-string/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 309,
+      "title": "Queue based approach or first non-repeating character in a stream.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/first-non-repeating-character-in-a-stream/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 310,
+      "title": "Next Smaller Element",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Stacks & Queues"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/next-smaller-element/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Stacks & Queues",
+        "done": true
+      }
+    },
+    {
+      "order": 311,
+      "title": "Implement a Maxheap/MinHeap using arrays and recursion.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/building-heap-from-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 312,
+      "title": "Sort an Array using heap. (HeapSort)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/heap-sort/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 313,
+      "title": "Maximum of all subarrays of size k.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/sliding-window-maximum-maximum-of-all-subarrays-of-size-k/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 314,
+      "title": "“k” largest element in an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/k-largest-elements4206/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 315,
+      "title": "Kth smallest and largest element in an unsorted array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/kth-smallestlargest-element-unsorted-array/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 316,
+      "title": "Merge “K” sorted arrays. [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-arrays/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 317,
+      "title": "Merge 2 Binary Max Heaps",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/merge-two-binary-max-heap/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 318,
+      "title": "Kth largest sum continuous subarrays",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/k-th-largest-sum-contiguous-subarray/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 319,
+      "title": "Leetcode- reorganize strings",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/reorganize-string/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 320,
+      "title": "Merge “K” Sorted Linked Lists [V.IMP]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-linked-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 321,
+      "title": "Smallest range in “K” Lists",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-smallest-range-containing-elements-from-k-lists/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 322,
+      "title": "Median in a stream of Integers",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-median-in-a-stream/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 323,
+      "title": "Check if a Binary Tree is Heap",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/is-binary-tree-heap/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 324,
+      "title": "Connect “n” ropes with minimum cost",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-cost-of-ropes/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 325,
+      "title": "Convert BST to Min Heap",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/convert-bst-min-heap/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 326,
+      "title": "Convert min heap to max heap",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/convert-min-heap-to-max-heap/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 327,
+      "title": "Rearrange characters in a string such that no two adjacent are same.",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/rearrange-characters/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 328,
+      "title": "Minimum sum of two numbers formed from digits of an array",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Heap"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-sum4058/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Heap",
+        "done": true
+      }
+    },
+    {
+      "order": 329,
+      "title": "Create a Graph, print it (implemented code)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://1drv.ms/t/s!AqTOHFO77CqEiRua06v1PATyiFg5",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 330,
+      "title": "Create a Graph (for practice)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/print-adjacency-list-1587115620/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 331,
+      "title": "Implement BFS algorithm",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 332,
+      "title": "Implement DFS Algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 333,
+      "title": "Detect Cycle in Directed Graph using BFS/DFS Algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 334,
+      "title": "Detect Cycle in UnDirected Graph using BFS/DFS Algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 335,
+      "title": "Search in a Maze",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 336,
+      "title": "Minimum Step by Knight",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/steps-by-knight/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 337,
+      "title": "flood fill algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/flood-fill/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 338,
+      "title": "Clone a graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/clone-graph/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 339,
+      "title": "Making wired Connections",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 340,
+      "title": "word Ladder",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/word-ladder/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 341,
+      "title": "Dijkstra algo",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-greedy-algo-7/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 342,
+      "title": "Implement Topological Sort",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/topological-sort/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 343,
+      "title": "Minimum time taken by each job to be completed given by a Directed Acyclic Graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-time-taken-by-each-job-to-be-completed-given-by-a-directed-acyclic-graph/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 344,
+      "title": "Find whether it is possible to finish all tasks or not from given dependencies",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-whether-it-is-possible-to-finish-all-tasks-or-not-from-given-dependencies/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 345,
+      "title": "Find the no. of Islands",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-the-number-of-islands/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 346,
+      "title": "Given a sorted Dictionary of an Alien Language, find order of characters",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/alien-dictionary/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 347,
+      "title": "Implement Kruksal’sAlgorithm",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 348,
+      "title": "Implement Prim’s Algorithm",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/prims-minimum-spanning-tree-mst-greedy-algo-5/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 349,
+      "title": "Total no. of Spanning tree in a graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/total-number-spanning-trees-graph/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 350,
+      "title": "Implement Bellman Ford Algorithm",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/negative-weight-cycle/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 351,
+      "title": "Implement Floyd warshallAlgorithm",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/implementing-floyd-warshall/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 352,
+      "title": "Travelling Salesman Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/travelling-salesman-problem-set-1/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 353,
+      "title": "Graph ColouringProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/graph-coloring-applications/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 354,
+      "title": "Snake and Ladders Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/snakes-and-ladders/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 355,
+      "title": "Find bridge in a graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/bridge-in-a-graph/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 356,
+      "title": "Count Strongly connected Components(Kosaraju Algo)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/strongly-connected-components-kosarajus-algo/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 357,
+      "title": "Check whether a graph is Bipartite or Not",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/bipartite-graph/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 358,
+      "title": "Detect Negative cycle in a graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/detect-negative-cycle-graph-bellman-ford/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 359,
+      "title": "Longest path in a Directed Acyclic Graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-longest-path-directed-acyclic-graph/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 360,
+      "title": "Journey to the Moon",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.hackerrank.com/challenges/journey-to-the-moon/problem",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 361,
+      "title": "Cheapest Flights Within K Stops",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/cheapest-flights-within-k-stops/description/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 362,
+      "title": "Oliver and the Game",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.hackerearth.com/practice/algorithms/graphs/topological-sort/practice-problems/algorithm/oliver-and-the-game-3/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 363,
+      "title": "Water Jug problem using BFS",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/water-jug-problem-using-bfs/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 364,
+      "title": "Find if there is a path of more thank length from a source",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-if-there-is-a-path-of-more-than-k-length-from-a-source/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 365,
+      "title": "M-ColouringProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/m-coloring-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 366,
+      "title": "Minimum edges to reverse o make path from source to destination",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-edges-reverse-make-path-source-destination/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 367,
+      "title": "Paths to travel each nodes using each edge(Seven Bridges)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/paths-travel-nodes-using-edgeseven-bridges-konigsberg/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 368,
+      "title": "Vertex Cover Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/vertex-cover-problem-set-1-introduction-approximate-algorithm-2/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 369,
+      "title": "Chinese Postman or Route Inspection",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/chinese-postman-route-inspection-set-1-introduction/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 370,
+      "title": "Number of Triangles in a Directed and Undirected Graph",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/number-of-triangles-in-directed-and-undirected-graphs/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 371,
+      "title": "Minimise the cashflow among a given set of friends who have borrowed money from each other",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimize-cash-flow-among-given-set-friends-borrowed-money/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 372,
+      "title": "Two Clique Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Graph"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/two-clique-problem-check-graph-can-divided-two-cliques/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Graph",
+        "done": true
+      }
+    },
+    {
+      "order": 373,
+      "title": "Construct a trie from scratch",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Trie"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/trie-insert-and-search/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Trie",
+        "done": true
+      }
+    },
+    {
+      "order": 374,
+      "title": "Find shortest unique prefix for every word in a given list",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Trie"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/find-all-shortest-unique-prefixes-to-represent-each-word-in-a-given-list/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Trie",
+        "done": true
+      }
+    },
+    {
+      "order": 375,
+      "title": "Word Break Problem | (Trie solution)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Trie"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/word-break-problem-trie-solution/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Trie",
+        "done": true
+      }
+    },
+    {
+      "order": 376,
+      "title": "Given a sequence of words, print all anagrams together",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Trie"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/k-anagrams-1/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Trie",
+        "done": true
+      }
+    },
+    {
+      "order": 377,
+      "title": "Implement a Phone Directory",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Trie"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/phone-directory/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Trie",
+        "done": true
+      }
+    },
+    {
+      "order": 378,
+      "title": "Print unique rows in a given boolean matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Trie"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/unique-rows-in-boolean-matrix/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Trie",
+        "done": true
+      }
+    },
+    {
+      "order": 379,
+      "title": "Coin ChangeProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/coin-change2448/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 380,
+      "title": "Knapsack Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/0-1-knapsack-problem/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 381,
+      "title": "Binomial CoefficientProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/ncr1019/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 382,
+      "title": "Permutation CoefficientProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/permutation-coefficient/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 383,
+      "title": "Program for nth Catalan Number",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/program-nth-catalan-number/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 384,
+      "title": "Matrix Chain Multiplication",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 385,
+      "title": "Edit Distance",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/edit-distance3702/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 386,
+      "title": "Subset Sum Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 387,
+      "title": "Friends Pairing Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/friends-pairing-problem5425/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 388,
+      "title": "Gold Mine Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/gold-mine-problem/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 389,
+      "title": "Assembly Line SchedulingProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/assembly-line-scheduling-dp-34/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 390,
+      "title": "Painting the Fenceproblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/painting-the-fence3727/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 391,
+      "title": "Maximize The Cut Segments",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/cutted-segments/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 392,
+      "title": "Longest Common Subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 393,
+      "title": "Longest Repeated Subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-repeating-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 394,
+      "title": "Longest Increasing Subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-increasing-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 395,
+      "title": "Space Optimized Solution of LCS",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/space-optimized-solution-lcs/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 396,
+      "title": "LCS (Longest Common Subsequence) of three strings",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/lcs-of-three-strings/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 397,
+      "title": "Maximum Sum Increasing Subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximum-sum-increasing-subsequence4749/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 398,
+      "title": "Count all subsequences having product less than K",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/count-subsequences-product-less-k/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 399,
+      "title": "Longest subsequence such that difference between adjacent is one",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-subsequence-such-that-difference-between-adjacents-is-one4724/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 400,
+      "title": "Maximum subsequence sum such that no three are consecutive",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-subsequence-sum-such-that-no-three-are-consecutive/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 401,
+      "title": "Egg Dropping Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/egg-dropping-puzzle/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 402,
+      "title": "Maximum Length Chain of Pairs",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/max-length-chain/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 403,
+      "title": "Maximum size square sub-matrix with all 1s",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/largest-square-formed-in-a-matrix/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 404,
+      "title": "Maximum sum of pairs with specific difference",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/pairs-with-specific-difference/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 405,
+      "title": "Min Cost PathProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/path-in-matrix3805/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 406,
+      "title": "Maximum difference of zeros and ones in binary string",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximum-difference-of-zeros-and-ones-in-binary-string4111/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 407,
+      "title": "Minimum number of jumps to reach end",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-number-of-jumps/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 408,
+      "title": "Minimum cost to fill given weight in a bag",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/minimum-cost-to-fill-given-weight-in-a-bag1956/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 409,
+      "title": "Minimum removals from array to make max –min <= K",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/minimum-removals-array-make-max-min-k/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 410,
+      "title": "Longest Common Substring",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-common-substring/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 411,
+      "title": "Count number of ways to reacha given score in a game",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/reach-a-given-score/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 412,
+      "title": "Count Balanced Binary Trees of Height h",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/bbt-counter/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 413,
+      "title": "LargestSum Contiguous Subarray [V>V>V>V IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 414,
+      "title": "Smallest sum contiguous subarray",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/smallest-sum-contiguous-subarray/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 415,
+      "title": "Unbounded Knapsack (Repetition of items allowed)",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/knapsack-with-duplicate-items4201/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 416,
+      "title": "Word Break Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/word-break/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 417,
+      "title": "Largest Independent Set Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/largest-independent-set-problem-dp-26/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 418,
+      "title": "Partition problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 419,
+      "title": "Longest Palindromic Subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/longest-palindromic-subsequence-dp-12/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 420,
+      "title": "Count All Palindromic Subsequence in a given String",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 421,
+      "title": "Longest Palindromic Substring",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 422,
+      "title": "Longest alternating subsequence",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/longest-alternating-subsequence/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 423,
+      "title": "Weighted Job Scheduling",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/weighted-job-scheduling/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 424,
+      "title": "Coin game winner where every player has three choices",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/coin-game-winner-every-player-three-choices/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 425,
+      "title": "Count Derangements (Permutation such that no element appears in its original position) [ IMPORTANT ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/count-derangements-permutation-such-that-no-element-appears-in-its-original-position/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 426,
+      "title": "Maximum profit by buying and selling a share at most twice [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/maximum-profit-by-buying-and-selling-a-share-at-most-twice/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 427,
+      "title": "Optimal Strategy for a Game",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/optimal-strategy-for-a-game/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 428,
+      "title": "Optimal Binary Search Tree",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/optimal-binary-search-tree-dp-24/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 429,
+      "title": "Palindrome PartitioningProblem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/palindromic-patitioning4845/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 430,
+      "title": "Word Wrap Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/word-wrap/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 431,
+      "title": "Mobile Numeric Keypad Problem [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/mobile-numeric-keypad5456/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 432,
+      "title": "Boolean Parenthesization Problem",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/boolean-parenthesization/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 433,
+      "title": "Largest rectangular sub-matrix whose sum is 0",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/largest-rectangular-sub-matrix-whose-sum-0/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 434,
+      "title": "Largest area rectangular sub-matrix with equal number of 1’s and 0’s [ IMP ]",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/largest-area-rectangular-sub-matrix-equal-number-1s-0s/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 435,
+      "title": "Maximum sum rectangle in a 2D matrix",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximum-sum-rectangle/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 436,
+      "title": "Maximum profit by buying and selling a share at most k times",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/maximum-profit4657/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 437,
+      "title": "Find if a string is interleaved of two other strings",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/interleaved-strings/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 438,
+      "title": "Maximum Length of Pair Chain",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "sourceUrl": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Dynamic Programming",
+        "done": true
+      }
+    },
+    {
+      "order": 439,
+      "title": "Count set bits in an integer",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/set-bits0143/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 440,
+      "title": "Find the two non-repeating elements in an array of repeating elements",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/finding-the-numbers0215/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 441,
+      "title": "Count number of bits to be flipped to convert A to B",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/bit-difference/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 442,
+      "title": "Count total set bits in all numbers from 1 to n",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/count-total-set-bits/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 443,
+      "title": "Program to find whether a no is power of two",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/power-of-2/0",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 444,
+      "title": "Find position of the only set bit",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/find-position-of-set-bit3706/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 445,
+      "title": "Copy set bits in a range",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/copy-set-bits-in-a-range/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 446,
+      "title": "Divide two integers without using multiplication, division and mod operator",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/divide-two-integers-without-using-multiplication-division-mod-operator/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 447,
+      "title": "Calculate square of a number without using *, / and pow()",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://www.geeksforgeeks.org/calculate-square-of-a-number-without-using-and-pow/",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    },
+    {
+      "order": 448,
+      "title": "Power Set",
+      "slug": null,
+      "difficulty": null,
+      "topics": [
+        "Bit Manipulation"
+      ],
+      "sourceUrl": "https://practice.geeksforgeeks.org/problems/power-set4302/1",
+      "leetcodeId": null,
+      "extra": {
+        "section": "Bit Manipulation",
+        "done": true
+      }
+    }
+  ]
+}

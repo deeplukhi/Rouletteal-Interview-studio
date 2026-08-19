@@ -118,14 +118,17 @@ export type Database = {
       };
       question_sheet_members: {
         Row: {
+          position: number | null;
           question_id: string;
           sheet_id: string;
         };
         Insert: {
+          position?: number | null;
           question_id: string;
           sheet_id: string;
         };
         Update: {
+          position?: number | null;
           question_id?: string;
           sheet_id?: string;
         };
@@ -133,19 +136,28 @@ export type Database = {
       };
       question_sheets: {
         Row: {
+          category: string | null;
           created_at: string;
+          description: string | null;
           id: string;
           name: string;
+          slug: string | null;
         };
         Insert: {
+          category?: string | null;
           created_at?: string;
+          description?: string | null;
           id?: string;
           name: string;
+          slug?: string | null;
         };
         Update: {
+          category?: string | null;
           created_at?: string;
+          description?: string | null;
           id?: string;
           name?: string;
+          slug?: string | null;
         };
         Relationships: [];
       };
@@ -383,6 +395,10 @@ export type Database = {
         Args: { _id: string };
         Returns: Json;
       };
+      get_sheet: {
+        Args: { _slug: string; _user_id?: string | null };
+        Returns: Json;
+      };
       list_question_cards: {
         Args: {
           _categories?: string[];
@@ -403,6 +419,44 @@ export type Database = {
           title: string;
           topics: string[] | null;
           type: string;
+        }[];
+      };
+      list_sheet_questions: {
+        Args: {
+          _difficulties?: string[];
+          _limit?: number;
+          _offset?: number;
+          _search?: string | null;
+          _slug: string;
+          _solved?: boolean | null;
+          _topics?: string[];
+          _user_id?: string | null;
+        };
+        Returns: {
+          companies: string[] | null;
+          difficulty: string;
+          id: string;
+          model_answer: string | null;
+          pos: number | null;
+          solved: boolean;
+          source_url: string | null;
+          title: string;
+          topics: string[] | null;
+          total: number;
+          type: string;
+        }[];
+      };
+      list_sheets: {
+        Args: { _user_id?: string | null };
+        Returns: {
+          category: string | null;
+          description: string | null;
+          id: string;
+          name: string;
+          question_count: number;
+          slug: string | null;
+          solved_count: number;
+          topic_count: number;
         }[];
       };
       record_solved_question: {

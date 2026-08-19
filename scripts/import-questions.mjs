@@ -26,12 +26,18 @@
  *       "constraints": ["2 <= nums.length <= 10^4"],
  *       "starter": "function twoSum(nums, target) { ... }",
  *       "expected": "Single pass hash map ...",
- *       "tags": ["array"],
- *       "companies": ["Google", "Amazon"],
- *       "topics": ["Array", "Hash Table"],
- *       "sheets": ["Blind 75", "NeetCode 150"]
- *     }
+ *      "tags": ["array"],
+ *      "companies": ["Google", "Amazon"],
+ *      "topics": ["Array", "Hash Table"],
+ *      "sheets": ["Blind 75", "NeetCode 150"],
+ *      "source_slug": "two-sum",
+ *      "source_url": "https://leetcode.com/problems/two-sum/",
+ *      "source_type": "leetcode"
+ *    }
  *   ]
+ *
+ * A missing difficulty falls back to "Medium". A missing source_* is fine —
+ * those columns are nullable and only used for the "View problem" link.
  */
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -48,7 +54,18 @@ function loadEnv() {
   for (const line of lines) {
     const match = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
     if (!match || match[1] === "") continue;
-    if (!(match[1] in process.env)) process.env[match[1]] = match[2];
+    if (!(match[1] in process.env)) {
+      let value = match[2];
+      const trimmed = value.trim();
+      if (
+        trimmed.length >= 2 &&
+        ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+          (trimmed.startsWith("'") && trimmed.endsWith("'")))
+      ) {
+        value = trimmed.slice(1, -1);
+      }
+      process.env[match[1]] = value;
+    }
   }
 }
 
@@ -172,7 +189,7 @@ function main() {
         title,
         description: item.description ?? null,
         type: normalize(item.type) || "DSA",
-        difficulty: normalize(item.difficulty) || "Easy",
+        difficulty: normalize(item.difficulty) || "Medium",
         prompt: item.prompt,
         examples: Array.isArray(item.examples) ? item.examples : [],
         constraints: Array.isArray(item.constraints) ? item.constraints : [],
@@ -181,6 +198,9 @@ function main() {
         tags: Array.isArray(item.tags) ? item.tags : [],
         companies: Array.isArray(item.companies) ? item.companies : [],
         is_active: item.is_active !== false,
+        source_slug: normalize(item.source_slug) || null,
+        source_url: normalize(item.source_url) || null,
+        source_type: normalize(item.source_type) || null,
       });
 
       for (const topic of uniq(item.topics ?? [])) {

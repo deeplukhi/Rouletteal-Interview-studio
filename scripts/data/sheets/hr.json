@@ -1,0 +1,248 @@
+{
+  "id": "hr",
+  "name": "HR",
+  "sourceUrl": null,
+  "description": "Common HR interview questions — motivation, expectations, salary and fit — curated from typical first-round screenings.",
+  "items": [
+    {
+      "order": 1,
+      "title": "What are your greatest strengths?",
+      "slug": null,
+      "difficulty": "Easy",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "what-are-your-strengths",
+        "prompt": "Give 3 strengths that are genuinely relevant to this role. For each, pair it with a concrete example from your work — the strength on its own is a claim; the example is the evidence. Avoid generic adjectives like \"hardworking\" or \"passionate\" unless you can back them with a measurable outcome.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 2,
+      "title": "What is your greatest weakness?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "what-is-your-greatest-weakness",
+        "prompt": "Pick a real weakness (not a disguised strength like \"I work too hard\"). Own it, describe the specific situation where it showed up, and show the system you built to mitigate it — a process, a habit, or a tool. End with the measurable improvement you've seen since. Keep it to a concrete, self-aware story.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 3,
+      "title": "Why do you want to work at this company?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Culture Fit"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "why-do-you-want-to-work-here",
+        "prompt": "Connect three things: what the company does and why it matters, something specific about their product or engineering culture that drew you in (reference something real — a product, a blog post, an open-source project), and how the role accelerates your own growth. A generic \"great company, great people\" answer loses here.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 4,
+      "title": "Why are you interested in this role?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication",
+        "Culture Fit"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "why-are-you-interested-in-this-role",
+        "prompt": "Show that the role sits at the intersection of what you're good at and what you want to learn next. Name the specific skills it exercises that you already have, and the two or three things you want to grow into. Frame it as a deliberate next step, not \"it was the first opening I saw\".",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 5,
+      "title": "Where do you see yourself in five years?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Culture Fit"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "where-do-you-see-yourself-in-five-years",
+        "prompt": "Give a direction, not a job title. Talk about the kind of impact you want to be having, the scope you want to own, and the skills you want to have built — and connect it to what this company can realistically offer. Avoid a rigid \"I want your job\" answer.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 6,
+      "title": "What are your salary expectations?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "salary-expectations",
+        "prompt": "Give a range, not a number, and anchor it in data (your level, the market, the location). Show flexibility around the whole package — equity, bonus, benefits. If pressed, explain what changes the number: title, scope, or total compensation. Keep the tone collaborative, not adversarial.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 7,
+      "title": "Describe your ideal manager.",
+      "slug": null,
+      "difficulty": "Easy",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "describe-your-ideal-manager",
+        "prompt": "Describe the working relationship you thrive in, not a personality wishlist. Focus on behaviors: how they give feedback, how they scope work, how they unblock you, how often you sync. End with how you prefer to receive feedback and how you like to be held accountable.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 8,
+      "title": "How do you like to work?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "describe-your-working-style",
+        "prompt": "Cover your preferred cadence of deep work vs. collaboration, how you structure your day, how you communicate async, and what you need from a team to do your best work. Be honest but practical — this is a mutual fit conversation, so specificity helps both sides.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 9,
+      "title": "What questions do you have for us?",
+      "slug": null,
+      "difficulty": "Easy",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "questions-for-us",
+        "prompt": "Prepare 3-4 questions that show you're evaluating them as much as they're evaluating you: ask about how the team ships and reviews work, how success is measured in the first 90 days, what the biggest technical challenge on the roadmap is, or how feedback happens. Avoid questions answerable from the job description.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 10,
+      "title": "Walk me through your day-to-day in your last role.",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "walk-through-your-last-role",
+        "prompt": "Give a representative snapshot of a typical week, not a chronological ramble: what you own, who you work with, how you spend your time across coding, reviews, meetings, and on-call. Then highlight the parts that map directly to this role's responsibilities.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 11,
+      "title": "Why are you making a career change?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Communication",
+        "Culture Fit"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "why-are-you-making-a-career-change",
+        "prompt": "Frame the change as pull toward what you want, not push away from what you dislike. Connect your past experience to the new direction (skills that transfer), name the moment you decided, and show you've done your homework on what the new role actually entails.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 12,
+      "title": "Describe yourself in three words.",
+      "slug": null,
+      "difficulty": "Easy",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "describe-yourself-in-three-words",
+        "prompt": "Pick three words that are distinctive rather than generic, and for each give a 1-2 sentence proof point from your work. End by tying the trio together into a one-line summary of how you operate.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 13,
+      "title": "What do you look for in a team?",
+      "slug": null,
+      "difficulty": "Medium",
+      "topics": [
+        "Culture Fit"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "what-do-you-look-for-in-a-team",
+        "prompt": "Talk about the working norms you value most: psychological safety for asking questions, healthy code review culture, clear ownership, a bias to ship, or honest retrospection. Explain why those matter to your performance and give a brief example of a team you loved working with.",
+        "type": "HR",
+        "section": "hr"
+      }
+    },
+    {
+      "order": 14,
+      "title": "Do you prefer remote, hybrid, or in-office work?",
+      "slug": null,
+      "difficulty": "Easy",
+      "topics": [
+        "Communication"
+      ],
+      "sourceUrl": null,
+      "leetcodeId": null,
+      "extra": {
+        "id": "do-you-prefer-remote-or-office",
+        "prompt": "Give a real preference with reasoning, and show flexibility where it matters: what you need to focus, how you collaborate, and how you'd adapt to the company's default. Avoid hedging so hard that the answer means nothing.",
+        "type": "HR",
+        "section": "hr"
+      }
+    }
+  ]
+}

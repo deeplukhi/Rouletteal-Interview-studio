@@ -1,0 +1,423 @@
+{
+  "sheets": [
+    { "id": "hr", "name": "HR" },
+    { "id": "behavioral", "name": "Behavioral" },
+    { "id": "interview", "name": "Interview" }
+  ],
+  "items": [
+    {
+      "sheet": "hr",
+      "id": "what-are-your-strengths",
+      "type": "HR",
+      "title": "What are your greatest strengths?",
+      "difficulty": "Easy",
+      "topics": ["Communication"],
+      "prompt": "Give 3 strengths that are genuinely relevant to this role. For each, pair it with a concrete example from your work — the strength on its own is a claim; the example is the evidence. Avoid generic adjectives like \"hardworking\" or \"passionate\" unless you can back them with a measurable outcome."
+    },
+    {
+      "sheet": "hr",
+      "id": "what-is-your-greatest-weakness",
+      "type": "HR",
+      "title": "What is your greatest weakness?",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Pick a real weakness (not a disguised strength like \"I work too hard\"). Own it, describe the specific situation where it showed up, and show the system you built to mitigate it — a process, a habit, or a tool. End with the measurable improvement you've seen since. Keep it to a concrete, self-aware story."
+    },
+    {
+      "sheet": "hr",
+      "id": "why-do-you-want-to-work-here",
+      "type": "HR",
+      "title": "Why do you want to work at this company?",
+      "difficulty": "Medium",
+      "topics": ["Culture Fit"],
+      "prompt": "Connect three things: what the company does and why it matters, something specific about their product or engineering culture that drew you in (reference something real — a product, a blog post, an open-source project), and how the role accelerates your own growth. A generic \"great company, great people\" answer loses here."
+    },
+    {
+      "sheet": "hr",
+      "id": "why-are-you-interested-in-this-role",
+      "type": "HR",
+      "title": "Why are you interested in this role?",
+      "difficulty": "Medium",
+      "topics": ["Communication", "Culture Fit"],
+      "prompt": "Show that the role sits at the intersection of what you're good at and what you want to learn next. Name the specific skills it exercises that you already have, and the two or three things you want to grow into. Frame it as a deliberate next step, not \"it was the first opening I saw\"."
+    },
+    {
+      "sheet": "hr",
+      "id": "where-do-you-see-yourself-in-five-years",
+      "type": "HR",
+      "title": "Where do you see yourself in five years?",
+      "difficulty": "Medium",
+      "topics": ["Culture Fit"],
+      "prompt": "Give a direction, not a job title. Talk about the kind of impact you want to be having, the scope you want to own, and the skills you want to have built — and connect it to what this company can realistically offer. Avoid a rigid \"I want your job\" answer."
+    },
+    {
+      "sheet": "hr",
+      "id": "salary-expectations",
+      "type": "HR",
+      "title": "What are your salary expectations?",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Give a range, not a number, and anchor it in data (your level, the market, the location). Show flexibility around the whole package — equity, bonus, benefits. If pressed, explain what changes the number: title, scope, or total compensation. Keep the tone collaborative, not adversarial."
+    },
+    {
+      "sheet": "hr",
+      "id": "describe-your-ideal-manager",
+      "type": "HR",
+      "title": "Describe your ideal manager.",
+      "difficulty": "Easy",
+      "topics": ["Communication"],
+      "prompt": "Describe the working relationship you thrive in, not a personality wishlist. Focus on behaviors: how they give feedback, how they scope work, how they unblock you, how often you sync. End with how you prefer to receive feedback and how you like to be held accountable."
+    },
+    {
+      "sheet": "hr",
+      "id": "describe-your-working-style",
+      "type": "HR",
+      "title": "How do you like to work?",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Cover your preferred cadence of deep work vs. collaboration, how you structure your day, how you communicate async, and what you need from a team to do your best work. Be honest but practical — this is a mutual fit conversation, so specificity helps both sides."
+    },
+    {
+      "sheet": "hr",
+      "id": "questions-for-us",
+      "type": "HR",
+      "title": "What questions do you have for us?",
+      "difficulty": "Easy",
+      "topics": ["Communication"],
+      "prompt": "Prepare 3-4 questions that show you're evaluating them as much as they're evaluating you: ask about how the team ships and reviews work, how success is measured in the first 90 days, what the biggest technical challenge on the roadmap is, or how feedback happens. Avoid questions answerable from the job description."
+    },
+    {
+      "sheet": "hr",
+      "id": "walk-through-your-last-role",
+      "type": "HR",
+      "title": "Walk me through your day-to-day in your last role.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Give a representative snapshot of a typical week, not a chronological ramble: what you own, who you work with, how you spend your time across coding, reviews, meetings, and on-call. Then highlight the parts that map directly to this role's responsibilities."
+    },
+    {
+      "sheet": "hr",
+      "id": "why-are-you-making-a-career-change",
+      "type": "HR",
+      "title": "Why are you making a career change?",
+      "difficulty": "Medium",
+      "topics": ["Communication", "Culture Fit"],
+      "prompt": "Frame the change as pull toward what you want, not push away from what you dislike. Connect your past experience to the new direction (skills that transfer), name the moment you decided, and show you've done your homework on what the new role actually entails."
+    },
+    {
+      "sheet": "hr",
+      "id": "describe-yourself-in-three-words",
+      "type": "HR",
+      "title": "Describe yourself in three words.",
+      "difficulty": "Easy",
+      "topics": ["Communication"],
+      "prompt": "Pick three words that are distinctive rather than generic, and for each give a 1-2 sentence proof point from your work. End by tying the trio together into a one-line summary of how you operate."
+    },
+    {
+      "sheet": "hr",
+      "id": "what-do-you-look-for-in-a-team",
+      "type": "HR",
+      "title": "What do you look for in a team?",
+      "difficulty": "Medium",
+      "topics": ["Culture Fit"],
+      "prompt": "Talk about the working norms you value most: psychological safety for asking questions, healthy code review culture, clear ownership, a bias to ship, or honest retrospection. Explain why those matter to your performance and give a brief example of a team you loved working with."
+    },
+    {
+      "sheet": "hr",
+      "id": "do-you-prefer-remote-or-office",
+      "type": "HR",
+      "title": "Do you prefer remote, hybrid, or in-office work?",
+      "difficulty": "Easy",
+      "topics": ["Communication"],
+      "prompt": "Give a real preference with reasoning, and show flexibility where it matters: what you need to focus, how you collaborate, and how you'd adapt to the company's default. Avoid hedging so hard that the answer means nothing."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-learned-something-quickly",
+      "type": "Behavioral",
+      "title": "Tell me about a time you had to learn something quickly.",
+      "difficulty": "Medium",
+      "topics": ["Ownership", "Communication"],
+      "prompt": "Use STAR: the deadline and what forced the speed, what you did to learn efficiently (structured search, pairing, building a small spike), and the result. Emphasize the technique you used to compress the learning curve, not just the fact that you learned fast."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-received-difficult-feedback",
+      "type": "Behavioral",
+      "title": "Tell me about a time you received difficult feedback.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Show emotional maturity: what the feedback was and why it stung, your first reaction, and what you did next. The pivot is the point — how you separated your ego from the signal, and the concrete behavior you changed. End with what improved."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "project-you-are-proud-of",
+      "type": "Behavioral",
+      "title": "Describe a project you are most proud of.",
+      "difficulty": "Medium",
+      "topics": ["Ownership"],
+      "prompt": "Pick a project with real stakes and a measurable outcome. Walk through the problem, your specific contribution (not the team's), the hardest decision or tradeoff you made, and the result in numbers. Explain why it's the one you're proudest of — usually a hint about your values."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "disagreement-with-a-colleague",
+      "type": "Behavioral",
+      "title": "Tell me about a disagreement you had with a colleague.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Describe a genuine technical or product disagreement, not a personality clash. Lay out both positions fairly, what you did to find common ground (data, a prototype, involving a third party), and how it resolved. Highlight that you separated the idea from the person."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-missed-a-deadline",
+      "type": "Behavioral",
+      "title": "Tell me about a time you missed a deadline.",
+      "difficulty": "Hard",
+      "topics": ["Ownership"],
+      "prompt": "Pick a real miss with real consequences. Take responsibility for your part, explain the root cause honestly (poor estimation, scope creep, bad communication), and show what you communicated to stakeholders when you saw it slipping. End with the process change that prevents the same miss."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "mistake-you-made-and-handled",
+      "type": "Behavioral",
+      "title": "Tell me about a mistake you made and how you handled it.",
+      "difficulty": "Medium",
+      "topics": ["Ownership"],
+      "prompt": "Own a real mistake that had actual impact. Describe what happened, how you discovered it, who you told and how, and what you did to fix it. Then name the durable guardrail you added so it can't recur. The measure of this answer is honesty plus remediation, not a clever \"mistake.\""
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-took-initiative",
+      "type": "Behavioral",
+      "title": "Tell me about a time you took initiative without being asked.",
+      "difficulty": "Medium",
+      "topics": ["Ownership"],
+      "prompt": "Describe something you started because you saw a problem, not because you were assigned it: what the problem was, why you decided to act, and what you built or changed. Show judgment — initiative that aligns with the team's goals, plus how you brought others along."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-worked-under-pressure",
+      "type": "Behavioral",
+      "title": "Tell me about a time you worked under pressure.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Pick a high-stakes, time-constrained situation (incident, launch, outage). Walk through how you triaged: what you protected first, how you communicated status, and how you kept the work visible. Focus on your composure and decision-making under the deadline, and what you learned."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-disagreed-with-a-decision",
+      "type": "Behavioral",
+      "title": "Tell me about a time you disagreed with a decision.",
+      "difficulty": "Hard",
+      "topics": ["Communication", "Ownership"],
+      "prompt": "Choose a decision you genuinely opposed and explain your reasoning at the time. Then show how you pushed back productively — evidence, escalation path, timing — and how you committed once the decision was made even if it wasn't yours. That last part is what interviewers are really testing."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-mentored-someone",
+      "type": "Behavioral",
+      "title": "Tell me about a time you mentored a teammate.",
+      "difficulty": "Medium",
+      "topics": ["Ownership", "Communication"],
+      "prompt": "Describe the person's starting point, what they were struggling with, and how you tailored your help (pairing, structured feedback, handing them ownership). Show that mentoring is about raising the other person's independence, not just answering questions. End with their outcome."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "competing-priorities",
+      "type": "Behavioral",
+      "title": "Tell me about a time you had competing priorities.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Show how you decided what mattered most: the framework you used to rank the work, what you said no to or deferred, and how you communicated the tradeoff to stakeholders. The point is judgment under scarcity, so make the tradeoff explicit and defend it."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "ambitious-goal-you-set",
+      "type": "Behavioral",
+      "title": "Tell me about a time you set an ambitious goal.",
+      "difficulty": "Medium",
+      "topics": ["Ownership"],
+      "prompt": "Pick a goal that genuinely stretched you, explain why you set it, and how you broke it into milestones. Show how you tracked progress, adjusted when reality diverged, and the final result. Reveal the ambition and the discipline in equal measure."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "data-driven-decision",
+      "type": "Behavioral",
+      "title": "Tell me about a time you used data to make a decision.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Describe a decision where you went from intuition to evidence: the question, the data you gathered, and how you analyzed it. Include a moment where the data contradicted your initial belief and what you did about it. Land on the decision and its measured outcome."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "requirements-changed-mid-project",
+      "type": "Behavioral",
+      "title": "Tell me about a time the requirements changed mid-project.",
+      "difficulty": "Medium",
+      "topics": ["Communication", "Ownership"],
+      "prompt": "Show how you reacted to a change without losing the thread: what changed, how you re-scoped and re-sequenced the work, and how you reset expectations with stakeholders. Emphasize flexibility plus communication — changing direction is easy, changing direction without losing trust is the skill."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "time-you-asked-for-help",
+      "type": "Behavioral",
+      "title": "Tell me about a time you asked for help.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Pick a moment where you were genuinely stuck and unblocked yourself by asking. Show the judgment of when to ask, how you made the ask easy to answer (what you'd already tried, a sharp question), and what the help unlocked. This is a test of self-awareness, not weakness."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "explained-something-complex",
+      "type": "Behavioral",
+      "title": "Tell me about a time you explained something complex.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Describe a complex technical topic you had to make understandable — to a non-engineer, a new hire, or a stakeholder. Walk through how you chose the framing, the analogy or structure you used, and how you knew it landed (questions, follow-up, outcome)."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "went-beyond-your-role",
+      "type": "Behavioral",
+      "title": "Tell me about a time you went beyond your job description.",
+      "difficulty": "Medium",
+      "topics": ["Ownership"],
+      "prompt": "Describe a contribution that wasn't yours to make but clearly needed doing: what you saw, why you stepped in, and what it cost or took. Show that you did it because the team needed it, not for credit, and describe the impact once it was done."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "team-failed",
+      "type": "Behavioral",
+      "title": "Tell me about a time your team failed.",
+      "difficulty": "Hard",
+      "topics": ["Ownership", "Communication"],
+      "prompt": "Be honest about a collective failure. Own your slice of it first (don't hide behind \"we\"), explain the systemic cause, and describe what the team changed as a result — process, communication, or tooling. End with the outcome since the change."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "difficult-stakeholder",
+      "type": "Behavioral",
+      "title": "Tell me about a time you dealt with a difficult stakeholder.",
+      "difficulty": "Hard",
+      "topics": ["Communication"],
+      "prompt": "Describe a stakeholder who was hard to work with — demanding, unresponsive, or misaligned — without villainizing them. Explain what was driving their behavior, the relationship-building you did (listening, setting expectations, over-communicating), and the working outcome you reached."
+    },
+    {
+      "sheet": "behavioral",
+      "id": "feedback-into-action",
+      "type": "Behavioral",
+      "title": "Tell me about a time you turned feedback into action.",
+      "difficulty": "Medium",
+      "topics": ["Communication"],
+      "prompt": "Choose feedback you actually acted on: what it was, the plan you made, and how you tracked the change over time. The strongest version includes the feedback source and a before/after in your behavior, plus how you'd know it was working."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-rate-limiter",
+      "type": "Interview",
+      "title": "Design a rate limiter.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a rate limiter for a public API. Cover the algorithms (token bucket, sliding window), where it lives (client, gateway, per-service), the storage needed for distributed enforcement, and how you'd pick the limits. Discuss behavior on overflow (reject vs. queue) and how you'd observe and tune it in production."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-chat-application",
+      "type": "Interview",
+      "title": "Design a chat application.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a 1:1 and group chat app. Cover message storage and ordering, real-time delivery (WebSockets, polling, pub/sub), presence, unread counts, and offline handling. Include the data model, the read-path vs write-path split, and how you'd scale fan-out for group messages."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-news-feed",
+      "type": "Interview",
+      "title": "Design a social media news feed.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a news feed for a social network. Discuss the two classic approaches (pull on read vs. push on write / fan-out), how you'd rank and reorder content, caching strategy for hot users, and how you'd handle the billion-follower case. Cover the data model and the API surface."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-parking-lot",
+      "type": "Interview",
+      "title": "Design a parking lot system.",
+      "difficulty": "Medium",
+      "topics": ["Design"],
+      "prompt": "Design a parking lot system with multiple floors, sizes, and hourly rates. Cover the object model, how you'd assign a spot on entry, the pricing calc on exit, and how you'd track availability per floor in real time. This is a class-design + concurrency question — call out the locks and invariants."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-key-value-store",
+      "type": "Interview",
+      "title": "Design a key-value store.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a distributed key-value store. Cover sharding, replication and consistency (read/write quorums), durability, and failure handling. Contrast consistency vs availability tradeoffs you'd make and how you'd implement get/put against a specific consistency level."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-search-autocomplete",
+      "type": "Interview",
+      "title": "Design a search autocomplete / typeahead system.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a typeahead autocomplete for a search box. Cover how suggestions are generated and stored (trie, prefix data structures), ranking by popularity, caching and latency budget, and how you'd handle top-10 suggestions under heavy query load. Discuss offline aggregation for the suggestion index."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-notification-service",
+      "type": "Interview",
+      "title": "Design a notification service.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a service that sends push, email, and SMS notifications at scale. Cover the ingestion path (queues), templating and personalization, provider routing and retries, and deduplication. Include how you'd cap per-user volume and how you'd monitor delivery rates."
+    },
+    {
+      "sheet": "interview",
+      "id": "explain-consistent-hashing",
+      "type": "Interview",
+      "title": "Explain how you would design consistent hashing.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Explain consistent hashing from first principles: the ring, virtual nodes, and why it minimizes remapping when nodes change. Then design the concrete version you'd ship — hash function choice, replica/vnode count, and how a client locates a key. Contrast with naive modulo sharding."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-caching-layer",
+      "type": "Interview",
+      "title": "Design a caching layer for a read-heavy API.",
+      "difficulty": "Medium",
+      "topics": ["Design"],
+      "prompt": "Design a cache in front of a read-heavy API. Cover cache placement (CDN, edge, in-memory), eviction and TTL policies, cache-aside vs write-through, invalidation on writes, and failure modes (stampede, stale reads). Include how you'd size it and what you'd monitor."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-task-scheduler",
+      "type": "Interview",
+      "title": "Design a distributed task scheduler.",
+      "difficulty": "Hard",
+      "topics": ["Design"],
+      "prompt": "Design a system that runs delayed and recurring tasks across many workers. Cover how tasks are stored and claimed (queue + lease), how scheduling and retries work, at-least-once vs exactly-once semantics, and leader election for the scheduler. Discuss backpressure and dead-lettering."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-log-aggregation-system",
+      "type": "Interview",
+      "title": "Design a log aggregation system.",
+      "difficulty": "Medium",
+      "topics": ["Design"],
+      "prompt": "Design a system that collects, stores, and searches logs from thousands of services. Cover ingestion (agents, buffering, batching), storage and indexing for time-based search, and the query path. Discuss retention tiers and how you'd make search fast without indexing everything."
+    },
+    {
+      "sheet": "interview",
+      "id": "design-a-feedback-form-backend",
+      "type": "Interview",
+      "title": "Design the backend for a survey/feedback form.",
+      "difficulty": "Medium",
+      "topics": ["Design"],
+      "prompt": "Design the backend for a survey tool that stores responses and shows live aggregate results. Cover the data model for flexible forms, write throughput for bursts of submissions, and the read path for dashboards. Discuss how you'd prevent duplicate submissions and how you'd aggregate without a hot row."
+    }
+  ]
+}

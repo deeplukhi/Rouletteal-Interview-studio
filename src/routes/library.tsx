@@ -34,14 +34,13 @@ export const Route = createFileRoute("/library")({
   component: LibraryPage,
 });
 
-type TabId = "favorites" | "bookmarks" | "revision" | "solved" | "unsolved" | "collections";
+type TabId = "favorites" | "bookmarks" | "revision" | "solved" | "collections";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "favorites", label: "Favorites" },
   { id: "bookmarks", label: "Bookmarks" },
   { id: "revision", label: "Revision" },
   { id: "solved", label: "Solved" },
-  { id: "unsolved", label: "Unsolved" },
   { id: "collections", label: "Collections" },
 ];
 
@@ -70,7 +69,6 @@ function LibraryPage() {
     bookmarks: search(pick(store.bookmarks)),
     revision: search(pick(store.revision)),
     solved: search(pick(solvedIds)),
-    unsolved: search(allCards.filter((q) => !solvedIds.includes(q.id))),
   };
 
   const counts: Record<TabId, number> = {
@@ -78,7 +76,6 @@ function LibraryPage() {
     bookmarks: lists.bookmarks.length,
     revision: lists.revision.length,
     solved: lists.solved.length,
-    unsolved: lists.unsolved.length,
     collections: store.collections.length,
   };
 

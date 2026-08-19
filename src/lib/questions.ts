@@ -23,6 +23,10 @@ interface QuestionJson {
   companies: string[];
   topics: string[];
   sheets: string[];
+  source_slug?: string | null;
+  source_url?: string | null;
+  source_type?: string | null;
+  model_answer?: string | null;
 }
 
 interface CardRow {
@@ -73,6 +77,8 @@ function toQuestion(json: QuestionJson): Question {
     constraints: json.constraints ?? [],
     starter: json.starter,
     expected: json.expected,
+    modelAnswer: json.model_answer ?? null,
+    sourceUrl: json.source_url ?? null,
   };
 }
 

@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "seed:questions": "node scripts/import-questions.mjs scripts/data/questions.example.json"
+    "seed:questions": "node scripts/import-questions.mjs scripts/data/questions.json"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

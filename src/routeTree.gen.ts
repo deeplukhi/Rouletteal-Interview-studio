@@ -17,6 +17,9 @@ import { Route as NotesRouteImport } from './routes/notes'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SheetsRouteImport } from './routes/sheets'
+import { Route as SheetsIndexRouteImport } from './routes/sheets.index'
+import { Route as SheetsSlugRouteImport } from './routes/sheets.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +61,21 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SheetsRoute = SheetsRouteImport.update({
+  id: '/sheets',
+  path: '/sheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SheetsIndexRoute = SheetsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SheetsRoute,
+} as any)
+const SheetsSlugRoute = SheetsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => SheetsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +86,9 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sheets': typeof SheetsRouteWithChildren
+  '/sheets/$slug': typeof SheetsSlugRoute
+  '/sheets/': typeof SheetsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +99,8 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sheets/$slug': typeof SheetsSlugRoute
+  '/sheets': typeof SheetsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +112,9 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sheets': typeof SheetsRouteWithChildren
+  '/sheets/$slug': typeof SheetsSlugRoute
+  '/sheets/': typeof SheetsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +127,9 @@ export interface FileRouteTypes {
     | '/profile'
     | '/progress'
     | '/reset-password'
+    | '/sheets'
+    | '/sheets/$slug'
+    | '/sheets/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +140,8 @@ export interface FileRouteTypes {
     | '/profile'
     | '/progress'
     | '/reset-password'
+    | '/sheets/$slug'
+    | '/sheets'
   id:
     | '__root__'
     | '/'
@@ -121,6 +152,9 @@ export interface FileRouteTypes {
     | '/profile'
     | '/progress'
     | '/reset-password'
+    | '/sheets'
+    | '/sheets/$slug'
+    | '/sheets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +166,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ProgressRoute: typeof ProgressRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SheetsRoute: typeof SheetsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -192,8 +227,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sheets': {
+      id: '/sheets'
+      path: '/sheets'
+      fullPath: '/sheets'
+      preLoaderRoute: typeof SheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sheets/': {
+      id: '/sheets/'
+      path: '/'
+      fullPath: '/sheets/'
+      preLoaderRoute: typeof SheetsIndexRouteImport
+      parentRoute: typeof SheetsRoute
+    }
+    '/sheets/$slug': {
+      id: '/sheets/$slug'
+      path: '/$slug'
+      fullPath: '/sheets/$slug'
+      preLoaderRoute: typeof SheetsSlugRouteImport
+      parentRoute: typeof SheetsRoute
+    }
   }
 }
+
+interface SheetsRouteChildren {
+  SheetsSlugRoute: typeof SheetsSlugRoute
+  SheetsIndexRoute: typeof SheetsIndexRoute
+}
+
+const SheetsRouteChildren: SheetsRouteChildren = {
+  SheetsSlugRoute: SheetsSlugRoute,
+  SheetsIndexRoute: SheetsIndexRoute,
+}
+
+const SheetsRouteWithChildren =
+  SheetsRoute._addFileChildren(SheetsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -204,6 +273,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ProgressRoute: ProgressRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SheetsRoute: SheetsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
