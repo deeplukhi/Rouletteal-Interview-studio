@@ -54,21 +54,32 @@ if (!wrangler.observability) {
 const indexPath = join(process.cwd(), ".output", "server", "index.mjs");
 const indexSrc = await readFile(indexPath, "utf8");
 const exportAllPolyfill =
-  'if(typeof __exportAll!=="function"){var __exportAll=function(a,b){if(!b)return a;for(var k in a)Object.defineProperty(b,k,{get:function(k){return a[k]}.bind(null,k),enumerable:true});return b};}\n';
-if (!indexSrc.includes("__exportAll")) {
+  'if(typeof globalThis.__exportAll!=="function"){globalThis.__exportAll=function(a,b){if(!b)return a;for(var k in a)Object.defineProperty(b,k,{get:function(k){return a[k]}.bind(null,k),enumerable:true});return b};}\n';
+if (!indexSrc.includes("globalThis.__exportAll")) {
   await writeFile(indexPath, exportAllPolyfill + indexSrc);
   console.log("[fix-ssr-csrf] __exportAll polyfill injected into index.mjs");
 }
 
-// --- Patch 4: polyfill __exportAll in all SSR chunks ---
+// --- Patch 4: rewrite __exportAll references in SSR chunks to use globalThis ---
 for (const file of await readdir(ssrDir)) {
   if (!file.endsWith(".mjs")) continue;
   const path = join(ssrDir, file);
   let src = await readFile(path, "utf8");
-  if (src.includes("__exportAll") && !src.includes("var __exportAll=")) {
-    src = exportAllPolyfill + src;
+  let patchedChunk = false;
+  // Replace `var __exportAll = ...` declarations with globalThis assignment
+  const varPattern = /var __exportAll\s*=\s*[^;]+;\s*/g;
+  if (varPattern.test(src)) {
+    src = src.replace(varPattern, "");
+    patchedChunk = true;
+  }
+  // Replace bare `__exportAll(` calls with `globalThis.__exportAll(`
+  if (src.includes("__exportAll(") && !src.includes("globalThis.__exportAll(")) {
+    src = src.replaceAll("__exportAll(", "globalThis.__exportAll(");
+    patchedChunk = true;
+  }
+  if (patchedChunk) {
     await writeFile(path, src);
-    console.log(`[fix-ssr-csrf] __exportAll polyfill → ${file}`);
+    console.log(`[fix-ssr-csrf] __exportAll → globalThis in ${file}`);
   }
 }
 
