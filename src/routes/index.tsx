@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:image:alt",
         content:
-          "Rouletteal Interview Studio — Draw a question, explain your approach, code a solution.",
+          "Screenshot of Rouletteal Interview Studio with question filters and the draw-a-question workspace.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: previewTitle },
