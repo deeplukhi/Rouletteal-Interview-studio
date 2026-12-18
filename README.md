@@ -77,3 +77,27 @@ Cloudflare access/security events before changing any rules.
 Finally, inspect the homepage URL in
 [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh
 the cached preview, then retry adding the link to LinkedIn.
+
+### Free GitHub Pages launch link
+
+If a social platform cannot reach the Cloudflare hostname, the static
+`docs/` launch page provides an alternative URL with the same project
+screenshot and complete Open Graph metadata. It does not host or proxy the app.
+
+After merging the launch-page changes, enable GitHub Pages once in
+**Settings → Pages → Build and deployment → Deploy from a branch**.
+Choose `main` and `/docs`, then save. Wait until GitHub reports that the site
+is deployed at:
+
+https://deeplukhi.github.io/Rouletteal-Interview-studio/
+
+Inspect this GitHub Pages URL (not the Workers URL) in LinkedIn Post Inspector.
+The static page returns HTML with the preview metadata and its own copy of
+the PNG. In a browser, it opens the same Cloudflare application after a brief
+notice, with an explicit fallback link if JavaScript is unavailable.
+Actual LinkedIn preview generation must be verified after publishing; if the
+scraper follows the client-side navigation and still fails, the static page
+can instead be kept as a manual-click launch page.
+
+To update the preview later, keep `docs/og-image.png` in sync with
+`public/og-image.png`.
