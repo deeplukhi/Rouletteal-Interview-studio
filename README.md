@@ -53,3 +53,27 @@ built worker locally), `npm run lint`, `npm run format`.
 
 `npm run build` emits a Cloudflare-module worker in `.output/`. Deploy with
 `npx nitro deploy --prebuilt` (or your own Cloudflare CI).
+
+### Verify social link previews
+
+The home route defines its Open Graph and Twitter metadata in
+`src/routes/index.tsx`. The preview image is a public static asset at
+`public/og-image.png` (1200 × 627). If the production hostname changes, update
+`siteUrl` in the home route.
+
+After deploying, check the initial SSR HTML and public image without signing in:
+
+```sh
+curl -fsSL -A LinkedInBot https://rouletteal.prov1.workers.dev/ | grep -oE '<meta[^>]+(og:|twitter:)[^>]*>'
+curl -fsSL -A LinkedInBot -o /dev/null -w '%{http_code} %{content_type}\n' https://rouletteal.prov1.workers.dev/og-image.png
+curl -fsSL -A LinkedInBot https://rouletteal.prov1.workers.dev/robots.txt
+```
+
+The HTML should include `og:title`, `og:description`, `og:url`, and an absolute
+HTTPS `og:image`; the image should return `200 image/png`. The existing
+robots.txt permits all crawlers. If requests from LinkedIn itself fail, inspect
+Cloudflare access/security events before changing any rules.
+
+Finally, inspect the homepage URL in
+[LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh
+the cached preview, then retry adding the link to LinkedIn.

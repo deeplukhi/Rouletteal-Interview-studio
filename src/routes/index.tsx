@@ -25,25 +25,42 @@ const searchSchema = z.object({
   q: z.string().optional(),
 });
 
+const siteUrl = "https://rouletteal.prov1.workers.dev/";
+const previewImage = new URL("og-image.png", siteUrl).href;
+const previewTitle = "Rouletteal — Editorial AI Interview Practice";
+const previewDescription =
+  "Draw interview questions, explain your approach for AI feedback, and code in a focused workspace.";
+
 export const Route = createFileRoute("/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Rouletteal — Editorial AI Interview Practice" },
+      { title: previewTitle },
       {
         name: "description",
         content:
           "Draw a random DSA, HR or behavioral interview question, explain it aloud for AI scoring, then code it in a calm, editorial workspace.",
       },
-      { property: "og:title", content: "Rouletteal — Editorial AI Interview Practice" },
-      {
-        property: "og:description",
-        content:
-          "A calm, premium practice loop: question roulette, AI voice explanation scoring, Monaco workspace and progress analytics.",
-      },
+      { property: "og:title", content: previewTitle },
+      { property: "og:description", content: previewDescription },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl },
+      { property: "og:site_name", content: "Rouletteal" },
+      { property: "og:image", content: previewImage },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "627" },
+      {
+        property: "og:image:alt",
+        content:
+          "Screenshot of Rouletteal Interview Studio with question filters and the draw-a-question workspace.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: previewTitle },
+      { name: "twitter:description", content: previewDescription },
+      { name: "twitter:image", content: previewImage },
     ],
+    links: [{ rel: "canonical", href: siteUrl }],
   }),
   component: Index,
 });
